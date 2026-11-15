@@ -240,10 +240,10 @@ const CONTENT = {
       poste: "Stage de 1ère année - BTS SIO",
       entreprise : "Hôtel du Département de la Seine-Maritime",
       periode: "Mai 2026 - Juin 2026",
-      description: "Réalisation d'une application de gestion de tablette."
+      description: "Réalisaion d'une application de gestion de tablette."
     },
     {
-      poste: "Employé polyvalent",
+      poste: "Employé Polyvalent",
       entreprise: "Kebab",
       periode: "Juillet 2024 – Août 2024",
       description: "Gestion du stress et du travail en équipe."
