@@ -249,7 +249,7 @@ const CONTENT = {
       description: "Gestion du stress et du travail en équipe."
     },
     {
-      poste: "Vendeur polyvalent",
+      poste: "Shit",
       entreprise: "Boutique de prêt-à-porter",
       periode: "Novembre 2023 – Janvier 2024", // renseigne les dates exactes
       description: "Autonomie et sens des responsabilités." // renseigne les missions réalisées
