@@ -1149,3 +1149,4 @@ footer { padding: var(--space-4) 0 var(--space-5); color: var(--ink-soft); font-
   .compare-arrow { transform: rotate(90deg); animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .compare-arrow { animation: none; } }
+.conclusion-list li.conclusion-item--negatif::before { content: "!"; color: #d97706; }

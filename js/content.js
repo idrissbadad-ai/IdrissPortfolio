@@ -48,10 +48,11 @@ const CONTENT = {
     // Chemin vers ta photo. Dépose le fichier dans le dossier assets/
     // puis remplace ce chemin, ex: "assets/photo.jpg"
     photo: "",
-    aboutText: "Étudiant en 2ème année de BTS SIO option SLAM, je me spécialise dans le développement d'applications web. Lors de mon stage au Département de la Seine-Maritime, j'ai développé une application de suivi de tablettes avec SvelteKit et MongoDB, en me formant seul au framework dès la première semaine. J'ai aussi réalisé des projets en PHP/Symfony et avec SQL Server. Je réalise aussi une veille technologique sur le NoSQL et j'ai passé les certifications PIX et RGPD."
+    aboutText: "Je me spécialise dans le développement d'applications web. Lors de mon stage au Département de la Seine-Maritime, j'ai développé une application de suivi de tablettes avec SvelteKit et MongoDB, en me formant seul au framework dès la première semaine. J'ai aussi réalisé des projets en PHP/Symfony et avec SQL Server. Je réalise aussi une veille technologique sur le NoSQL et j'ai passé les certifications PIX et RGPD."
   },
     infosPersonnelles: [
-  { label: "Âge", value: "19 ans" },
+  { label: "Passions", value: "Sport · Manga · Informatique" },
+  { label: "Ambition", value: "Data Engineer" },
   { label: "Localisation", value: "Seine-Maritime (76)" },
   { label: "Permis", value: "Permis B" }
   ],
@@ -105,8 +106,7 @@ const CONTENT = {
             { title: "2. Concevoir les maquettes", text: "Maquettes Balsamiq des 3 pages attendues (connexion, vue d’ensemble, gestion), validées avec mon tuteur et le prestataire." },
             { title: "3. Modéliser et créer la base de données", text: "Modèle conceptuel de données, puis base MongoDB « gestion-tablettes » avec import d’un CSV de test d’environ 16 000 enregistrements." },
             { title: "4. Développer l’application", text: "Connexion à la base, page de vue d’ensemble (avancement par établissement et par classe), tableau de gestion et filtres de recherche." },
-            { title: "5. Suivre et présenter le projet", text: "Suivi des tâches avec Redmine et présentation d’un PowerPoint aux prestataires pour exposer notre idée de l’application." },
-            { title: "6. Mettre le projet en ligne", text: "Publication sur GitHub pour que mon tuteur puisse tester l’application en conditions réelles." }
+            { title: "5. Suivre et présenter le projet", text: "Suivi des tâches avec Redmine et présentation d’un PowerPoint aux prestataires pour exposer notre idée de l’application." }
           ]
         },
         // ---------- 2. ORGANISATION ET BESOINS ----------
@@ -160,20 +160,35 @@ const CONTENT = {
           intro: "J’ai développé le projet sur une machine virtuelle Windows dédiée, à l’accès sécurisé par double authentification, avec l’éditeur VSCodium. Mon tuteur m’a confié SvelteKit, un framework encore jamais utilisé dans le service : je m’y suis formé en autonomie dès la première semaine grâce au tutoriel interactif officiel de Svelte.",
           items: [
             {
+              title: "Machine virtuelle Windows sécurisée",
               image: "assets/1ere/Stage/install_VM.png",
-              caption: "Machine virtuelle Windows dédiée au projet, isolée pour des raisons de sécurité.",
-              competences: ["B1.1 — Gérer le patrimoine informatique"]
+              caption: "Machine virtuelle Windows dédiée au projet, isolée pour des raisons de sécurité."
             },
             {
+              title: "SvelteKit : mon autoformation",
               image: "assets/1ere/Stage/note.png",
               caption: "Notes prises pendant mon autoformation à SvelteKit : réactivité, routage par fichiers et composants réutilisables.",
               competences: ["B1.6 — Organiser son développement professionnel"]
             },
             {
+              title: "MongoDB et MongoDB Compass",
               images: ["assets/1ere/Stage/pack_compass.png", "assets/1ere/Stage/BD_Nosql.png"],
               caption: "MongoDB, une base de données NoSQL orientée documents, et son interface graphique MongoDB Compass : une mise en pratique de ma veille technologique sur le NoSQL.",
               competences: ["B1.6 — Organiser son développement professionnel"]
-            }
+            },
+            // Pour ajouter un outil : copie un bloc ci-dessous, mets ta capture dans assets/1ere/Stage/ et enlève les //
+            // {
+            //   title: "ESLint : vérification du code",
+            //   image: "assets/1ere/Stage/eslint.png",
+            //   caption: "Erreurs et code inutilisé signalés dans mes composants Svelte.",
+            //   competences: ["B1.6 — Organiser son développement professionnel"]
+            // },
+            // {
+            //   title: "Error Lens : erreurs affichées sur la ligne",
+            //   image: "assets/1ere/Stage/error_lens.png",
+            //   caption: "Message d’erreur affiché directement en bout de ligne dans VS Code.",
+            //   competences: ["B1.6 — Organiser son développement professionnel"]
+            // }
           ]
         },
         {
@@ -255,11 +270,6 @@ const CONTENT = {
           intro: "J’ai créé la base MongoDB « gestion-tablettes » pour assurer la persistance des données : elles sont sauvegardées de façon permanente et ne disparaissent pas quand l’application ou la connexion est fermée. Elle contient la collection « eleves ». Sur MongoDB, une collection ressemble à une table classique, mais en plus souple : chaque document représente un collégien avec les informations de sa tablette, ce qui évite les jointures du modèle relationnel.",
           items: [
             {
-              image: "assets/1ere/Stage/BD_structure.png",
-              caption: "Structure de la base « gestion-tablettes » et exemple de document de la collection « eleves ».",
-              competences: ["B1.1 — Gérer le patrimoine informatique"]
-            },
-            {
               image: "assets/1ere/Stage/BD_test.png",
               caption: "Import dans MongoDB Compass d’un fichier CSV de test contenant environ 16 000 enregistrements simulés.",
               explication: [
@@ -267,8 +277,7 @@ const CONTENT = {
                 "Je l’ai importé avec MongoDB Compass, qui crée automatiquement les documents à partir d’un fichier CSV ou JSON.",
                 "J’ai ajouté des lignes jusqu’à obtenir environ 16 000 enregistrements, le nombre approximatif de collégiens concernés, pour tester les performances de l’import à grande échelle avant la mise en production.",
                 "Les vraies données devaient être intégrées fin août, avec l’annuaire. Les fichiers auront la même structure que ceux de test."
-              ],
-              competences: ["B1.1 — Gérer le patrimoine informatique"]
+              ]
             },
             {
               images: ["assets/1ere/Stage/BD_document.png", "assets/1ere/Stage/BD_document_json.png"],
@@ -278,8 +287,7 @@ const CONTENT = {
                 "La seconde est un tableau d’objets nommé « appareilsAssocies ». Il contient les données de la tablette attribuée : numéro de série, nom de l’appareil, statut de préparation (prepareeOuiNon), etc.",
                 "Dans une base relationnelle, ces informations seraient réparties dans plusieurs tables reliées par des jointures. Avec MongoDB, je les imbrique dans un seul document.",
                 "Avantages : un schéma flexible, que je peux adapter selon les besoins, et toutes les informations utiles se lisent en une seule requête, ce qui améliore les performances en lecture."
-              ],
-              competences: ["B1.1 — Gérer le patrimoine informatique"]
+              ]
             }
           ]
         },
@@ -402,10 +410,6 @@ const CONTENT = {
               text: "Analyser les objectifs et les modalités d’organisation d’un projet : j’ai analysé le besoin des techniciens et conçu la maquette sur Balsamiq, validée avec mon tuteur et les prestataires avant de coder."
             },
             {
-              title: "B1.5 — Mettre à disposition des utilisateurs un service informatique",
-              text: "Déployer un service : j’ai publié le projet sur un dépôt GitHub, ce qui a permis à mon tuteur de tester l’application en conditions réelles et de préparer son déploiement."
-            },
-            {
               title: "B1.6 — Organiser son développement professionnel",
               text: "Mettre en place son environnement d’apprentissage personnel : j’ai appris SvelteKit seul avec le tutoriel officiel et mes notes, puis MongoDB, deux technologies nouvelles pour moi. Mon thème de veille sur le NoSQL m’a aidé à comprendre ce choix de base de données."
             }
@@ -424,7 +428,8 @@ const CONTENT = {
         "Une vision concrète du travail en équipe de développement.",
         "Des bases solides sur SvelteKit et MongoDB, sur une application complète née d’un besoin réel.",
         "Une vraie autonomie : sur un framework nouveau pour le service, j’ai résolu mes problèmes seul grâce à la documentation.",
-        "Un intérêt confirmé pour le développement web."
+        "Un intérêt confirmé pour le développement web.",
+        { text: "Un point plus difficile : le manque d’accompagnement en général. J’ai dû me débrouiller seul, ce qui a été formateur mais assez compliqué.", negatif: true }
       ]
     },
 
@@ -498,15 +503,15 @@ const CONTENT = {
 skillCategories: [
   {
     category: "Développement web",
-    items: ["HTML", "CSS", "PHP", "Symfony", "SvelteKit (acquis en stage)"]
+    items: ["HTML", "CSS", "PHP", "Symfony", "SvelteKit"]
   },
   {
     category: "Langages de programmation",
-    items: ["C#", "Python", "Java", "PowerShell", "MS-DOS / Batch"]
+    items: ["C#", "Python", "Java", "PowerShell", "MS-DOS"]
   },
   {
     category: "Bases de données",
-    items: ["MySQL","SQL Server","SQL (requêtes, manipulation de données)","Procédures stockées (SQL Server)","Spécialisation d'entité (héritage)","NoSQL","MongoDB", "MongoDB Compass"]
+    items: ["MySQL","SQL Server","SQL","NoSQL","MongoDB", "MongoDB Compass"]
   },
   {
     category: "Systèmes, virtualisation et infrastructure",
@@ -521,20 +526,7 @@ skillCategories: [
   },
   {
     category: "Outils et conception",
-    items: ["Rider (IDE)","VS Code","Balsamiq (maquettes)","Redmine (suivi de projet)","Git / GitHub"]
-  },
-  {
-    category: "Cybersécurité",
-    items: [
-      { name: "RGPD (certifié)", link: "realisation-detail.html?id=certifications-rgpd" },
-      "Gestion des utilisateurs et des habilitations (Windows)",
-      "Sécurisation de systèmes",
-      "Veille cybersécurité (site Cybernews)"
-    ]
-  },
-  {
-    category: "Veille technologique",
-    items: ["Thème : le NoSQL", "Feedly / Inoreader (flux RSS)", "Google Alertes", "Newsletters techniques", "TalkWalker, MailBrew, FlipBoard"]
+    items: ["Rider","VS Code","Balsamiq","Redmine","Git / GitHub"]
   }
 ],
   // ----------------------------------------------------------
@@ -589,12 +581,10 @@ skillCategories: [
       link: "",
       image: "",
       gallery: [
-        { image: "assets/1ere/Projets/BDD_Cybernews.png", caption: "Etape 1 : Réalisation de la base de données qui va garder les données sur phpMyAdmin." },
-        { image: "assets/1ere/Projets/Code_gestion_news.png", caption: "Etape 2 : Code qui permet de classer chaque news dans une catégorie spécifique." },
-        { image: "assets/1ere/Projets/Code_menu.png", caption: "Etape 3 : Création du menu dans un fichier include afin de le réutiliser dans toutes les pages du site." },
-        { image: "assets/1ere/Projets/2/Résultat_cybernews.png", caption: "Etape 4 : Résultat final." }
-
-
+        { image: "assets/1ere/Projets/BDD_Cybernews.png", caption: "Étape 1 : Réalisation de la base de données qui va garder les données sur phpMyAdmin." },
+        { image: "assets/1ere/Projets/Code_gestion_news.png", caption: "Étape 2 : Code qui permet de classer chaque news dans une catégorie spécifique." },
+        { image: "assets/1ere/Projets/Code_menu.png", caption: "Étape 3 : Création du menu dans un fichier include afin de le réutiliser dans toutes les pages du site." },
+        { image: "assets/1ere/Projets/2/Résultat_cybernews.png", caption: "Étape 4 : Résultat final." }
       ]
     },
     {
@@ -606,12 +596,9 @@ skillCategories: [
       link: "",
       image: "assets/Admin.jpeg",
       gallery: [
-        { image: "assets/1ere/Projets/Creation_user.png", caption: "Invite de commande : Création d'un utilisateur via l'invite de commande windows." },
+        { image: "assets/1ere/Projets/Creation_user.png", caption: "Invite de commande : Création d'un utilisateur via l'invite de commande Windows." },
         { image: "assets/1ere/Projets/Gestion_user.png", caption: "Invite de commande : Création d'un groupe afin d'y insérer les utilisateurs qui y correspondent." },
-        { image: "assets/1ere/Projets/Gestion_user2.png", caption: "Invite de commande : Insertion des utilisateurs dans le groupe dédié." },
-        { image: "", /* à compléter : nom du fichier */ caption: "Interface Windows : Création d'un utilisateur via l'interface Windows." },
-        { image: "", /* à compléter : nom du fichier */ caption: "Interface Windows : Création d'un groupe afin d'y insérer les utilisateurs qui y correspondent." },
-        { image: "", /* à compléter : nom du fichier */ caption: "Interface Windows : Insertion des utilisateurs dans le groupe dédié." },
+        { image: "assets/1ere/Projets/Gestion_user2.png", caption: "Invite de commande : Insertion des utilisateurs dans le groupe dédié." }
       ]
     },
     {
@@ -619,12 +606,13 @@ skillCategories: [
       categorie: "1ere-annee",
       context: "Projet de BTS",
       competences: ["Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
-      description: "Au fil de mon BTS et à travers mes stages j'ai du adapater mon environnement de travail on installant et parametrabt différentes outils de développement",
+      description: "J'ai installé des outils de développement au fur et à mesure de mon BTS et à travers mes stages.",
       link: "",
       image: "assets/1ere/Projets/4/Outils_dev.jpg",
       gallery: [
-        { image: "assets/1ere/Projets/4/ErrorLens_VS.png", caption: "Décris ce que montre cette capture." },
-        { image: "assets/1ere/Projets/4/Erreur_VS.png", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Projets/4/VS.jpeg", caption: "Permet d'afficher les erreurs directement sur la ligne concernée." },
+        { image: "assets/1ere/Projets/4/ErrorLens_VS.png", caption: "Permet d'afficher les erreurs directement sur la ligne concernée." },
+        { image: "assets/1ere/Projets/4/Erreur_VS.png", caption: "Exemple en pratique." }
       ]
     },
     {
@@ -635,7 +623,7 @@ skillCategories: [
       description: "J'ai réalisé les activités RGPD, ce qui m'a permis d'obtenir les certifications agréées par le RGPD.",
       link: "",
       image: "assets/Certifications/Certif_RGPD.jpg",
-      galleryStyle: "compact",   
+      galleryStyle: "compact",
       gallery: [
         { image: "assets/Certifications/Certificat_1.jpg", caption: "Certification module 1" },
         { image: "assets/Certifications/Certificat_1,5.jpg", caption: "Certification module 2" },
@@ -652,11 +640,11 @@ skillCategories: [
       description: "J'ai passé les épreuves PIX.",
       link: "",
       image: "assets/PIX.png",
-      galleryStyle: "compact",   
+      galleryStyle: "compact",
       gallery: [
-        { image: "assets/Images-venir.png", caption: "Certification BTS" }, 
+        { image: "assets/Images-venir.png", caption: "Certification BTS" },
         { image: "assets/Certifications/Certif2_PIX.png", caption: "Certification Collège" },
-        { image: "assets/Certifications/Certif1_PIX.png", caption: "Certification Lycée" },
+        { image: "assets/Certifications/Certif1_PIX.png", caption: "Certification Lycée" }
       ]
     },
     {
@@ -664,12 +652,13 @@ skillCategories: [
       categorie: "1ere-annee",
       context: "Projet de BTS",
       competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      description: "J'ai réalisé une veille technologique sur le NoSQL depuis mai 2026.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "assets/1ere/Projets/7/Veille_Techno.png",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Je me suis inscrit sur plusieurs plateformes comme Google Alertes afin de me tenir informé en permanence." },
+        { image: "assets/1ere/Projets/7/Feedly.png", caption: "Un autre exemple avec Feedly, qui me sert aussi à rester informé sur l'actualité autour du NoSQL." },
+        { image: "assets/1ere/Projets/7/News.png", caption: "Voici un exemple de news parlant de l'actualité du NoSQL et de son adaptabilité en fonction des besoins." }
       ]
     },
     {
@@ -679,8 +668,13 @@ skillCategories: [
       competences: ["Développer la présence en ligne de l'organisation : Participer à la valorisation de l’image de l’organisation sur les médias numériques"],
       description: "Création d'un compte LinkedIn pour promouvoir mon profil auprès des entreprises.",
       link: "https://www.linkedin.com/in/idriss-badad-56aaa73a0/",
+      image: "assets/1ere/Projets/8/Linkedin.png",
+      gallery: [
+        { image: "assets/1ere/Projets/8/Accueil.png", caption: "J'ai réalisé un LinkedIn afin de me promouvoir et de développer ma présence en ligne." },
+        { image: "assets/1ere/Projets/8/AFEV.png", caption: "J'y affiche mon actualité au fur et à mesure, comme mon intégration dans l'association AFEV." }
+      ]
     },
-    
+
     {
       title: "A venir...",
       categorie: "2eme-annee",
@@ -899,6 +893,16 @@ skillCategories: [
         name: "Inoreader",
         description: "Agrégation et suivi des flux RSS provenant de blogs et sites spécialisés dans les technologies et les bases de données.",
         url: ""
+      },
+      {
+        name: "Visualping",
+        description: "Surveillance de pages web : l'outil me prévient par e-mail quand une page change, par exemple la page des notes de version de MongoDB ou de Redis.",
+        url: ""
+      },
+      {
+        name: "Scoop.it",
+        description: "Curation de contenus : je regroupe et classe par thème les articles trouvés sur le NoSQL pour garder une sélection organisée.",
+        url: ""
       }
     ],
 
@@ -935,7 +939,7 @@ skillCategories: [
       source: "UpCloud",
       url: "", // À RETROUVER : lien de l'article UpCloud (MongoDB face à PostgreSQL)
       tags: ["Securité et Performance"],
-      summary: "Cet article compare MongoDB et PostgreSQL. Il explique que MongoDB est particulièrement intéressant lorsque les données évoluent rapidement et doivent être distribuées facilement, tandis que PostgreSQL reste très adapté aux données relationnelles et aux transactions. L'article montre surtout qu'il ne faut pas chercher à savoir quelle technologie est « meilleure », mais choisir celle qui correspond au besoin."   
+      summary: "Cet article compare MongoDB et PostgreSQL. Il explique que MongoDB est particulièrement intéressant lorsque les données évoluent rapidement et doivent être distribuées facilement, tandis que PostgreSQL reste très adapté aux données relationnelles et aux transactions. L'article montre surtout qu'il ne faut pas chercher à savoir quelle technologie est « meilleure », mais choisir celle qui correspond au besoin."
     },
 
     //Avril
@@ -999,7 +1003,7 @@ skillCategories: [
       source: "InfoQ",
       url: "https://www.infoq.com/news/2026/07/netflix-cassandra-partition/",
       tags: ["Securité et Performance"],
-      summary: "InfoQ a présenté une évolution de l'infrastructure de Netflix utilisant Cassandra. Netflix cherchait notamment à réduire le temps nécessaire pour récupérer certaines données. L'article montre comment une grande entreprise peut adapter une base NoSQL pour répondre à des besoins de performance très importants.",
+      summary: "InfoQ a présenté une évolution de l'infrastructure de Netflix utilisant Cassandra. Netflix cherchait notamment à réduire le temps nécessaire pour récupérer certaines données. L'article montre comment une grande entreprise peut adapter une base NoSQL pour répondre à des besoins de performance très importants."
     },
     {
       date: "2026-07-01",
@@ -1017,7 +1021,7 @@ skillCategories: [
       source: "InfoQ",
       url: "https://www.infoq.com/news/2026/08/aws-dynamodb-vector-search/",
       tags: ["Evolutions et Innovations"],
-      summary: "InfoQ a annoncé qu'AWS ajoutait une fonctionnalité de recherche vectorielle directement à DynamoDB. Cette évolution permet aux développeurs d'utiliser DynamoDB pour certains besoins liés à la recherche sémantique et à l'IA. C'est un bon exemple de l'évolution des bases NoSQL vers les nouveaux usages liés à l'intelligence artificielle.",
+      summary: "InfoQ a annoncé qu'AWS ajoutait une fonctionnalité de recherche vectorielle directement à DynamoDB. Cette évolution permet aux développeurs d'utiliser DynamoDB pour certains besoins liés à la recherche sémantique et à l'IA. C'est un bon exemple de l'évolution des bases NoSQL vers les nouveaux usages liés à l'intelligence artificielle."
     },
     {
       date: "2026-08-24",
@@ -1026,7 +1030,61 @@ skillCategories: [
       url: "https://www.techtarget.com/data-technologies/feature/AWS-emphasizing-database-security-as-AI-powers-new-threats",
       tags: ["Securité et Performance"],
       summary: "Cet article consacré à l'évolution de la sécurité des bases de données AWS avec l'arrivée des agents d'IA. L'article explique que des services comme DynamoDB, DocumentDB et ElastiCache doivent désormais prendre en compte de nouveaux risques, car les agents IA peuvent accéder automatiquement à des données et effectuer des actions. AWS cherche donc à renforcer la sécurité directement dans ses services plutôt que de la considérer comme une étape ajoutée après coup."
-    }
+    },
+    
+    // Septembre
+    {
+      date: "2026-09-29",
+      title: "MongoDB lance MongoDB 9.0 et Atlas Infinite pour répondre aux besoins de l'IA",
+      source: "MongoDB (communiqué de presse)",
+      url: "https://mongodb.com/company/newsroom/press-releases/mongodb-launches-mongodb-9-0-the-best-version-ever-built-and-atlas-infinite-for-ai-scale-demand",
+      tags: ["Evolutions et Innovations"],
+      summary: "MongoDB annonce la version 9.0, plus rapide que la 8.0 : jusqu'à environ deux fois plus de débit sur les grosses instances. Elle ajoute aussi la recherche par préfixe, suffixe et sous-chaîne sur des données chiffrées avec Queryable Encryption. MongoDB présente également Atlas Infinite (en préversion publique), qui sépare le calcul du stockage pour les faire évoluer indépendamment."
+    },
+    {
+      date: "2026-09-15",
+      title: "Vulnérabilité de gravité élevée dans MongoDB Server (CVE-2026-82067)",
+      source: "CSA Singapour (Cyber Security Agency)",
+      url: "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-122/",
+      tags: ["Securité et Performance"],
+      summary: "Une faille de gravité élevée (score CVSS 8,1) vient d'une erreur de gestion de la casse dans la validation de la configuration : le système d'autorisation peut rester désactivé au démarrage. Un attaquant sans authentification ayant accès au réseau pourrait alors effectuer des opérations d'administration. Les versions corrigées sont les 7.0.41, 8.0.30 et 8.3.9."
+    },
+
+    // Octobre
+    {
+      date: "2026-10-01",
+      title: "Redis Software 8.2.6 : arrivée de Redis 8.8 et de la recherche sur Flex",
+      source: "Redis (notes de version)",
+      url: "https://redis.io/docs/latest/operate/rs/release-notes/rs-8-2-releases/rs-8-2-6-25/index.html.md",
+      tags: ["Evolutions et Innovations"],
+      summary: "Cette version de Redis Software (octobre 2026) intègre Redis 8.8, qui ajoute un type de données Array et la commande INCREX pour limiter le nombre de requêtes sans script. Elle apporte aussi Redis Search sur les bases Flex (en préversion) : les index peuvent être stockés sur disque flash et pas seulement en mémoire. Les exports peuvent maintenant être chiffrés avec une clé fournie par le client."
+    },
+    {
+      date: "2026-10-07",
+      title: "Grab réduit de moitié la latence de son service de compteurs en passant à Aerospike",
+      source: "InfoQ",
+      url: "https://www.infoq.com/news/2026/10/grab-counter-aerospike-migration/",
+      tags: ["Securité et Performance"],
+      summary: "Grab a migré le service de compteurs de sa plateforme anti-fraude vers la base NoSQL Aerospike. Il annonce environ 50 % de latence en moins (p99 en lecture), des données passées d'environ 3 To à 1 To et un coût par nœud réduit de 45 à 50 %. La migration s'est faite progressivement, avec des lectures en parallèle, sans interruption de service."
+    },
+
+    // Novembre
+    {
+      date: "2026-11-17",
+      title: "Azure DocumentDB : les nouveautés annoncées à Microsoft Ignite 2026",
+      source: "Microsoft DevBlogs",
+      url: "https://devblogs.microsoft.com/documentdb/?p=266",
+      tags: ["Evolutions et Innovations"],
+      summary: "Microsoft annonce l'extension DocumentDB pour VS Code (disponible, gratuite et open source), la recherche en texte intégral (préversion) et un contrôle d'accès par rôles plus fin par base et par collection. Elle ajoute aussi de nouvelles options de déploiement avec Azure Arc et Azure Local. Ces services restent compatibles avec MongoDB."
+    },
+    {
+      date: "2026-11-11",
+      title: "Faille critique dans MongoDB Server (CVE-2026-118383) : mise à jour de sécurité urgente",
+      source: "Datadog Security Labs",
+      url: "https://securitylabs.datadoghq.com/articles/cve-2026-118383-mongodb-server-use-after-free/",
+      tags: ["Securité et Performance"],
+      summary: "MongoDB a publié le 10 novembre une mise à jour de sécurité pour une faille critique (score CVSS 9,5) dans les jeux de réplicas. Un attaquant sans authentification peut faire planter le serveur et, sous certaines conditions, exécuter du code. Les versions corrigées sont notamment la 9.0.7, la 8.0.37 et la 7.0.48. Les instances autonomes ne sont pas concernées."
+    },
   ],
 
   // ----------------------------------------------------------
@@ -1047,16 +1105,16 @@ skillCategories: [
       {
       title: "Attestation de stage - 1ère année",
       description: "Vous trouverez mon attestation de stage de 1ère année ci-dessous :",
-      preview: "assets/1ere/IBA_Attestation_Stage.png", 
+      preview: "assets/1ere/IBA_Attestation_Stage.png",
       group: "attestations-stage",
-      file: "assets/1ere/IBA_Attestation_Stage.pdf"     
+      file: "assets/1ere/IBA_Attestation_Stage.pdf"
       },
       {
       title: "Attestation de stage - 2ème année",
       description: "Vous trouverez mon attestation de stage de 2ème année ci-dessous :",
-      preview: "assets/Images-venir.png", 
+      preview: "assets/Images-venir.png",
       group: "attestations-stage",
-      file: "assets/Images-venir.pdf"     
+      file: "assets/Images-venir.pdf"
       },
 
       // ... tes documents existants (Convention de stage, Attestation...) restent en dessous

@@ -260,7 +260,7 @@ function updateCompetenceMenu() {
   const status = document.querySelector("[data-comp-status]");
   if (!status) return;
   const comp = COMPETENCES.find(c => c.key === activeCompetence);
-  if (!comp) { status.textContent = "Choisis une compétence pour ne voir que les réalisations concernées."; return; }
+  if (!comp) { status.textContent = ""; return; }
   const n = projectsInScope().filter(p => projectHasCompetence(p, comp)).length;
   status.textContent = `${comp.code} — ${comp.label} : ${n} réalisation${n > 1 ? "s" : ""}. Clique à nouveau sur le bouton pour tout afficher.`;
 }
@@ -300,7 +300,7 @@ function renderProjectDetail() {
 
   if (proj.link || proj.repo) {
     const links = el("div", { class: "project-links" });
-    if (proj.link) links.appendChild(el("a", { text: "Voir la démo →", attrs: { href: proj.link, target: "_blank", rel: "noopener" } }));
+    if (proj.link) links.appendChild(el("a", { text: "Voir le compte →", attrs: { href: proj.link, target: "_blank", rel: "noopener" } }));
     if (proj.repo) links.appendChild(el("a", { text: "Code source →", attrs: { href: proj.repo, target: "_blank", rel: "noopener" } }));
     container.appendChild(links);
   }
@@ -694,8 +694,11 @@ function renderStagePage() {
     concBlock.appendChild(el("span", { class: "stage-block-tag", text: "Conclusion" }));
     if (Array.isArray(stage.conclusion)) {
       const list = el("ul", { class: "conclusion-list" });
-      stage.conclusion.forEach(t => list.appendChild(el("li", { text: t })));
-      concBlock.appendChild(list);
+      stage.conclusion.forEach(t => {
+        const negatif = typeof t === "object" && t.negatif; // point négatif : icône orange
+        list.appendChild(el("li", { class: negatif ? "conclusion-item--negatif" : "", text: typeof t === "object" ? t.text : t }));
+      });
+    concBlock.appendChild(list);
     } else {
       concBlock.appendChild(el("p", { text: stage.conclusion }));
     }
@@ -931,6 +934,43 @@ function initScrollReveal() {
   targets.forEach(t => observer.observe(t));
 }
 
+// Ordre des blocs de la page « Mon profil » :
+// présentation → formation → compétences → veille → parcours pro → vie associative.
+// Les blocs sont déplacés dans la page après leur construction (le HTML n'a pas besoin de changer).
+function reorderProfilePage() {
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  // Remonte jusqu'au bloc qui est un enfant direct de <main>
+  const blockOf = (selector) => {
+    let n = document.querySelector(selector);
+    if (!n) return null;
+    while (n && n.parentElement !== main) n = n.parentElement;
+    return n || null;
+  };
+
+  const intro = blockOf("[data-infos-perso]") || blockOf("[data-photo-container]");
+  const wanted = [
+    blockOf("[data-formations]"),
+    blockOf("[data-skills]"),
+    blockOf("[data-veille-apercu-theme], [data-veille-apercu-bornages]"),
+    blockOf("[data-experiences]"),
+    blockOf("[data-vie-associative]")
+  ];
+  if (!intro) return;
+
+  // On ne garde que les blocs présents, distincts les uns des autres et distincts de l'intro
+  const blocks = [];
+  wanted.forEach(b => { if (b && b !== intro && !blocks.includes(b)) blocks.push(b); });
+  if (!blocks.length) return;
+
+  let anchor = intro;
+  blocks.forEach(b => {
+    anchor.after(b);
+    anchor = b;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderNav();
   renderFooter();
@@ -949,6 +989,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderRectorat();
   renderStagePage();
   renderVeilleApercu();
+  reorderProfilePage();
   initNavToggle();
   initScrollTopButton();
   initFooterYear();
