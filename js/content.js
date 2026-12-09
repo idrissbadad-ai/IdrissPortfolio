@@ -172,7 +172,7 @@ const CONTENT = {
             },
             {
               title: "MongoDB et MongoDB Compass",
-              images: ["assets/1ere/Stage/pack_compass.png", "assets/1ere/Stage/BD_Nosql.png"],
+              images: ["assets/1ere/Stage/pack_compass.png"],
               caption: "MongoDB, une base de données NoSQL orientée documents, et son interface graphique MongoDB Compass : une mise en pratique de ma veille technologique sur le NoSQL.",
               competences: ["B1.6 — Organiser son développement professionnel"]
             },
@@ -270,7 +270,7 @@ const CONTENT = {
           intro: "J’ai créé la base MongoDB « gestion-tablettes » pour assurer la persistance des données : elles sont sauvegardées de façon permanente et ne disparaissent pas quand l’application ou la connexion est fermée. Elle contient la collection « eleves ». Sur MongoDB, une collection ressemble à une table classique, mais en plus souple : chaque document représente un collégien avec les informations de sa tablette, ce qui évite les jointures du modèle relationnel.",
           items: [
             {
-              image: "assets/1ere/Stage/BD_test.png",
+              images: [ "assets/1ere/Stage/BD_test.png", "assets/1ere/Stage/BD_Nosql.png" ],
               caption: "Import dans MongoDB Compass d’un fichier CSV de test contenant environ 16 000 enregistrements simulés.",
               explication: [
                 "Le fichier de test a été créé par un collègue du service. Un deuxième fichier, celui des tablettes, s’importe ensuite avec l’application : ses données sont ajoutées aux documents qui ont le même identifiant Apple.",
@@ -280,7 +280,7 @@ const CONTENT = {
               ]
             },
             {
-              images: ["assets/1ere/Stage/BD_document.png", "assets/1ere/Stage/BD_document_json.png"],
+              images: ["assets/1ere/Stage/BD_document.png"],
               caption: "Contenu d’un document de la collection « eleves » : informations de l’élève et tableau « appareilsAssocies » avec sa tablette.",
               explication: [
                 "Un document regroupe deux catégories d’informations. La première concerne l’élève : prénom, nom, classe, niveau, collège, Apple ID.",
