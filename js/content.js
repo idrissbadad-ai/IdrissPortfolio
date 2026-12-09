@@ -21,6 +21,17 @@ const PROJECT_CATEGORIES = [
   { key: "stage-2eme-annee", label: "Stage — 2ème année" }
 ];
 
+// Les 6 compétences du Bloc 1 : elles servent de boutons de filtre sur la page des réalisations.
+// "mot" = mot-clé retrouvé dans l'intitulé des compétences de chaque réalisation (sans accents).
+const COMPETENCES = [
+  { key: "patrimoine", code: "B1.1", label: "Gérer le patrimoine informatique",                              mot: "patrimoine" },
+  { key: "incidents",  code: "B1.2", label: "Répondre aux incidents et aux demandes d’assistance et d’évolution", mot: "incidents" },
+  { key: "presence",   code: "B1.3", label: "Développer la présence en ligne de l’organisation",             mot: "presence en ligne" },
+  { key: "projet",     code: "B1.4", label: "Travailler en mode projet",                                     mot: "mode projet" },
+  { key: "service",    code: "B1.5", label: "Mettre à disposition des utilisateurs un service informatique", mot: "mettre a disposition" },
+  { key: "pro",        code: "B1.6", label: "Organiser son développement professionnel",                     mot: "developpement professionnel" }
+];
+
 const CONTENT = {
 
   // ----------------------------------------------------------
@@ -29,21 +40,20 @@ const CONTENT = {
   profile: {
     firstName: "Idriss",
     lastName: "Badad",
-    role: "Étudiant BTS SIO — option SLAM",
+    role: "Étudiant en 2ème année de BTS SIO — option SLAM",
     email: "idriss.badad@campus-la-chataigneraie.org",
     // Laisse vide "" si tu n'as pas de lien, sinon mets l'URL complète
-    linkedin: "https://www.linkedin.com/feed/",
+    linkedin: "https://www.linkedin.com/in/idriss-badad-56aaa73a0/",
     github: "https://github.com/idrissbadad-ai",
     // Chemin vers ta photo. Dépose le fichier dans le dossier assets/
     // puis remplace ce chemin, ex: "assets/photo.jpg"
-    photo: "assets/Photo_CV.png",
-    aboutText: "En formation BTS SIO option SLAM, je développe mes compétences en programmation à travers ma formation et différents projets personnels. Je recherche un stage pour mettre mes connaissances en pratique, découvrir le monde professionnel et participer à des projets concrets. Motivé, curieux et autonome, je suis prêt à relever de nouveaux défis !"
+    photo: "",
+    aboutText: "Étudiant en 2ème année de BTS SIO option SLAM, je me spécialise dans le développement d'applications web. Lors de mon stage au Département de la Seine-Maritime, j'ai développé une application de suivi de tablettes avec SvelteKit et MongoDB, en me formant seul au framework dès la première semaine. J'ai aussi réalisé des projets en PHP/Symfony et avec SQL Server. Je réalise aussi une veille technologique sur le NoSQL et j'ai passé les certifications PIX et RGPD."
   },
     infosPersonnelles: [
-    { label: "Date de naissance", value: "24 avril 2007" },
-    { label: "Ville", value: "Franqueville-Saint-Pierre" },
-    { label: "Nationalité", value: "Française" },
-    { label: "Permis", value: "Permis B" }
+  { label: "Âge", value: "19 ans" },
+  { label: "Localisation", value: "Seine-Maritime (76)" },
+  { label: "Permis", value: "Permis B" }
   ],
 
   stages: {
@@ -51,150 +61,376 @@ const CONTENT = {
       label: "1ère année",
       lieu: "Département de la Seine-Maritime — Service Innovation et Développement (SID), Rouen",
       periode: "Du 25 mai au 26 juin 2026",
-      image: "assets/1ere/Stage/departemenr.jpeg", // photo/logo représentant l'organisme d'accueil
+      image: "assets/1ere/Stage/departemenr.jpeg",
 
-      intro: "Le Département de la Seine Maritime est une collectivité territoriale normande chargée de la gestion des aides sociales, des collèges et des infrastructures routières afin d'améliorer le quotidien de ses habitants. Pour ma part, j'ai intégré le Service Innovation et Développement (SID), qui se charge du développement et du maintien en conditions opérationnelles des logiciels du Département.",
+      intro: "Le Département de la Seine-Maritime est une collectivité territoriale normande, notamment chargée de l’action sociale, des collèges et des routes départementales. J’ai effectué mon stage au Service Innovation et Développement (SID), qui développe les logiciels du Département et assure leur maintien en conditions opérationnelles.",
 
-      probleme: "La gestion des tablettes prêtées était jusqu'ici réalisée au format papier, ce qui rendait le suivi complexe et peu sécurisé. Le prestataire chargé de la distribution avait besoin d'un outil centralisé pour suivre sa progression.",
+      probleme: "Existant : le suivi des tablettes prêtées aux collégiens se faisait sur papier, ce qui le rendait complexe et peu sécurisé. Besoin : le prestataire chargé de leur distribution voulait un outil centralisé pour suivre l’avancement de son travail, par établissement et par classe.",
 
-      solution: "Une application permettant d'importer les données des collégiens et des tablettes via des fichiers CSV, puis de faire évoluer le statut de chaque tablette (préparée / non préparée), avec une vue d'ensemble de l'avancement par établissement et par classe.",
+      solution: "Sujet du stage : développer une application web qui importe les données des collégiens et des tablettes à partir de fichiers CSV, permet de changer le statut de chaque tablette (préparée / non préparée) et affiche l’avancement par établissement et par classe.",
 
       parties: [
+
+        // ---------- 1. L'ENTREPRISE ----------
         {
-          title: "Organisation et suivi du projet",
-          intro: "Les tâches m'étaient transmises principalement via Microsoft Teams. Mon tuteur m'a ensuite fait découvrir RedMine, un outil de gestion de projet permettant de suivre mes tâches, leurs échéances et l'avancement global du projet.",
+          title: "Présentation de l’entreprise",
+          intro: "Le Département de la Seine-Maritime est une administration publique générale : il rend des services gratuits, ou presque, à tous les habitants du territoire. Ses usagers sont les collégiens, les personnes âgées, les personnes en situation de handicap, les communes, les agents du Département, les hôpitaux, les transports et le tourisme.",
+          points: [
+            {
+              title: "Structure",
+              text: "Organisation hiérarchico-fonctionnelle : l’information descend du haut vers le bas et chaque agent a un responsable spécialisé dans son domaine, comme souvent dans le service public."
+            },
+            {
+              title: "Mon service : le SID",
+              text: "Le Service Innovation et Développement développe et met en place les logiciels du Département, et les maintient en conditions opérationnelles."
+            },
+            {
+              title: "Les autres services informatiques",
+              text: "Le Service Application Départementale (SAD) et le Service Infrastructure Numérique et Production (SINP), qui s’occupe des systèmes et des réseaux."
+            }
+          ],
           items: [
             {
-              // TODO : capture du tableau de bord RedMine (page 3 du rapport)
-              image: ["assets/1ere/Stage/tableau_bord.png"],
-              text: "Travailler en mode projet : Utilisation de Teams pour transmettre les informations avec l'équipe.",
-              caption: "Tableau de bord RedMine utilisé pour suivre l'avancement des tâches confiées par mon tuteur.",
-              competences: ["B1.2 — Répondre aux incidents et aux demandes"]
-            },
-            {
-              // TODO : capture du tableau de bord RedMine (page 3 du rapport)
-              image: ["assets/1ere/Stage/Teams.png"],
-              text: "Travailler en mode projet : Utilisation de Teams pour transmettre les informations avec l'équipe.",
-              caption: "Tableau de bord RedMine utilisé pour suivre l'avancement des tâches confiées par mon tuteur.",
-              competences: ["B1.2 — Répondre aux incidents et aux demandes"]
-            },
-          ]
-        },
-        {
-          title: "Environnement technologique",
-          intro: "Le projet a été développé sur une VM Windows dédiée (accès sécurisé par double authentification), avec VSCodium comme IDE. Mon tuteur m'a confié SvelteKit, un framework jamais utilisé dans le service — j'ai dû m'y former en autonomie dès la première semaine via le tutoriel interactif officiel de Svelte.",
-          items: [
-            {
-              image: "assets/1ere/Stage/install_VM.png",
-              caption: "Machine virtuelle Windows dédiée au projet, isolée pour des raisons de sécurité.",
-              competences: ["B1.6 : Organiser son développement professionnel"],
-            },
-            {
-              // TODO : capture de tes prises de notes sur la réactivité Svelte (page 4-5 du rapport)
-              image: "assets/1ere/Stage/note.png",
-              caption: "Prises de notes durant l'autoformation SvelteKit : réactivité, routing par fichiers, composants réutilisables.",
-              competences: ["B1.6 : Organiser son développement professionnel"]
-            },
-            {
-              images: ["assets/1ere/Stage/pack_compass.png", "assets/1ere/Stage/BD_Nosql.png"],
-              caption: "Base de données NoSQL orientée documents avec MongoDB, gérée via l'interface graphique MongoDB Compass — mise en application directe de ma veille technologique sur le NoSQL.",
-              competences: ["B1.6 : Organiser son développement professionnel"]
+              image: "assets/1ere/Stage/organigramme.png",
+              caption: "Organigramme général du Département de la Seine-Maritime."
             }
           ]
         },
+        // ---------- MISSIONS RÉALISÉES ----------
         {
-          title: "Conception",
-          intro: "Avant de coder, j'ai conçu plusieurs maquettes sur Balsamiq pour cadrer les 3 pages attendues par le prestataire (connexion, vue d'ensemble, gestion), ainsi qu'un MCD pour structurer les données. Cette étape a permis de valider l'interface avec mon tuteur et le prestataire avant d'écrire la moindre ligne de code.",
+          title: "Mes missions pendant le stage",
+          intro: "Voici l’ensemble des missions qui m’ont été confiées, dans l’ordre où je les ai réalisées. Chacune est détaillée plus bas, avec les preuves.",
+          points: [
+            { title: "1. Me former à SvelteKit", text: "Autoformation avec le tutoriel officiel dès la première semaine, car le framework n’avait jamais été utilisé dans le service." },
+            { title: "2. Concevoir les maquettes", text: "Maquettes Balsamiq des 3 pages attendues (connexion, vue d’ensemble, gestion), validées avec mon tuteur et le prestataire." },
+            { title: "3. Modéliser et créer la base de données", text: "Modèle conceptuel de données, puis base MongoDB « gestion-tablettes » avec import d’un CSV de test d’environ 16 000 enregistrements." },
+            { title: "4. Développer l’application", text: "Connexion à la base, page de vue d’ensemble (avancement par établissement et par classe), tableau de gestion et filtres de recherche." },
+            { title: "5. Suivre et présenter le projet", text: "Suivi des tâches avec Redmine et présentation d’un PowerPoint aux prestataires pour exposer notre idée de l’application." },
+            { title: "6. Mettre le projet en ligne", text: "Publication sur GitHub pour que mon tuteur puisse tester l’application en conditions réelles." }
+          ]
+        },
+        // ---------- 2. ORGANISATION ET BESOINS ----------
+        {
+          title: "Organisation et suivi du projet",
+          intro: "Mon tuteur me transmettait principalement les tâches via Microsoft Teams, qui m’envoyait une notification sur mon poste. Teams me servait aussi à poser mes questions et à lui transmettre mes réalisations. Il m’a ensuite fait découvrir Redmine, un outil de gestion de projet : chaque tâche a un descriptif et une date limite, ce qui m’aide à savoir ce qui est prioritaire. Redmine permet aussi de suivre les anomalies et l’avancement grâce à un système de tickets.",
           items: [
             {
-              images: [
-              "assets/1ere/Stage/maquette_connexion.png",
-              "assets/1ere/Stage/maquette_vue_ensemble.png",
-              "assets/1ere/Stage/maquette_gestion.png"
-              ],
-              caption: "Maquette de la page de gestion, permettant aux techniciens de filtrer les élèves et préparer leurs tablettes.",
-              competences: ["B1.4 — Travailler en mode projet"],
-
+              image: "assets/1ere/Stage/tableau_bord.png",
+              text: "Suivre un projet avec Redmine : tâches, échéances et avancement.",
+              caption: "Tableau de bord Redmine utilisé pour suivre les tâches confiées par mon tuteur.",
+              competences: [
+                "B1.4 — Travailler en mode projet",
+                "B1.2 — Répondre aux incidents et aux demandes d’assistance et d’évolution"
+              ]
             },
             {
-              image: "assets/1ere/Stage/IBA_MCD.png",
-              caption: "Modèle Conceptuel de Données (MCD) de l'application.",
+              image: "assets/1ere/Stage/Teams.png",
+              text: "Communiquer avec l’équipe grâce à Microsoft Teams.",
+              caption: "Espace Microsoft Teams utilisé pour recevoir les tâches et échanger sur le projet.",
               competences: ["B1.4 — Travailler en mode projet"]
             }
           ]
         },
         {
-          title: "Base de données",
-          intro: "J'ai créé la base MongoDB « gestion-tablettes » avec une collection « eleves » : chaque document regroupe à la fois les informations de l'élève et celles de sa tablette associée, sans jointure — un exemple concret de la flexibilité du NoSQL par rapport au modèle relationnel classique.",
-          //image : "assets/1ere/Stage/MongoDB-Logo.png",
+          title: "Besoins du projet",
+          intro: "Pour bien comprendre les besoins du prestataire, nous avons organisé une réunion en visioconférence sur Teams avant de commencer.",
+          points: [
+            {
+              title: "Alimenter la base",
+              text: "La base de données doit être remplie à partir d’un fichier CSV contenant les informations de chaque collégien (nom, prénom, classe, etc.)."
+            },
+            {
+              title: "Importer les tablettes",
+              text: "Le prestataire importe ensuite, avec un bouton « Importer » sur le site, les fichiers CSV des tablettes attribuées à chaque élève."
+            },
+            {
+              title: "Préparer et suivre",
+              text: "Pour chaque élève, le prestataire passe la tablette en « préparée » et suit l’avancement de son travail."
+            },
+            {
+              title: "Respecter le format imposé",
+              text: "Le prestataire impose une structure précise pour les fichiers CSV. J’ai étudié ce cahier des charges pour que les données s’intègrent correctement dans MongoDB."
+            }
+          ]
+        },
+
+        // ---------- 3. ENVIRONNEMENT ET CONCEPTION ----------
+        {
+          title: "Environnement technologique",
+          intro: "J’ai développé le projet sur une machine virtuelle Windows dédiée, à l’accès sécurisé par double authentification, avec l’éditeur VSCodium. Mon tuteur m’a confié SvelteKit, un framework encore jamais utilisé dans le service : je m’y suis formé en autonomie dès la première semaine grâce au tutoriel interactif officiel de Svelte.",
           items: [
             {
-              // TODO : capture de la structure de la base / d'un document MongoDB (page 7 du rapport)
-              image: "assets/1ere/Stage/BD_structure.png",
-              caption: "Structure de la base « gestion-tablettes » et exemple de document stocké dans la collection « eleves ».",
+              image: "assets/1ere/Stage/install_VM.png",
+              caption: "Machine virtuelle Windows dédiée au projet, isolée pour des raisons de sécurité.",
               competences: ["B1.1 — Gérer le patrimoine informatique"]
             },
             {
-              // TODO : capture de l'import CSV dans MongoDB Compass (page 7-8 du rapport)
-              image: "assets/1ere/Stage/BD_test.png",
-              caption: "Alimentation de la base à partir d'un fichier CSV de test (~16 000 enregistrements simulés) via MongoDB Compass.",
-              competences: []
+              image: "assets/1ere/Stage/note.png",
+              caption: "Notes prises pendant mon autoformation à SvelteKit : réactivité, routage par fichiers et composants réutilisables.",
+              competences: ["B1.6 — Organiser son développement professionnel"]
+            },
+            {
+              images: ["assets/1ere/Stage/pack_compass.png", "assets/1ere/Stage/BD_Nosql.png"],
+              caption: "MongoDB, une base de données NoSQL orientée documents, et son interface graphique MongoDB Compass : une mise en pratique de ma veille technologique sur le NoSQL.",
+              competences: ["B1.6 — Organiser son développement professionnel"]
             }
           ]
         },
         {
-          title: "Développement",
-          intro: "La partie de création de la logique et mise en application des maquettes",
+          title: "Conception",
+          intro: "Avant de coder, j’ai réalisé sur Balsamiq les maquettes des 3 pages attendues par le prestataire (connexion, vue d’ensemble et gestion), ainsi qu’un MCD pour structurer les données. Cette étape a permis de valider l’interface avec mon tuteur et le prestataire avant le développement.",
+          points: [
+            {
+              title: "Page de connexion",
+              text: "Elle permet aux techniciens de s’authentifier de manière sécurisée et garantit la traçabilité des actions faites sur chaque tablette. Cette interface a été développée par un tiers."
+            },
+            {
+              title: "Page de vue d’ensemble",
+              text: "C’est une page de complétion : elle sert de point de repère pour suivre l’état d’avancement de la préparation des tablettes."
+            },
+            {
+              title: "Page de gestion",
+              text: "Elle permet de filtrer les données selon des critères d’identification de l’élève. Le technicien valide la préparation de la tablette avec une case à cocher dans le tableau."
+            }
+          ],
           items: [
             {
-              image: "assets/1ere/Stage/connexion_bdd.png",
-              caption: "Code de connexion à la base de donnée 'admin'",
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
+              images: [
+                "assets/1ere/Stage/maquette_connexion.png",
+                "assets/1ere/Stage/maquette_vue_ensemble.png",
+                "assets/1ere/Stage/maquette_gestion.png"
+              ],
+              caption: "Maquettes des pages de connexion, de vue d’ensemble et de gestion (filtrage des élèves et préparation des tablettes).",
+              competences: ["B1.4 — Travailler en mode projet"]
             },
             {
-              image: "assets/1ere/Stage/liaison_bdd_tableau.png",
-              caption: "Code de gestion des données pour les insérer dans les colonnes du tableau de gestion",
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
-            },
-            {
-              images: [ "assets/1ere/Stage/creation_filtres.png", "assets/1ere/Stage/resultat_filtres.png"],
-              caption: "Création de la zone de filtre pour faciliter la gestion des tablettes",
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
-            },
-
+              image: "assets/1ere/Stage/IBA_MCD.png",
+              caption: "Modèle Conceptuel de Données (MCD) de l’application.",
+              competences: ["B1.4 — Travailler en mode projet"]
+            }
           ]
         },
         {
-          title: "Résultats",
-          intro: "Après mon stage, le projet a été amélioré et développé par les équipes du Département. J’ai pu obtenir quelques images de l’évolution du projet grâce à mon tuteur.",
+          title: "Structure du projet",
+          intro: "J’ai organisé le dossier src selon les exigences de SvelteKit, en séparant les responsabilités pour faciliter la maintenance du code.",
           items: [
             {
-              images: ["assets/1ere/Stage/app_vue_avant.png","assets/1ere/Stage/resultat_vue_apres.png"],
-              caption: "Page de vue d'ensemble par établissement et par collège avec un pourcentage de préparation pour chaque niveau",
-              competences: ["B1.3 — Développer la présence en ligne de l'organisation"]
+              image: "assets/1ere/Stage/structure_src.png",
+              caption: "Arborescence du dossier src du projet SvelteKit.",
+              explication: [
+                "Le dossier src est le cœur de l’application. Il se divise en deux parties : lib et routes.",
+                "Le dossier lib contient les éléments réutilisables : il centralise la logique métier et les outils communs (server, services, types).",
+                "Le dossier routes correspond aux pages et aux endpoints. SvelteKit utilise un routage basé sur les fichiers : un dossier est une page (completion, gestion) ou une route (api).",
+                "Les fichiers +layout.server.ts et +page.server.ts contiennent la logique exécutée côté serveur."
+              ],
+              competences: ["B1.6 — Organiser son développement professionnel"]
+            },
+            {
+              image: "assets/1ere/Stage/completion_dossier.png",
+              caption: "Dossier « completion », créé avec le système de routage de SvelteKit.",
+              explication: [
+                "Le dossier completion correspond à la page : grâce au routage par fichiers, SvelteKit en fait une page de l’application.",
+                "+page.server.ts contient la logique côté serveur : la requête qui calcule les indicateurs.",
+                "+page.svelte et style.css s’occupent de l’affichage : ils transforment les chiffres bruts en une interface simple et lisible."
+              ],
+              competences: ["B1.6 — Organiser son développement professionnel"]
+            },
+            {
+              image: "assets/1ere/Stage/gestion_dossier.png",
+              caption: "Dossier « gestion » : composants, export, page principale et feuilles de style.",
+              explication: [
+                "Le dossier export contient server.ts, qui génère un fichier CSV à partir du tableau. Les fonctions d’export sont isolées du reste de la logique, ce qui rend le projet plus structuré.",
+                "Le dossier components regroupe des composants indépendants et réutilisables : AlertBanner (messages d’erreur ou d’information), ElevesTables (affichage des élèves sous forme de tableau), filtrage (filtres de recherche), PageActions (boutons et actions de la page) et PaginationControls (navigation entre les pages de résultats).",
+                "+page.svelte est la page principale du module : j’y organise l’interface, j’y intègre les composants et j’y mets la logique d’affichage et d’interaction.",
+                "style.css contient les styles principaux (couleurs, polices, marges) et style.additions.css les personnalisations (ajustements de mise en page, animations)."
+              ],
+              competences: ["B1.6 — Organiser son développement professionnel"]
+            }
+          ]
+        },
+
+        // ---------- 4. BASE DE DONNÉES ----------
+        {
+          title: "Base de données",
+          intro: "J’ai créé la base MongoDB « gestion-tablettes » pour assurer la persistance des données : elles sont sauvegardées de façon permanente et ne disparaissent pas quand l’application ou la connexion est fermée. Elle contient la collection « eleves ». Sur MongoDB, une collection ressemble à une table classique, mais en plus souple : chaque document représente un collégien avec les informations de sa tablette, ce qui évite les jointures du modèle relationnel.",
+          items: [
+            {
+              image: "assets/1ere/Stage/BD_structure.png",
+              caption: "Structure de la base « gestion-tablettes » et exemple de document de la collection « eleves ».",
+              competences: ["B1.1 — Gérer le patrimoine informatique"]
+            },
+            {
+              image: "assets/1ere/Stage/BD_test.png",
+              caption: "Import dans MongoDB Compass d’un fichier CSV de test contenant environ 16 000 enregistrements simulés.",
+              explication: [
+                "Le fichier de test a été créé par un collègue du service. Un deuxième fichier, celui des tablettes, s’importe ensuite avec l’application : ses données sont ajoutées aux documents qui ont le même identifiant Apple.",
+                "Je l’ai importé avec MongoDB Compass, qui crée automatiquement les documents à partir d’un fichier CSV ou JSON.",
+                "J’ai ajouté des lignes jusqu’à obtenir environ 16 000 enregistrements, le nombre approximatif de collégiens concernés, pour tester les performances de l’import à grande échelle avant la mise en production.",
+                "Les vraies données devaient être intégrées fin août, avec l’annuaire. Les fichiers auront la même structure que ceux de test."
+              ],
+              competences: ["B1.1 — Gérer le patrimoine informatique"]
+            },
+            {
+              images: ["assets/1ere/Stage/BD_document.png", "assets/1ere/Stage/BD_document_json.png"],
+              caption: "Contenu d’un document de la collection « eleves » : informations de l’élève et tableau « appareilsAssocies » avec sa tablette.",
+              explication: [
+                "Un document regroupe deux catégories d’informations. La première concerne l’élève : prénom, nom, classe, niveau, collège, Apple ID.",
+                "La seconde est un tableau d’objets nommé « appareilsAssocies ». Il contient les données de la tablette attribuée : numéro de série, nom de l’appareil, statut de préparation (prepareeOuiNon), etc.",
+                "Dans une base relationnelle, ces informations seraient réparties dans plusieurs tables reliées par des jointures. Avec MongoDB, je les imbrique dans un seul document.",
+                "Avantages : un schéma flexible, que je peux adapter selon les besoins, et toutes les informations utiles se lisent en une seule requête, ce qui améliore les performances en lecture."
+              ],
+              competences: ["B1.1 — Gérer le patrimoine informatique"]
+            }
+          ]
+        },
+
+        // ---------- 5. DÉVELOPPEMENT ----------
+        {
+          title: "Développement",
+          intro: "À partir des maquettes validées, j’ai développé l’application avec SvelteKit : connexion à la base de données, affichage des données dans un tableau et ajout de filtres.",
+          items: [
+            {
+              image: "assets/1ere/Stage/connexion_bdd.png",
+              caption: "Code de connexion à la base de données MongoDB.",
+              explication: [
+                "J’importe MongoClient et le type Db depuis le paquet « mongodb », qui permet à mon application de communiquer avec la base.",
+                "Je crée le client avec l’adresse du serveur MongoDB local (localhost, port 27017) et je prépare une variable db pour garder la connexion.",
+                "La fonction connectDB() vérifie d’abord si la connexion existe déjà (if (!db)). Si ce n’est pas le cas, elle se connecte avec client.connect() et sélectionne la base.",
+                "Grâce à cette vérification, la connexion n’est créée qu’une seule fois puis réutilisée par toutes les pages, au lieu d’en ouvrir une nouvelle à chaque requête.",
+                "La fonction renvoie la base (return db) et affiche un message dans la console pour confirmer la connexion."
+              ],
+              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
+            },
+            {
+              image: "assets/1ere/Stage/liaison_bdd_tableau.png",
+              caption: "Code côté serveur qui prépare les données de chaque élève pour le tableau de gestion.",
+              explication: [
+                "Pour chaque élève récupéré dans la base, je construis un objet propre avec seulement les informations dont le tableau a besoin.",
+                "L’identifiant MongoDB (_id) est converti en texte avec toString(), car l’objet d’origine ne peut pas être envoyé tel quel à la page.",
+                "Pour chaque champ, je prévois une valeur par défaut avec « || » : par exemple « Non défini » si le mot de passe est absent, ou une chaîne vide si le nom manque. Ainsi une donnée incomplète ne fait pas planter la page.",
+                "estPrepare vérifie d’abord que l’élève a bien une tablette (appareil). Si oui, il reprend son statut de préparation, avec false par défaut. Sinon, il renvoie false.",
+                "aUneTablette vaut true quand l’élève a un appareil associé. Le tableau s’en sert pour savoir s’il doit afficher la case à cocher."
+              ],
+              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
+            },
+            {
+              images: ["assets/1ere/Stage/creation_filtres.png", "assets/1ere/Stage/resultat_filtres.png"],
+              caption: "Code et résultat de la zone de filtres, qui facilite la recherche et la gestion des tablettes.",
+              explication: [
+                "Le bloc <svelte:head> définit le titre de l’onglet du navigateur, puis la page s’organise dans un conteneur avec le titre « Gestion des Tablettes ».",
+                "Le composant AlertBanner affiche les messages d’erreur ou d’information à partir des variables message et typeMessage.",
+                "Le composant PageActions contient le bouton d’import. Quand l’utilisateur choisit un fichier CSV, l’événement csvSelected déclenche la fonction handleCSV, qui importe les données.",
+                "Le composant Filtrage reçoit la liste de tous les élèves, ainsi que celles des collèges et des classes sans doublons, pour remplir les choix du filtre.",
+                "Les liens bind: relient chaque champ du filtre (numéro de série, prénom, nom, établissement, classe) à l’objet filtres de la page : dès que l’utilisateur tape ou choisit une valeur, la page est mise à jour automatiquement.",
+                "À chaque saisie ou changement, la fonction gererSaisieFiltre est appelée : elle met à jour la liste d’élèves affichée dans le tableau."
+              ],
+              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
+            }
+          ]
+        },
+        {
+          title: "Page de vue d’ensemble",
+          intro: "Cette page d’accueil sert de tableau de bord : elle affiche l’avancement de la préparation des tablettes avec des pourcentages calculés par établissement et par classe. Les techniciens voient tout de suite les établissements qui ont encore besoin d’une intervention, et chaque classe et chaque établissement est cliquable pour ouvrir la page de détails.",
+          items: [
+            {
+              image: "assets/1ere/Stage/completion_aggregation.png",
+              caption: "Requête d’agrégation MongoDB qui calcule l’avancement par collège et par classe.",
+              explication: [
+                "Une requête d’agrégation permet de calculer les indicateurs directement dans la base de données.",
+                "$group regroupe les données par collège, pour assembler les classes à l’intérieur.",
+                "$sum additionne le nombre total de tablettes (totalCollege) et celles déjà préparées (prepareesCollege) de chaque collège.",
+                "$push construit la liste des classes du collège, avec pour chacune son nom, son total et son nombre de tablettes préparées.",
+                "Le pourcentage est calculé dans la requête : tablettes préparées divisées par le total (avec $divide), multipliées par 100 (avec $multiply), puis arrondies à une décimale avec $round.",
+                "La page reçoit donc directement des résultats prêts à afficher."
+              ],
+              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
+            },
+            {
+              image: "assets/1ere/Stage/completion_resultat.png",
+              caption: "Résultat : la page « Niveau de complétion » avec le total de tablettes préparées et le pourcentage par collège et par classe.",
+              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
+            }
+          ]
+        },
+        {
+          title: "Page de gestion",
+          intro: "Pour respecter la maquette validée par le prestataire, la page est organisée en deux parties : un tableau avec les informations utiles des collégiens, et une barre de filtres pour trier les données selon un ou plusieurs critères. J’ai regroupé tous les fichiers de cette page dans un dossier « gestion ».",
+          items: [
+            {
+              image: "assets/1ere/Stage/gestion_resultat.png",
+              caption: "Page de gestion finale : barre de recherche multicritères et tableau dynamique.",
+              explication: [
+                "Par rapport à la maquette, j’ai ajouté une barre de recherche multicritères : nom, prénom, classe, collège et numéro de série.",
+                "Les résultats s’affichent dans un tableau dynamique avec l’Apple ID de l’élève, le mot de passe de la tablette, le numéro de tablette (numéro TAB), les éventuelles anomalies et le statut de préparation (préparée ou non préparée).",
+                "Le technicien valide la préparation directement dans le tableau avec une case à cocher."
+              ],
+              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
+            }
+          ]
+        },
+
+        // ---------- 6. RÉSULTATS ET COMPÉTENCES ----------
+        {
+          title: "Résultats",
+          intro: "Après mon stage, les équipes du Département ont poursuivi et amélioré le projet. Mon tuteur m’a transmis quelques captures qui montrent son évolution.",
+          items: [
+            {
+              images: ["assets/1ere/Stage/app_vue_avant.png", "assets/1ere/Stage/resultat_vue_apres.png"],
+              compare: true,
+              labels: ["Fin de mon stage", "Résultat final après mise en production"],
+              caption: "Page de vue d’ensemble : pourcentage de tablettes préparées par établissement et par classe.",
+              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
             },
             {
               images: ["assets/1ere/Stage/app_gestion.png", "assets/1ere/Stage/resultat_gestion_apres.png"],
-              caption: "Page de gestion qui nous permet de préparer les tablettes",
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
+              compare: true,
+              labels: ["Fin de mon stage", "Résultat final après mise en production"],
+              caption: "Page de gestion des tablettes : de ma version à la version mise en production.",
+              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
+            }
+          ]
+        },
+                {
+          title: "Compétences du Bloc 1 mises en œuvre",
+          points: [
+            {
+              title: "B1.2 — Répondre aux incidents et aux demandes d’assistance et d’évolution",
+              text: "Collecter, suivre et orienter des demandes : avec Redmine, j’ai découpé mon travail en tâches, suivi mes priorités et respecté les dates limites."
+            },
+            {
+              title: "B1.4 — Travailler en mode projet",
+              text: "Analyser les objectifs et les modalités d’organisation d’un projet : j’ai analysé le besoin des techniciens et conçu la maquette sur Balsamiq, validée avec mon tuteur et les prestataires avant de coder."
+            },
+            {
+              title: "B1.5 — Mettre à disposition des utilisateurs un service informatique",
+              text: "Déployer un service : j’ai publié le projet sur un dépôt GitHub, ce qui a permis à mon tuteur de tester l’application en conditions réelles et de préparer son déploiement."
+            },
+            {
+              title: "B1.6 — Organiser son développement professionnel",
+              text: "Mettre en place son environnement d’apprentissage personnel : j’ai appris SvelteKit seul avec le tutoriel officiel et mes notes, puis MongoDB, deux technologies nouvelles pour moi. Mon thème de veille sur le NoSQL m’a aidé à comprendre ce choix de base de données."
             }
           ]
         }
       ],
 
       competencesComplementaires: [
-      {
-        text: "Travailler en mode projet : Présentation d'un PowerPoint aux prestataires afin de leur montrer notre idée pour la réalisation de l'application.",
-        image: "assets/1ere/Stage/PPW_1.png"                                 
-      }     
+        {
+          text: "Travailler en mode projet : présentation d’un PowerPoint aux prestataires pour leur exposer notre idée de l’application.",
+          image: "assets/1ere/Stage/PPW_1.png"
+        }
       ],
 
-      conclusion: "Ce stage m'a donné une vision concrète du monde professionnel et des méthodes de travail en équipe de développement. J'ai consolidé des compétences techniques solides sur SvelteKit, tout en développant mon autonomie, notamment face au manque de support technique sur une technologie encore récente pour le service. Cette expérience a confirmé mon intérêt pour le développement web."
+      conclusion: [
+        "Une vision concrète du travail en équipe de développement.",
+        "Des bases solides sur SvelteKit et MongoDB, sur une application complète née d’un besoin réel.",
+        "Une vraie autonomie : sur un framework nouveau pour le service, j’ai résolu mes problèmes seul grâce à la documentation.",
+        "Un intérêt confirmé pour le développement web."
+      ]
     },
 
-      "2eme-annee": {
+    "2eme-annee": {
       label: "2ème année",
-      lieu: "Ca va venir Inchallah......",
+      lieu: "Stage à venir",
       periode: "",
       image: "",
       intro: "",
@@ -203,7 +439,7 @@ const CONTENT = {
       parties: [],
       competencesComplementaires: [],
       conclusion: ""
-    },
+    }
   },
 
   // ----------------------------------------------------------
@@ -240,7 +476,7 @@ const CONTENT = {
       poste: "Stage de 1ère année - BTS SIO",
       entreprise : "Hôtel du Département de la Seine-Maritime",
       periode: "Mai 2026 - Juin 2026",
-      description: "Réalisaion d'une application de gestion de tablette."
+      description: "Service Innovation et Développement : application web de suivi de la préparation des tablettes des collégiens (SvelteKit, MongoDB), de la maquette Balsamiq jusqu'à la mise en ligne sur GitHub."
     },
     {
       poste: "Employé Polyvalent",
@@ -249,7 +485,7 @@ const CONTENT = {
       description: "Gestion du stress et du travail en équipe."
     },
     {
-      poste: "Shit",
+      poste: "Vendeur Polyvalent",
       entreprise: "Boutique de prêt-à-porter",
       periode: "Novembre 2023 – Janvier 2024", // renseigne les dates exactes
       description: "Autonomie et sens des responsabilités." // renseigne les missions réalisées
@@ -262,7 +498,7 @@ const CONTENT = {
 skillCategories: [
   {
     category: "Développement web",
-    items: ["HTML", "CSS", "PHP", "Symfony"]
+    items: ["HTML", "CSS", "PHP", "Symfony", "SvelteKit (acquis en stage)"]
   },
   {
     category: "Langages de programmation",
@@ -270,7 +506,7 @@ skillCategories: [
   },
   {
     category: "Bases de données",
-    items: ["MySQL","SQL Server","SQL (requêtes, manipulation de données)","NoSQL","MongoDB"]
+    items: ["MySQL","SQL Server","SQL (requêtes, manipulation de données)","Procédures stockées (SQL Server)","Spécialisation d'entité (héritage)","NoSQL","MongoDB", "MongoDB Compass"]
   },
   {
     category: "Systèmes, virtualisation et infrastructure",
@@ -285,7 +521,20 @@ skillCategories: [
   },
   {
     category: "Outils et conception",
-    items: ["Rider (IDE)","Balsamiq"]
+    items: ["Rider (IDE)","VS Code","Balsamiq (maquettes)","Redmine (suivi de projet)","Git / GitHub"]
+  },
+  {
+    category: "Cybersécurité",
+    items: [
+      { name: "RGPD (certifié)", link: "realisation-detail.html?id=certifications-rgpd" },
+      "Gestion des utilisateurs et des habilitations (Windows)",
+      "Sécurisation de systèmes",
+      "Veille cybersécurité (site Cybernews)"
+    ]
+  },
+  {
+    category: "Veille technologique",
+    items: ["Thème : le NoSQL", "Feedly / Inoreader (flux RSS)", "Google Alertes", "Newsletters techniques", "TalkWalker, MailBrew, FlipBoard"]
   }
 ],
   // ----------------------------------------------------------
@@ -310,24 +559,24 @@ skillCategories: [
       title: "Développement de mon portfolio",
       categorie: "1ere-annee", // valeurs possibles : "1ere-annee", "2eme-annee", "stage-1ere-annee", "stage-2eme-annee"
       context: "Projet Professionnel",
-      competences: ["Développer la présence en ligne de l'organisation : Participer à l'évolution d'un site web exploitant les données de l'organisation.", "Travailler en mode projet : Evaluer les indicateurs de suivi d'un projet et analyser les écarts", "Mettre à disposiition des utilisateurs un système informatique : Déployer un service", "Organiser son développement professionnel : Mettre en oeuvre des outils et stratégies de veille informationnelle"],
+      competences: ["Développer la présence en ligne de l'organisation : Participer à l'évolution d'un site web exploitant les données de l'organisation", "Travailler en mode projet : Évaluer les indicateurs de suivi d'un projet et analyser les écarts", "Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "J’ai conçu et développé un site web afin d’y présenter mon portfolio et mes différentes réalisations.",
       gallery: [
         {
           image: "assets/1ere/Projets/1/Site_wix.png",
-          caption: "1- J'avais essayer de concevoir mon site sur WIX mais la limite technique des modules de base m'ont rendus difficile la tache donc j'ai basculer sur ia pour avoir une liberte de creation."
+          caption: "1- J'avais essayé de concevoir mon site sur Wix, mais les limites techniques des modules de base m'ont rendu la tâche difficile. J'ai donc basculé sur une IA pour avoir plus de liberté de création."
         },
         {
           image: "assets/1ere/Projets/1/Dev_portfolio_projet.png",
-          caption: "2- Ce portfolio se concentre sur mon profil, il est comme une sorte de fentre pour me decourvir."
+          caption: "2- Ce portfolio se concentre sur mon profil : c'est une sorte de fenêtre pour me découvrir."
         },
         {
           image: "assets/1ere/Projets/1/Veille.png",
-          caption: "3- Dans ce portfolio on peut donc retrouver une pafrtie destine a ma veille sur le NoSQL."
+          caption: "3- Dans ce portfolio, on retrouve aussi une partie destinée à ma veille sur le NoSQL."
         },
         {
           image: "assets/1ere/Projets/1/Git.png",
-          caption: "4- Afin de rendre mon site accesible pour tous j'ai du deployer ce dernier sur github sous forme de projet."
+          caption: "4- Pour rendre mon site accessible à tous, j'ai dû le déployer sur GitHub sous forme de projet."
         }
       ]
     },
@@ -335,15 +584,15 @@ skillCategories: [
       title: "Développement de mon site Cybernews",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: ["Développer la présence en ligne de l'organisation : Participer à l'évolution d'un site web exploitant les données de l'organisation.", "Travailler en mode projet : Evaluer les indicateurs de suivi d'un projet et analyser les écarts", "Mettre à disposiition des utilisateurs un système informatique : Déployer un service", "Organiser son développement professionnel : Mettre en oeuvre des outils et stratégies de veille informationnelle"],
-      description: "J'ai développement un site qui regroupe plusieurs actualités autour du cyber en Europe.",
+      competences: ["Travailler en mode projet : Évaluer les indicateurs de suivi d'un projet et analyser les écarts", "Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
+      description: "J'ai développé un site qui regroupe plusieurs actualités autour du cyber en Europe.",
       link: "",
       image: "",
       gallery: [
-        { image: "assets/1ere/Projets/BDD_Cybernews.png", caption: "Etape 1 : Réalisation de la base de donnée qui va garder les données sur PhpMyAdmin ." },
+        { image: "assets/1ere/Projets/BDD_Cybernews.png", caption: "Etape 1 : Réalisation de la base de données qui va garder les données sur phpMyAdmin." },
         { image: "assets/1ere/Projets/Code_gestion_news.png", caption: "Etape 2 : Code qui permet de classer chaque news dans une catégorie spécifique." },
-        { image: "assets/1ere/Projets/Code_menu.png", caption: "Etape 3 : Création du menu dans un fichier include afin de le réutiliser dans toute les pages du site." },
-        { image: "assets/1ere/Projets/Résultat_cybernews.png", caption: "Etape 4 : Résultat finale." }
+        { image: "assets/1ere/Projets/Code_menu.png", caption: "Etape 3 : Création du menu dans un fichier include afin de le réutiliser dans toutes les pages du site." },
+        { image: "assets/1ere/Projets/2/Résultat_cybernews.png", caption: "Etape 4 : Résultat final." }
 
 
       ]
@@ -352,30 +601,30 @@ skillCategories: [
       title: "Gestion et administration des utilisateurs",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: ["Gérer le patrimoine informatique : Mettre en place et vérifier les niveaux d'habilitation associés à un service ", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les services réseau et système, applicatifs ", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
-      description: "J'ai réalisé un tp sur la création et la gestion des utilisateurs sur Windows de différente manière.",
+      competences: ["Gérer le patrimoine informatique : Mettre en place et vérifier les niveaux d'habilitation associés à un service", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les services réseau et système, applicatifs"],
+      description: "J'ai réalisé un TP sur la création et la gestion des utilisateurs sur Windows, de différentes manières.",
       link: "",
       image: "assets/Admin.jpeg",
       gallery: [
         { image: "assets/1ere/Projets/Creation_user.png", caption: "Invite de commande : Création d'un utilisateur via l'invite de commande windows." },
         { image: "assets/1ere/Projets/Gestion_user.png", caption: "Invite de commande : Création d'un groupe afin d'y insérer les utilisateurs qui y correspondent." },
-        { image: "assets/1ere/Projets/Gestion_user2.png", caption: "Invite de commande : Insertion des utiliseteurs dans le groupe dédier." },
-        { image: "assets/1ere/Projets/", caption: "Interface Windows : Création d'un utilisateur via l'interface Windows." },
-        { image: "assets/1ere/Projets/", caption: "Interface Windows : Création d'un groupe afin d'y insérer les utilisateurs qui y correspondent." },
-        { image: "assets/1ere/Projets/", caption: "Interface Windows : Insertion des utiliseteurs dans le groupe dédier." },
+        { image: "assets/1ere/Projets/Gestion_user2.png", caption: "Invite de commande : Insertion des utilisateurs dans le groupe dédié." },
+        { image: "", /* à compléter : nom du fichier */ caption: "Interface Windows : Création d'un utilisateur via l'interface Windows." },
+        { image: "", /* à compléter : nom du fichier */ caption: "Interface Windows : Création d'un groupe afin d'y insérer les utilisateurs qui y correspondent." },
+        { image: "", /* à compléter : nom du fichier */ caption: "Interface Windows : Insertion des utilisateurs dans le groupe dédié." },
       ]
     },
     {
-      title: "Installation et paramétrage d'outils de développement (IDE, VS Code, GitHub...)",
+      title: "Installation et paramétrage d'outils de développement",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d'intégration et d'acceptation d'un service", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
+      description: "Au fil de mon BTS et à travers mes stages j'ai du adapater mon environnement de travail on installant et parametrabt différentes outils de développement",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "assets/1ere/Projets/4/Outils_dev.jpg",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Projets/4/ErrorLens_VS.png", caption: "Décris ce que montre cette capture." },
+        { image: "assets/1ere/Projets/4/Erreur_VS.png", caption: "Décris ce que montre cette capture." }
       ]
     },
     {
@@ -383,7 +632,7 @@ skillCategories: [
       categorie: "1ere-annee",
       context: "Projet Professionnel",
       competences: ["Gérer le patrimoine informatique : Vérifier le respect des règles d’utilisation des ressources numériques", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel, Gérer son identité professionnelle"],
-      description: "J'ai réalisé les activtés RGPD ce qui m'a permis d'obtenir les certifications agréé par le RGPD.",
+      description: "J'ai réalisé les activités RGPD, ce qui m'a permis d'obtenir les certifications agréées par le RGPD.",
       link: "",
       image: "assets/Certifications/Certif_RGPD.jpg",
       galleryStyle: "compact",   
@@ -400,7 +649,7 @@ skillCategories: [
       categorie: "1ere-annee",
       context: "Projet Professionnel",
       competences: ["Gérer le patrimoine informatique : Vérifier le respect des règles d’utilisation des ressources numériques", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel, Gérer son identité professionnelle"],
-      description: "J'ai passé les epreuves PIX",
+      description: "J'ai passé les épreuves PIX.",
       link: "",
       image: "assets/PIX.png",
       galleryStyle: "compact",   
@@ -414,7 +663,7 @@ skillCategories: [
       title: "Veille Technologique",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Mettre en œuvre des outils et stratégies de veille informationnelle"],
+      competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
       link: "",
       image: "assets/1ere/Images-venir.png",
@@ -427,8 +676,8 @@ skillCategories: [
       title: "Création d'un Linkedin",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: [],
-      description: "Création d'un compte Linkedin pour promouvoir ma profil aux entreprises",
+      competences: ["Développer la présence en ligne de l'organisation : Participer à la valorisation de l’image de l’organisation sur les médias numériques"],
+      description: "Création d'un compte LinkedIn pour promouvoir mon profil auprès des entreprises.",
       link: "https://www.linkedin.com/in/idriss-badad-56aaa73a0/",
     },
     
@@ -449,79 +698,129 @@ skillCategories: [
       title: "Prise en main et montée en compétences sur le framework Svelte",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications", "Organiser son développement professionnel : Développer son projet professionnel"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
+      description: "SvelteKit n’avait encore jamais été utilisé dans le service. Je me suis formé en autonomie dès la première semaine avec le tutoriel interactif officiel de Svelte, en prenant des notes sur la réactivité, le routage par fichiers et les composants réutilisables, avant de les appliquer à l’application.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Stage/note.png", caption: "Notes prises pendant mon autoformation à SvelteKit : réactivité, routage par fichiers et composants réutilisables." }
       ]
     },
     {
       title: "Conception et réalisation de maquettes d’interface utilisateur",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications", "Travailler en mode projet : Évaluer les indicateurs de suivi d’un projet et analyser les écarts"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Travailler en mode projet : Analyser les objectifs et les modalités d’organisation d’un projet", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
+      description: "Avant de coder, j’ai réalisé sur Balsamiq les maquettes des 3 pages attendues par le prestataire : connexion, vue d’ensemble et gestion. Elles ont été présentées au prestataire et validées avec mon tuteur avant le développement.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Stage/maquette_connexion.png", caption: "Maquette de la page de connexion." },
+        { image: "assets/1ere/Stage/maquette_vue_ensemble.png", caption: "Maquette de la page de vue d’ensemble : niveau de complétion par établissement et par classe." },
+        { image: "assets/1ere/Stage/maquette_gestion.png", caption: "Maquette de la page de gestion : filtres, tableau des élèves et case à cocher pour préparer la tablette." }
       ]
     },
     {
       title: "Réalisation d’un modèle conceptuel de données (CDM)",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications","Gérer le patrimoine informatique : Exploiter des référentiels, normes et standards adoptés par le prestataire informatique", "Collecter, suivre et orienter des demandes : Répondre aux incidents et aux demandes d’assistance et d’évolution"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Gérer le patrimoine informatique : Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"],
+      description: "J’ai conçu le modèle conceptuel de données de l’application pour structurer les informations sur les élèves et leurs tablettes, avant de créer la base de données.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Stage/IBA_MCD.png", caption: "Modèle Conceptuel de Données (MCD) de l’application." }
       ]
     },
     {
       title: "Conception et mise en place d’une base de données NoSQL ",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications","Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d’intégration et d’acceptation d’un service","Organiser son développement professionnel : Développer son projet professionnel"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d’intégration et d’acceptation d’un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
+      description: "J’ai créé la base MongoDB « gestion-tablettes » avec la collection « eleves », où chaque document regroupe un élève et sa tablette, ce qui évite les jointures. J’y ai importé avec MongoDB Compass un fichier CSV de test d’environ 16 000 enregistrements simulés, pour tester les performances de l’import.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Stage/BD_structure.png", caption: "Structure de la base « gestion-tablettes » et exemple de document de la collection « eleves »." },
+        { image: "assets/1ere/Stage/BD_test.png", caption: "Import dans MongoDB Compass d’un fichier CSV de test d’environ 16 000 enregistrements simulés." }
       ]
     },
     {
       title: "Développement d’une application de gestion de tablette web avec le framework Svelte",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications, Suivre et orienter des demandes ","Travailler en mode projet : Planifier les activités, Évaluer les indicateurs de suivi d’un projet et analyser les écarts","Organiser son développement professionnel : Développer son projet professionnel"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications, Suivre et orienter des demandes", "Travailler en mode projet : Planifier les activités, Évaluer les indicateurs de suivi d’un projet et analyser les écarts", "Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d’intégration et d’acceptation d’un service", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
+      description: "J’ai développé avec SvelteKit une application web qui permet aux prestataires de suivre la préparation des tablettes des collégiens : une page de vue d’ensemble (avancement par établissement et par classe) et une page de gestion avec tableau et filtres. J’ai réalisé les maquettes, la base de données, la connexion à la base, le tableau et les filtres.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
+      image: "",
       gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
+        { image: "assets/1ere/Stage/completion_resultat.png", caption: "Page de vue d’ensemble : total de tablettes préparées et pourcentage par collège et par classe." },
+        { image: "assets/1ere/Stage/resultat_filtres.png", caption: "Page de gestion : filtres de recherche et tableau des élèves." }
+      ]
+    },
+    {
+      title: "Suivi du projet avec Redmine et Teams",
+      categorie: "stage-1ere-annee",
+      context: "Projet Professionnel",
+      competences: ["Travailler en mode projet : Planifier les activités, Évaluer les indicateurs de suivi d’un projet et analyser les écarts", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Collecter, suivre et orienter des demandes"],
+      description: "Mon tuteur me confiait les tâches via Microsoft Teams. Je les suivais dans Redmine : découpage en tâches, priorités et dates limites, pour respecter les échéances du projet.",
+      link: "",
+      image: "",
+      gallery: [
+        { image: "assets/1ere/Stage/tableau_bord.png", caption: "Tableau de bord Redmine utilisé pour suivre les tâches confiées par mon tuteur." },
+        { image: "assets/1ere/Stage/Teams.png", caption: "Espace Microsoft Teams utilisé pour recevoir les tâches et échanger sur le projet." }
+      ]
+    },
+    {
+      title: "Présentation du projet aux prestataires",
+      categorie: "stage-1ere-annee",
+      context: "Projet Professionnel",
+      competences: ["Travailler en mode projet : Analyser les objectifs et les modalités d’organisation d’un projet"],
+      description: "Avant de développer, j’ai présenté un PowerPoint aux prestataires pour leur exposer notre idée de l’application et valider avec eux les objectifs et l’organisation du projet.",
+      link: "",
+      image: "",
+      gallery: [
+        { image: "assets/1ere/Stage/PPW_1.png", caption: "Diapositive de la présentation de l’application aux prestataires." }
+      ]
+    },
+    {
+      title: "Développement de la page de vue d’ensemble (agrégation MongoDB)",
+      categorie: "stage-1ere-annee",
+      context: "Projet Professionnel",
+      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications"],
+      description: "J’ai développé la page d’accueil de l’application : un tableau de bord qui affiche l’avancement de la préparation des tablettes par collège et par classe, à partir d’une requête d’agrégation MongoDB.",
+      link: "",
+      image: "",
+      gallery: [
+        { image: "assets/1ere/Stage/completion_dossier.png", caption: "Dossier « completion », créé avec le système de routage de SvelteKit." },
+        { image: "assets/1ere/Stage/completion_aggregation.png", caption: "Requête d’agrégation MongoDB qui calcule l’avancement par collège et par classe." },
+        { image: "assets/1ere/Stage/completion_resultat.png", caption: "Résultat : total de tablettes préparées et pourcentage par collège et par classe." }
+      ]
+    },
+    {
+      title: "Développement de la page de gestion : tableau et filtres",
+      categorie: "stage-1ere-annee",
+      context: "Projet Professionnel",
+      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications", "Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d’intégration et d’acceptation d’un service"],
+      description: "J’ai développé la page de gestion des tablettes, conforme à la maquette validée : un tableau des élèves, une case à cocher pour valider la préparation et une barre de filtres multicritères.",
+      link: "",
+      image: "",
+      gallery: [
+        { image: "assets/1ere/Stage/gestion_dossier.png", caption: "Dossier « gestion » : composants, export, page principale et feuilles de style." },
+        { image: "assets/1ere/Stage/creation_filtres.png", caption: "Code de la zone de filtres." },
+        { image: "assets/1ere/Stage/resultat_filtres.png", caption: "Résultat de la zone de filtres." },
+        { image: "assets/1ere/Stage/gestion_resultat.png", caption: "Page de gestion finale : barre de recherche multicritères et tableau dynamique." }
       ]
     },
     {
       title: "Mise en ligne et gestion du projet via GitHub ",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Collecter, suivre et orienter des demandes ","Mettre à disposition des utilisateurs un service informatique : Déployer un service"],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      competences: ["Mettre à disposition des utilisateurs un service informatique : Déployer un service"],
+      description: "J’ai publié le projet sur un dépôt GitHub. Cela a permis à mon tuteur d’accéder directement à l’application, de tester une première version en conditions réelles et de préparer son futur déploiement.",
       link: "",
       image: "assets/1ere/Images-venir.png",
-      gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
-      ]
+      gallery: []
     },
     {
       title: "A venir...",
@@ -600,11 +899,6 @@ skillCategories: [
         name: "Inoreader",
         description: "Agrégation et suivi des flux RSS provenant de blogs et sites spécialisés dans les technologies et les bases de données.",
         url: ""
-      },
-      {
-        name: "A venir pour Septembre",
-        description: "",
-        url: ""
       }
     ],
 
@@ -613,8 +907,12 @@ skillCategories: [
       intro: "Voici comment j'ai concrètement appliqué mes recherches sur le NoSQL dans un projet.",
       points: [
         {
-          title: "A FAIRE OU CHANGER : Test avec MongoDB",
+          title: "Test avec MongoDB",
           description: "Installation d'une base MongoDB en local, création d'une collection de test pour comparer la structuration des données avec une base relationnelle classique."
+        },
+        {
+          title: "Application pendant mon stage",
+          description: "J'ai utilisé MongoDB et MongoDB Compass pour créer la base « gestion-tablettes » d'une application de suivi de tablettes. Chaque document regroupe un élève et sa tablette, sans jointure, et j'ai testé l'import d'environ 16 000 enregistrements."
         }
       ]
     }
@@ -626,7 +924,7 @@ skillCategories: [
       date: "2026-03-26",
       title: "MongoDB continue de développer son utilisation dans l'IA",
       source: "InfoQ",
-      url: "https://www.infoq.com/presentations/MongoDB-evolution/?topicPageSponsorship=8f193681-1bdc-4ec4-a99d-7c560124ba35&_gl=1*c2djmr*_up*MQ..*_ga*MzI4NTk4MjMwLjE3ODgxMTYxNzI.*_ga_VMVPD4D2JY*czE3ODgxMTYxNzEkbzEkZzAkdDE3ODgxMTYxNzEkajYwJGwwJGgw",
+      url: "https://www.infoq.com/presentations/MongoDB-evolution/",
       tags: ["Evolutions et Innovations"],
       summary: "Une présentation publiée le 26 mars 2026 sur InfoQ revient sur l'évolution de MongoDB et sur la manière dont la base s'est développée depuis sa création. Les intervenants expliquent notamment comment son modèle de documents et son approche open source ont participé à son adoption. C'est une actualité assez simple pour comprendre pourquoi MongoDB est devenu l'une des bases NoSQL les plus connues"
     },
@@ -635,7 +933,7 @@ skillCategories: [
       date: "2026-03-31",
       title: "MongoDB face à PostgreSQL : deux approches différentes",
       source: "UpCloud",
-      url: "https://www.techradar.com/pro/security/mongodb-instances-are-being-hit-in-data-extortion-attacks-so-make-sure-youre-protected?utm_source=chatgpt.com",
+      url: "", // À RETROUVER : lien de l'article UpCloud (MongoDB face à PostgreSQL)
       tags: ["Securité et Performance"],
       summary: "Cet article compare MongoDB et PostgreSQL. Il explique que MongoDB est particulièrement intéressant lorsque les données évoluent rapidement et doivent être distribuées facilement, tandis que PostgreSQL reste très adapté aux données relationnelles et aux transactions. L'article montre surtout qu'il ne faut pas chercher à savoir quelle technologie est « meilleure », mais choisir celle qui correspond au besoin."   
     },
@@ -645,7 +943,7 @@ skillCategories: [
       date: "2026-04-20",
       title: "Redis s'intéresse au machine learning",
       source: "Redis",
-      url: "https://www.infoq.com/presentations/MongoDB-evolution/?topicPageSponsorship=8f193681-1bdc-4ec4-a99d-7c560124ba35&_gl=1*c2djmr*_up*MQ..*_ga*MzI4NTk4MjMwLjE3ODgxMTYxNzI.*_ga_VMVPD4D2JY*czE3ODgxMTYxNzEkbzEkZzAkdDE3ODgxMTYxNzEkajYwJGwwJGgw",
+      url: "https://redis.io/blog/introducing-redis-feature-form/",
       tags: ["Evolutions et Innovations"],
       summary: "Redis a présenté Redis Feature Form, une solution destinée à faciliter la gestion des données utilisées par les modèles de machine learning. L'objectif est de permettre aux équipes de mieux préparer et fournir les données nécessaires à leurs modèles."
     },
@@ -653,7 +951,7 @@ skillCategories: [
       date: "2026-04-27",
       title: "Redis améliore la surveillance de ses applications",
       source: "Redis",
-      url: "https://redis.io/blog/introducing-redis-feature-form/?utm_source=chatgpt.com",
+      url: "", // À RETROUVER : lien de l'article Redis sur OpenTelemetry
       tags: ["Securité et Performance"],
       summary: "Redis a présenté une intégration avec OpenTelemetry pour permettre aux développeurs de mieux observer les applications utilisant Redis. L'objectif est de suivre plus facilement les performances et de détecter les problèmes."
     },
@@ -663,15 +961,15 @@ skillCategories: [
       date: "2026-05-07",
       title: "MongoDB adapte sa plateforme à l'IA",
       source: "MongoDB",
-      url: "https://www.mongodb.com/company/newsroom/press-releases/mongodb-makes-enterprise-ai-production-ready?utm_source=chatgpt.com",
+      url: "https://www.mongodb.com/company/newsroom/press-releases/mongodb-makes-enterprise-ai-production-ready",
       tags: ["Evolutions et Innovations"],
       summary: "MongoDB a annoncé de nouvelles fonctionnalités destinées à faciliter le développement d'applications utilisant l'intelligence artificielle. L'entreprise cherche notamment à réunir les données, la recherche et les fonctionnalités nécessaires aux agents IA dans une même plateforme."
     },
     {
       date: "2026-05-05",
-      title: "Redis Iris permet aux IA d'utiliser les données d'une entreprise",
+      title: "Redis corrige plusieurs failles de sécurité",
       source: "Redis",
-      url: "https://redis.io/blog/security-advisory-cve202623479-cve202625243-cve-2026-25588-cve202625589-cve-2026-23631/?utm_source=chatgpt.com",
+      url: "https://redis.io/blog/security-advisory-cve202623479-cve202625243-cve-2026-25588-cve202625589-cve-2026-23631/",
       tags: ["Securité et Performance"],
       summary: "Redis a annoncé la correction de plusieurs vulnérabilités de sécurité affectant certaines versions de Redis. Certaines de ces failles pouvaient, dans certaines conditions, permettre à un utilisateur authentifié de provoquer des problèmes importants sur le serveur. Redis a donc publié des correctifs et recommande aux utilisateurs de mettre leurs versions à jour."
     },
@@ -681,7 +979,7 @@ skillCategories: [
       date: "2026-06-30",
       title: "MongoDB améliore l'accès aux données pour les entreprises",
       source: "MongoDB",
-      url: "https://investors.mongodb.com/news-releases/news-release-details/mongodb-delivers-accurate-ai-retrieval-wherever-enterprise-data?utm_source=chatgpt.com",
+      url: "https://investors.mongodb.com/news-releases/news-release-details/mongodb-delivers-accurate-ai-retrieval-wherever-enterprise-data",
       tags: ["Securité et Performance"],
       summary: "MongoDB a annoncé de nouvelles possibilités pour permettre aux entreprises d'utiliser leurs données avec des applications d'IA, y compris dans des environnements privés ou sur leurs propres infrastructures. L'objectif est notamment de permettre aux entreprises de conserver davantage de contrôle sur leurs données tout en utilisant des fonctionnalités modernes de recherche."
     },
@@ -689,7 +987,7 @@ skillCategories: [
       date: "2026-06-30",
       title: "Couchbase développe une infrastructure NoSQL pour les agents IA",
       source: "Block&Files",
-      url: "https://www.blocksandfiles.com/ai-ml/2026/06/30/couchbase-wants-to-serve-and-remember-data-for-ai-agents/5264312?utm_source=chatgpt.com",
+      url: "https://www.blocksandfiles.com/ai-ml/2026/06/30/couchbase-wants-to-serve-and-remember-data-for-ai-agents/5264312",
       tags: ["Evolutions et Innovations"],
       summary: "Chris Mellor a publié un article présentant l'AI Data Plane de Couchbase, une nouvelle infrastructure destinée aux applications utilisant des agents d'intelligence artificielle. Elle permet notamment aux agents de conserver des informations et d'accéder à des données actualisées. Cette évolution montre que les bases NoSQL cherchent à s'adapter aux nouveaux usages de l'IA, au-delà du simple stockage de données."
     },
@@ -699,7 +997,7 @@ skillCategories: [
       date: "2026-07-06",
       title: "Netflix améliore les performances de Cassandra",
       source: "InfoQ",
-      url: "https://www.infoq.com/news/2026/07/netflix-cassandra-partition/?topicPageSponsorship=faa31804-387f-4e1f-92e3-e2153107645e&_gl=1*dckt20*_up*MQ..*_ga*MjAyNjU2MDM4NC4xNzg4MTE4MDEw*_ga_VMVPD4D2JY*czE3ODgxMTgwMDkkbzEkZzAkdDE3ODgxMTgwMDkkajYwJGwwJGgw",
+      url: "https://www.infoq.com/news/2026/07/netflix-cassandra-partition/",
       tags: ["Securité et Performance"],
       summary: "InfoQ a présenté une évolution de l'infrastructure de Netflix utilisant Cassandra. Netflix cherchait notamment à réduire le temps nécessaire pour récupérer certaines données. L'article montre comment une grande entreprise peut adapter une base NoSQL pour répondre à des besoins de performance très importants.",
     },
@@ -707,7 +1005,7 @@ skillCategories: [
       date: "2026-07-01",
       title: "MongoDB rend la recherche vectorielle plus accessible",
       source: "MongoDB",
-      url: "https://www.mongodb.com/company/blog/product-release-announcements/mongodb-search-vector-search-now-run-anywhere?utm_source=chatgpt.com",
+      url: "https://www.mongodb.com/company/blog/product-release-announcements/mongodb-search-vector-search-now-run-anywhere",
       tags: ["Evolutions et Innovations"],
       summary: "MongoDB a annoncé que ses fonctionnalités de recherche textuelle et vectorielle étaient désormais disponibles dans davantage de déploiements. Cela permet aux développeurs d'utiliser MongoDB pour rechercher des informations de manière classique ou en fonction de leur sens. L'évolution est particulièrement intéressante pour les applications modernes utilisant l'IA."
     },
@@ -717,7 +1015,7 @@ skillCategories: [
       date: "2026-08-16",
       title: "AWS ajoute la recherche vectorielle à DynamoDB",
       source: "InfoQ",
-      url: "https://www.infoq.com/news/2026/08/aws-dynamodb-vector-search/?topicPageSponsorship=8f193681-1bdc-4ec4-a99d-7c560124ba35&_gl=1*3jdcdu*_up*MQ..*_ga*MTMxOTU3MDEwLjE3ODgxMTgyNTI.*_ga_VMVPD4D2JY*czE3ODgxMTgyNTEkbzEkZzAkdDE3ODgxMTgyNTEkajYwJGwwJGgw",
+      url: "https://www.infoq.com/news/2026/08/aws-dynamodb-vector-search/",
       tags: ["Evolutions et Innovations"],
       summary: "InfoQ a annoncé qu'AWS ajoutait une fonctionnalité de recherche vectorielle directement à DynamoDB. Cette évolution permet aux développeurs d'utiliser DynamoDB pour certains besoins liés à la recherche sémantique et à l'IA. C'est un bon exemple de l'évolution des bases NoSQL vers les nouveaux usages liés à l'intelligence artificielle.",
     },
@@ -725,7 +1023,7 @@ skillCategories: [
       date: "2026-08-24",
       title: "AWS renforce la sécurité de ses bases de données face aux nouveaux risques liés à l'IA",
       source: "TechTarget",
-      url: "https://www.techtarget.com/data-technologies/feature/AWS-emphasizing-database-security-as-AI-powers-new-threats?utm_source=chatgpt.com",
+      url: "https://www.techtarget.com/data-technologies/feature/AWS-emphasizing-database-security-as-AI-powers-new-threats",
       tags: ["Securité et Performance"],
       summary: "Cet article consacré à l'évolution de la sécurité des bases de données AWS avec l'arrivée des agents d'IA. L'article explique que des services comme DynamoDB, DocumentDB et ElastiCache doivent désormais prendre en compte de nouveaux risques, car les agents IA peuvent accéder automatiquement à des données et effectuer des actions. AWS cherche donc à renforcer la sécurité directement dans ses services plutôt que de la considérer comme une étape ajoutée après coup."
     }
@@ -738,12 +1036,12 @@ skillCategories: [
   // liste exacte demandée et adapte les champs ci-dessous.
   // ----------------------------------------------------------
   rectorat: {
-    introText: " Cette page présente mes réalisations professionnelles réalisées au fil de l'année de BTS, et les compétences que j'ai pu développer grâce à elles.",
+    introText: " Cette page présente mes réalisations professionnelles réalisées au fil de mon BTS, et les compétences que j'ai pu développer grâce à elles.",
       documents: [
       {
         title: "Tableau de synthèse des réalisations professionnelles",
         description: "Vous trouverez mes réalisations professionnelles ci-dessous :",
-        preview: "assets/1ere/IBA_tableau_synthese_realisations_professionnelles_page.png",
+        preview: "assets/1ere/IBA_tableau_synthese_realisations_professionnelles_page.jpg",
         file: "assets/1ere/IBA_tableau_synthese_realisations_professionnelles_page.pdf"
       },
       {

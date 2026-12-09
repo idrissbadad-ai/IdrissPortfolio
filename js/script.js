@@ -29,10 +29,10 @@ function renderProfile() {
   const fullName = `${p.firstName} ${p.lastName}`;
 
   document.querySelectorAll("[data-full-name]").forEach(n => n.textContent = fullName);
-  document.querySelectorAll("[data-role]").forEach(n => n.textContent = p.role);
-  document.querySelectorAll("[data-tagline]").forEach(n => n.textContent = p.tagline);
-  document.querySelectorAll("[data-about]").forEach(n => n.textContent = p.aboutText);
-  document.querySelectorAll("[data-location]").forEach(n => n.textContent = p.location);
+  document.querySelectorAll("[data-role]").forEach(n => n.textContent = p.role || "");
+  document.querySelectorAll("[data-tagline]").forEach(n => { if (p.tagline) n.textContent = p.tagline; else n.style.display = "none"; });
+  document.querySelectorAll("[data-about]").forEach(n => n.textContent = p.aboutText || "");
+  document.querySelectorAll("[data-location]").forEach(n => { if (p.location) n.textContent = p.location; else n.style.display = "none"; });
   document.querySelectorAll("[data-email]").forEach(n => {
     n.textContent = p.email;
     n.setAttribute("href", `mailto:${p.email}`);
@@ -47,14 +47,16 @@ function renderProfile() {
     if (p.github) { githubEl.href = p.github; } else { githubEl.style.display = "none"; }
   }
   const cvEl = document.querySelector("[data-cv]");
-  if (cvEl) cvEl.href = p.cvFile;
+  if (cvEl) {
+    if (p.cvFile) { cvEl.href = p.cvFile; } else { cvEl.style.display = "none"; }
+  }
 
   const photoContainer = document.querySelector("[data-photo-container]");
   if (photoContainer) {
     if (p.photo) {
       photoContainer.appendChild(el("img", { class: "about-photo", attrs: { src: p.photo, alt: `Photo de ${fullName}` } }));
     } else {
-      photoContainer.appendChild(el("div", { class: "about-photo-placeholder", text: "Ta photo ici (assets/photo.jpg)" }));
+      photoContainer.style.display = "none"; // pas de photo : on masque l'emplacement
     }
   }
 }
@@ -195,32 +197,72 @@ function groupProjectsByCategory() {
   return groups;
 }
 
-function renderProjectsHub() {
-  const container = document.querySelector("[data-projects-hub]");
-  if (!container || !CONTENT.projects) return;
+// ---------- Filtre par compétence ----------
+let activeCompetence = null; // clé de COMPETENCES, ou null = toutes les réalisations
 
-  const groups = groupProjectsByCategory();
+function normalizeText(s) {
+  return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'").toLowerCase();
+}
+
+function projectHasCompetence(proj, comp) {
+  return (proj.competences || []).some(c => normalizeText(c.split(" : ")[0]).includes(comp.mot));
+}
+
+function projectsInScope() {
   const isStagePage = document.body.dataset.page === "stage";
-  const categories = PROJECT_CATEGORIES.filter(c => isStagePage ? c.key.startsWith("stage") : !c.key.startsWith("stage"));
+  return CONTENT.projects
+    .map((p, i) => ({ ...p, index: i }))
+    .filter(p => !isStagePage || (p.categorie || "").startsWith("stage")); // page Réalisations : toutes les catégories, stage compris
+}
 
-  categories.forEach(cat => {
-    const items = groups[cat.key];
-    if (!items || items.length === 0) return;
+function renderProjectsHub() {
+  if (document.body.dataset.page === "stage") return; // les réalisations pro ne s'affichent pas sur la page stage
+  const container = document.querySelector("[data-projects-hub]");
+  if (!container || !CONTENT.projects || typeof COMPETENCES === "undefined") return;
 
-    const groupWrap = el("div", { class: "hub-group" });
-    groupWrap.appendChild(el("div", { class: "hub-group-title", text: cat.label }));
+  container.classList.remove("hub-grid");
+  container.classList.add("comp-menu-wrap");
+  container.replaceChildren();
 
-    const grid = el("div", { class: "hub-links-grid" });
-    items.forEach(proj => {
-      const link = el("a", { class: "hub-link", attrs: { href: `#projet-${slugify(proj.title)}` } });
-      link.appendChild(el("span", { class: "hub-num", text: String(proj.index + 1).padStart(2, "0") }));
-      link.appendChild(el("span", { text: proj.title }));
-      grid.appendChild(link);
+  const scope = projectsInScope();
+  const menu = el("div", { class: "comp-menu", attrs: { role: "group", "aria-label": "Filtrer les réalisations par compétence" } });
+
+  COMPETENCES.forEach(comp => {
+    const count = scope.filter(p => projectHasCompetence(p, comp)).length;
+    const btn = el("button", { class: "comp-btn", attrs: { type: "button", "data-comp": comp.key, "aria-pressed": "false" } });
+    btn.appendChild(el("span", { class: "comp-code", text: comp.code }));
+    btn.appendChild(el("span", { class: "comp-label", text: comp.label }));
+    btn.appendChild(el("span", { class: "comp-count", text: count + (count > 1 ? " réalisations" : " réalisation") }));
+    btn.addEventListener("click", () => {
+      activeCompetence = activeCompetence === comp.key ? null : comp.key;
+      history.replaceState(null, "", activeCompetence ? `#competence-${activeCompetence}` : location.pathname + location.search);
+      updateCompetenceMenu();
+      renderProjects();
     });
-    groupWrap.appendChild(grid);
-
-    container.appendChild(groupWrap);
+    menu.appendChild(btn);
   });
+  container.appendChild(menu);
+
+  const status = el("p", { class: "comp-status", attrs: { "data-comp-status": "", "aria-live": "polite" } });
+  container.appendChild(status);
+
+  const fromHash = COMPETENCES.find(c => location.hash === `#competence-${c.key}`);
+  if (fromHash) activeCompetence = fromHash.key;
+  updateCompetenceMenu();
+}
+
+function updateCompetenceMenu() {
+  document.querySelectorAll(".comp-btn").forEach(btn => {
+    const on = btn.dataset.comp === activeCompetence;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+  const status = document.querySelector("[data-comp-status]");
+  if (!status) return;
+  const comp = COMPETENCES.find(c => c.key === activeCompetence);
+  if (!comp) { status.textContent = "Choisis une compétence pour ne voir que les réalisations concernées."; return; }
+  const n = projectsInScope().filter(p => projectHasCompetence(p, comp)).length;
+  status.textContent = `${comp.code} — ${comp.label} : ${n} réalisation${n > 1 ? "s" : ""}. Clique à nouveau sur le bouton pour tout afficher.`;
 }
 
 function renderProjectDetail() {
@@ -243,12 +285,6 @@ function renderProjectDetail() {
   if (catInfo) container.appendChild(el("span", { class: "section-tag", text: catInfo.label }));
   container.appendChild(el("h1", { text: proj.title }));
 
-  if (proj.competences && proj.competences.length) {
-    const compWrap = el("div", { class: "project-competences" });
-    compWrap.appendChild(el("span", { class: "project-competences-label", text: "Compétences" }));
-    proj.competences.forEach(c => compWrap.appendChild(el("span", { class: "competence-pill", text: c })));
-    container.appendChild(compWrap);
-  }
   if (proj.context) container.appendChild(el("p", { class: "project-context", text: proj.context }));
   if (proj.description) container.appendChild(el("p", { class: "project-detail-lead", text: proj.description }));
 
@@ -287,14 +323,27 @@ function renderProjectDetail() {
 }
 
 function renderProjects() {
+  if (document.body.dataset.page === "stage") return; // les réalisations pro ne s'affichent pas sur la page stage
   const container = document.querySelector("[data-projects]");
   if (!container || !CONTENT.projects) return;
 
-  const groups = groupProjectsByCategory();
-  const isStagePage = document.body.dataset.page === "stage";
-  const categories = PROJECT_CATEGORIES.filter(c => isStagePage ? c.key.startsWith("stage") : !c.key.startsWith("stage"));
+  container.replaceChildren();
 
-  categories.forEach(cat => { 
+  const comp = typeof COMPETENCES !== "undefined" ? COMPETENCES.find(c => c.key === activeCompetence) : null;
+  const groups = {};
+  projectsInScope().forEach(p => {
+    if (comp && !projectHasCompetence(p, comp)) return;
+    (groups[p.categorie || "non-classe"] = groups[p.categorie || "non-classe"] || []).push(p);
+  });
+  const isStagePage = document.body.dataset.page === "stage";
+  const categories = PROJECT_CATEGORIES.filter(c => !isStagePage || c.key.startsWith("stage"));
+
+  if (!Object.keys(groups).length) {
+    container.appendChild(el("p", { class: "comp-empty", text: "Aucune réalisation pour cette compétence pour le moment." }));
+    return;
+  }
+
+  categories.forEach(cat => {
     const items = groups[cat.key];
     if (!items || items.length === 0) return;
 
@@ -319,7 +368,10 @@ function renderProjects() {
       if (proj.competences && proj.competences.length) {
         const compWrap = el("div", { class: "project-competences" });
         compWrap.appendChild(el("span", { class: "project-competences-label", text: "Compétences" }));
-        proj.competences.forEach(c => compWrap.appendChild(el("span", { class: "competence-pill", text: c })));
+        proj.competences.forEach(c => {
+          const hit = comp && normalizeText(c.split(" : ")[0]).includes(comp.mot);
+          compWrap.appendChild(el("span", { class: "competence-pill" + (hit ? " competence-pill--active" : ""), text: c }));
+        });
         card.appendChild(compWrap);
       }
 
@@ -472,6 +524,7 @@ function renderStagePage() {
   }
 
   // 1. INTRO / MISE EN CONTEXTE
+  // 1. CONTEXTE (en premier)
   if (stage.intro) {
     const introWrap = el("div", { class: "stage-intro-grid" });
 
@@ -489,6 +542,9 @@ function renderStagePage() {
 
     contentContainer.appendChild(introWrap);
   }
+
+  // Présentation de l'entreprise : avant Problème / Solution
+  if (stage.parties && stage.parties[0]) renderPartie(stage.parties[0]);
 
   // 2. PROBLÈME & SOLUTION
   if (stage.probleme || stage.solution) {
@@ -508,8 +564,8 @@ function renderStagePage() {
     contentContainer.appendChild(psGrid);
   }
 
-  // 3. PARTIES DÉTAILLÉES
-  (stage.parties || []).forEach(section => {
+  // 3. PARTIES DÉTAILLÉES (la 1re, « Présentation de l'entreprise », est affichée avant Problème / Solution)
+  function renderPartie(section) {
     const sectionEl = el("div", { class: "stage-section" });
 
     const head = el("div", { class: "section-head" });
@@ -518,12 +574,39 @@ function renderStagePage() {
 
     if (section.intro) sectionEl.appendChild(el("p", { class: "stage-section-intro", text: section.intro }));
 
+    // Cartes de texte (titre + paragraphe), sans image
+    if (section.points && section.points.length) {
+      const grid = el("div", { class: "stage-points" });
+      section.points.forEach(p => {
+        const card = el("div", { class: "content-card" });
+        card.appendChild(el("h3", { text: p.title }));
+        card.appendChild(el("p", { text: p.text }));
+        if (p.link) card.appendChild(el("a", { class: "proof-link", text: (p.linkLabel || "Voir") + " →", attrs: { href: p.link } }));
+        grid.appendChild(card);
+      });
+      sectionEl.appendChild(grid);
+    }
+
     (section.items || []).forEach(item => {
       const itemEl = el("div", { class: "stage-item" });
       const itemBody = el("div", { class: "stage-item-body" });
 
       const itemImages = item.images && item.images.length ? item.images : (item.image ? [item.image] : []);
-      if (itemImages.length) {
+      if (item.compare && itemImages.length >= 2) {
+        // Deux images côte à côte avec une flèche : la 2e est le résultat final
+        const labels = item.labels || ["Avant", "Après"];
+        const cmp = el("div", { class: "compare" });
+        itemImages.slice(0, 2).forEach((src, i) => {
+          if (i === 1) cmp.appendChild(el("div", { class: "compare-arrow", text: "→", attrs: { "aria-hidden": "true" } }));
+          const fig = el("figure", { class: "compare-item" + (i === 1 ? " compare-item--final" : "") });
+          const img = el("img", { attrs: { src, alt: `${labels[i]} — ${item.caption || section.title}` } });
+          img.addEventListener("click", () => openLightboxGallery(itemImages, item.caption || section.title, i));
+          fig.appendChild(img);
+          fig.appendChild(el("figcaption", { text: labels[i] }));
+          cmp.appendChild(fig);
+        });
+        itemBody.appendChild(cmp);
+      } else if (itemImages.length) {
         const img = el("img", { attrs: { src: itemImages[0], alt: item.caption || section.title } });
         img.style.cursor = "zoom-in";
         img.addEventListener("click", () => openLightboxGallery(itemImages, item.caption || section.title, 0));
@@ -531,6 +614,35 @@ function renderStagePage() {
       }
 
       if (item.caption) itemBody.appendChild(el("p", { class: "stage-item-caption", text: item.caption }));
+
+      // Bouton « Voir l'explication du code » (affiché seulement si l'item a un champ explication)
+      if (item.explication && item.explication.length) {
+        const points = Array.isArray(item.explication) ? item.explication : [item.explication];
+
+        const toggle = el("button", {
+          class: "explication-toggle",
+          text: "Voir l'explication du code",
+          attrs: { type: "button", "aria-expanded": "false" }
+        });
+
+        const panel = el("div", { class: "explication-panel" });
+        panel.hidden = true;
+        panel.appendChild(el("span", { class: "explication-title", text: "Explication du code" }));
+
+        const list = el("ul", { class: "explication-list" });
+        points.forEach(p => list.appendChild(el("li", { text: p })));
+        panel.appendChild(list);
+
+        toggle.addEventListener("click", () => {
+          const open = panel.hidden;
+          panel.hidden = !open;
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "Masquer l'explication" : "Voir l'explication du code";
+        });
+
+        itemBody.appendChild(toggle);
+        itemBody.appendChild(panel);
+      }
 
       if (item.competences && item.competences.length) {
         const compWrap = el("div", { class: "stage-item-competences" });
@@ -543,7 +655,8 @@ function renderStagePage() {
     });
 
     contentContainer.appendChild(sectionEl);
-  });
+  }
+  (stage.parties || []).slice(1).forEach(renderPartie);
 
   // 4. COMPÉTENCES COMPLÉMENTAIRES
   if (stage.competencesComplementaires && stage.competencesComplementaires.length) {
@@ -579,7 +692,13 @@ function renderStagePage() {
   if (stage.conclusion) {
     const concBlock = el("div", { class: "stage-conclusion" });
     concBlock.appendChild(el("span", { class: "stage-block-tag", text: "Conclusion" }));
-    concBlock.appendChild(el("p", { text: stage.conclusion }));
+    if (Array.isArray(stage.conclusion)) {
+      const list = el("ul", { class: "conclusion-list" });
+      stage.conclusion.forEach(t => list.appendChild(el("li", { text: t })));
+      concBlock.appendChild(list);
+    } else {
+      concBlock.appendChild(el("p", { text: stage.conclusion }));
+    }
     contentContainer.appendChild(concBlock);
   }
 }
