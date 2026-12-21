@@ -197,15 +197,22 @@ function groupProjectsByCategory() {
   return groups;
 }
 
-// ---------- Filtre par compétence ----------
-let activeCompetence = null; // clé de COMPETENCES, ou null = toutes les réalisations
-
+// ---------- Compétences ----------
 function normalizeText(s) {
   return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'").toLowerCase();
 }
 
-function projectHasCompetence(proj, comp) {
-  return (proj.competences || []).some(c => normalizeText(c.split(" : ")[0]).includes(comp.mot));
+// Retrouve la compétence (B1.x) d'un intitulé "Compétence : sous-compétence"
+function findCompetence(text) {
+  if (typeof COMPETENCES === "undefined") return null;
+  const main = normalizeText((text || "").split(" : ")[0]);
+  return COMPETENCES.find(c => main.includes(c.mot)) || null;
+}
+
+// Compétences d'une réalisation, dans l'ordre B1.1 → B1.6, sans doublon
+function projectCompetences(proj) {
+  const found = (proj.competences || []).map(findCompetence).filter(Boolean);
+  return COMPETENCES.filter(c => found.includes(c));
 }
 
 function projectsInScope() {
@@ -218,51 +225,26 @@ function projectsInScope() {
 function renderProjectsHub() {
   if (document.body.dataset.page === "stage") return; // les réalisations pro ne s'affichent pas sur la page stage
   const container = document.querySelector("[data-projects-hub]");
-  if (!container || !CONTENT.projects || typeof COMPETENCES === "undefined") return;
+  if (!container || !CONTENT.projects) return;
 
-  container.classList.remove("hub-grid");
-  container.classList.add("comp-menu-wrap");
+  // Sommaire : la liste des réalisations, rangées par catégorie
   container.replaceChildren();
-
   const scope = projectsInScope();
-  const menu = el("div", { class: "comp-menu", attrs: { role: "group", "aria-label": "Filtrer les réalisations par compétence" } });
-
-  COMPETENCES.forEach(comp => {
-    const count = scope.filter(p => projectHasCompetence(p, comp)).length;
-    const btn = el("button", { class: "comp-btn", attrs: { type: "button", "data-comp": comp.key, "aria-pressed": "false" } });
-    btn.appendChild(el("span", { class: "comp-code", text: comp.code }));
-    btn.appendChild(el("span", { class: "comp-label", text: comp.label }));
-    btn.appendChild(el("span", { class: "comp-count", text: count + (count > 1 ? " réalisations" : " réalisation") }));
-    btn.addEventListener("click", () => {
-      activeCompetence = activeCompetence === comp.key ? null : comp.key;
-      history.replaceState(null, "", activeCompetence ? `#competence-${activeCompetence}` : location.pathname + location.search);
-      updateCompetenceMenu();
-      renderProjects();
+  PROJECT_CATEGORIES.forEach(cat => {
+    const items = scope.filter(p => p.categorie === cat.key);
+    if (!items.length) return;
+    const group = el("div", { class: "hub-group" });
+    group.appendChild(el("span", { class: "hub-group-title", text: cat.label }));
+    const links = el("div", { class: "hub-links-grid" });
+    items.forEach(proj => {
+      const link = el("a", { class: "hub-link", attrs: { href: `#projet-${slugify(proj.title)}` } });
+      link.appendChild(el("span", { class: "hub-num", text: String(proj.index + 1).padStart(2, "0") }));
+      link.appendChild(el("span", { text: proj.title }));
+      links.appendChild(link);
     });
-    menu.appendChild(btn);
+    group.appendChild(links);
+    container.appendChild(group);
   });
-  container.appendChild(menu);
-
-  const status = el("p", { class: "comp-status", attrs: { "data-comp-status": "", "aria-live": "polite" } });
-  container.appendChild(status);
-
-  const fromHash = COMPETENCES.find(c => location.hash === `#competence-${c.key}`);
-  if (fromHash) activeCompetence = fromHash.key;
-  updateCompetenceMenu();
-}
-
-function updateCompetenceMenu() {
-  document.querySelectorAll(".comp-btn").forEach(btn => {
-    const on = btn.dataset.comp === activeCompetence;
-    btn.classList.toggle("is-active", on);
-    btn.setAttribute("aria-pressed", String(on));
-  });
-  const status = document.querySelector("[data-comp-status]");
-  if (!status) return;
-  const comp = COMPETENCES.find(c => c.key === activeCompetence);
-  if (!comp) { status.textContent = ""; return; }
-  const n = projectsInScope().filter(p => projectHasCompetence(p, comp)).length;
-  status.textContent = `${comp.code} — ${comp.label} : ${n} réalisation${n > 1 ? "s" : ""}. Clique à nouveau sur le bouton pour tout afficher.`;
 }
 
 function renderProjectDetail() {
@@ -287,6 +269,29 @@ function renderProjectDetail() {
 
   if (proj.context) container.appendChild(el("p", { class: "project-context", text: proj.context }));
   if (proj.description) container.appendChild(el("p", { class: "project-detail-lead", text: proj.description }));
+
+  // Compétences précises : la compétence (B1.x) puis ses sous-compétences
+  const detailComps = (proj.competences || []).filter(c => c && c.trim());
+  if (detailComps.length) {
+    const box = el("div", { class: "detail-competences" });
+    box.appendChild(el("span", { class: "project-competences-label", text: "Compétences mobilisées" }));
+    detailComps.forEach(c => {
+      const comp = findCompetence(c);
+      const sub = c.includes(" : ") ? c.split(" : ").slice(1).join(" : ") : "";
+      const row = el("div", { class: "detail-competence" });
+      const head = el("div", { class: "detail-competence-head" });
+      if (comp) head.appendChild(el("span", { class: "comp-chip", text: comp.code }));
+      head.appendChild(el("span", { class: "detail-competence-label", text: comp ? comp.label : c.split(" : ")[0] }));
+      row.appendChild(head);
+      if (sub) {
+        const list = el("ul", { class: "detail-competence-subs" });
+        sub.split(/,\s+(?=[A-ZÉÈÀ])/).forEach(s => list.appendChild(el("li", { text: s })));
+        row.appendChild(list);
+      }
+      box.appendChild(row);
+    });
+    container.appendChild(box);
+  }
 
   if (proj.stack && proj.stack.length) {
     const stackWrap = el("div", { class: "project-stack" });
@@ -329,19 +334,12 @@ function renderProjects() {
 
   container.replaceChildren();
 
-  const comp = typeof COMPETENCES !== "undefined" ? COMPETENCES.find(c => c.key === activeCompetence) : null;
   const groups = {};
   projectsInScope().forEach(p => {
-    if (comp && !projectHasCompetence(p, comp)) return;
     (groups[p.categorie || "non-classe"] = groups[p.categorie || "non-classe"] || []).push(p);
   });
   const isStagePage = document.body.dataset.page === "stage";
   const categories = PROJECT_CATEGORIES.filter(c => !isStagePage || c.key.startsWith("stage"));
-
-  if (!Object.keys(groups).length) {
-    container.appendChild(el("p", { class: "comp-empty", text: "Aucune réalisation pour cette compétence pour le moment." }));
-    return;
-  }
 
   categories.forEach(cat => {
     const items = groups[cat.key];
@@ -365,13 +363,11 @@ function renderProjects() {
 
       if (proj.context) card.appendChild(el("div", { class: "project-context", text: proj.context }));
 
-      if (proj.competences && proj.competences.length) {
-        const compWrap = el("div", { class: "project-competences" });
-        compWrap.appendChild(el("span", { class: "project-competences-label", text: "Compétences" }));
-        proj.competences.forEach(c => {
-          const hit = comp && normalizeText(c.split(" : ")[0]).includes(comp.mot);
-          compWrap.appendChild(el("span", { class: "competence-pill" + (hit ? " competence-pill--active" : ""), text: c }));
-        });
+      // Étiquettes courtes (B1.x) ; le détail des sous-compétences est sur la page de la réalisation
+      const comps = projectCompetences(proj);
+      if (comps.length) {
+        const compWrap = el("div", { class: "comp-chips" });
+        comps.forEach(c => compWrap.appendChild(el("span", { class: "comp-chip", text: c.code, attrs: { title: c.label } })));
         card.appendChild(compWrap);
       }
 
