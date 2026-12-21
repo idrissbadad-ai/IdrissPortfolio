@@ -222,31 +222,6 @@ function projectsInScope() {
     .filter(p => !isStagePage || (p.categorie || "").startsWith("stage")); // page Réalisations : toutes les catégories, stage compris
 }
 
-function renderProjectsHub() {
-  if (document.body.dataset.page === "stage") return; // les réalisations pro ne s'affichent pas sur la page stage
-  const container = document.querySelector("[data-projects-hub]");
-  if (!container || !CONTENT.projects) return;
-
-  // Sommaire : la liste des réalisations, rangées par catégorie
-  container.replaceChildren();
-  const scope = projectsInScope();
-  PROJECT_CATEGORIES.forEach(cat => {
-    const items = scope.filter(p => p.categorie === cat.key);
-    if (!items.length) return;
-    const group = el("div", { class: "hub-group" });
-    group.appendChild(el("span", { class: "hub-group-title", text: cat.label }));
-    const links = el("div", { class: "hub-links-grid" });
-    items.forEach(proj => {
-      const link = el("a", { class: "hub-link", attrs: { href: `#projet-${slugify(proj.title)}` } });
-      link.appendChild(el("span", { class: "hub-num", text: String(proj.index + 1).padStart(2, "0") }));
-      link.appendChild(el("span", { text: proj.title }));
-      links.appendChild(link);
-    });
-    group.appendChild(links);
-    container.appendChild(group);
-  });
-}
-
 function renderProjectDetail() {
   const container = document.querySelector("[data-project-detail]");
   if (!container || !CONTENT.projects) return;
@@ -334,15 +309,16 @@ function renderProjects() {
 
   container.replaceChildren();
 
-  const groups = {};
-  projectsInScope().forEach(p => {
-    (groups[p.categorie || "non-classe"] = groups[p.categorie || "non-classe"] || []).push(p);
-  });
-  const isStagePage = document.body.dataset.page === "stage";
-  const categories = PROJECT_CATEGORIES.filter(c => !isStagePage || c.key.startsWith("stage"));
+  // Même présentation que le tableau de synthèse (page Rectorat) : réalisations en formation
+  // uniquement (le stage a sa propre page), dans l'ordre où elles sont écrites dans content.js.
+  const sections = [{
+    key: "formation",
+    label: "Réalisations en cours de formation",
+    items: projectsInScope().filter(p => !(p.categorie || "").startsWith("stage"))
+  }];
 
-  categories.forEach(cat => {
-    const items = groups[cat.key];
+  sections.forEach(cat => {
+    const items = cat.items;
     if (!items || items.length === 0) return;
 
     const group = el("div", { class: "project-group", attrs: { id: `categorie-${cat.key}` } });
@@ -350,13 +326,13 @@ function renderProjects() {
     groupHead.appendChild(el("h2", { text: cat.label }));
     group.appendChild(groupHead);
 
-    items.forEach(proj => {
+    items.forEach((proj, n) => {
       const slug = slugify(proj.title);
       const detailUrl = `realisation-detail.html?id=${slug}`;
 
       const card = el("div", { class: "project-card project-card--summary", attrs: { id: `projet-${slug}` } });
 
-      card.appendChild(el("span", { class: "project-num", text: `Réalisation ${String(proj.index + 1).padStart(2, "0")}` }));
+      card.appendChild(el("span", { class: "project-num", text: `Réalisation ${String(n + 1).padStart(2, "0")}` }));
 
       const titleLink = el("a", { attrs: { href: detailUrl, target: "_blank", rel: "noopener" } });      titleLink.appendChild(el("h3", { text: proj.title }));
       card.appendChild(titleLink);
@@ -977,7 +953,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSkills();
   renderVieAssociative();
   renderContactInfo();
-  renderProjectsHub();
+
   renderProjects();
   renderProjectDetail();
   renderVeilleIntro();

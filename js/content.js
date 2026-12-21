@@ -588,6 +588,29 @@ skillCategories: [
       ]
     },
     {
+      title: "Création d'un Linkedin",
+      categorie: "1ere-annee",
+      context: "Projet de BTS",
+      competences: ["Développer la présence en ligne de l'organisation : Participer à la valorisation de l’image de l’organisation sur les médias numériques"],
+      description: "Création d'un compte LinkedIn pour promouvoir mon profil auprès des entreprises.",
+      link: "https://www.linkedin.com/in/idriss-badad-56aaa73a0/",
+      image: "assets/1ere/Projets/8/Linkedin.png",
+      gallery: [
+        { image: "assets/1ere/Projets/8/Accueil.png", caption: "J'ai réalisé un LinkedIn afin de me promouvoir et de développer ma présence en ligne." },
+        { image: "assets/1ere/Projets/8/AFEV.png", caption: "J'y affiche mon actualité au fur et à mesure, comme mon intégration dans l'association AFEV." }
+      ]
+    },
+    {
+      title: "Création d'un jeu de morpion en C#",
+      categorie: "2eme-annee",
+      context: "Projet de BTS",
+      competences: [],
+      description: "J'ai développé un jeu de morpion en C#.",
+      link: "",
+      image: "assets/Images-venir.png",
+      gallery: []
+    },
+    {
       title: "Gestion et administration des utilisateurs",
       categorie: "1ere-annee",
       context: "Projet de BTS",
@@ -616,6 +639,21 @@ skillCategories: [
       ]
     },
     {
+      title: "Certifications PIX",
+      categorie: "1ere-annee",
+      context: "Projet Professionnel",
+      competences: ["Gérer le patrimoine informatique : Vérifier le respect des règles d’utilisation des ressources numériques", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel, Gérer son identité professionnelle"],
+      description: "J'ai passé les épreuves PIX.",
+      link: "",
+      image: "assets/PIX.png",
+      galleryStyle: "compact",
+      gallery: [
+        { image: "assets/Images-venir.png", caption: "Certification BTS" },
+        { image: "assets/Certifications/Certif2_PIX.png", caption: "Certification Collège" },
+        { image: "assets/Certifications/Certif1_PIX.png", caption: "Certification Lycée" }
+      ]
+    },
+    {
       title: "Certifications RGPD",
       categorie: "1ere-annee",
       context: "Projet Professionnel",
@@ -633,21 +671,6 @@ skillCategories: [
       ]
     },
     {
-      title: "Certifications PIX",
-      categorie: "1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Gérer le patrimoine informatique : Vérifier le respect des règles d’utilisation des ressources numériques", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel, Gérer son identité professionnelle"],
-      description: "J'ai passé les épreuves PIX.",
-      link: "",
-      image: "assets/PIX.png",
-      galleryStyle: "compact",
-      gallery: [
-        { image: "assets/Images-venir.png", caption: "Certification BTS" },
-        { image: "assets/Certifications/Certif2_PIX.png", caption: "Certification Collège" },
-        { image: "assets/Certifications/Certif1_PIX.png", caption: "Certification Lycée" }
-      ]
-    },
-    {
       title: "Veille Technologique",
       categorie: "1ere-annee",
       context: "Projet de BTS",
@@ -660,30 +683,6 @@ skillCategories: [
         { image: "assets/1ere/Projets/7/Feedly.png", caption: "Un autre exemple avec Feedly, qui me sert aussi à rester informé sur l'actualité autour du NoSQL." },
         { image: "assets/1ere/Projets/7/News.png", caption: "Voici un exemple de news parlant de l'actualité du NoSQL et de son adaptabilité en fonction des besoins." }
       ]
-    },
-    {
-      title: "Création d'un Linkedin",
-      categorie: "1ere-annee",
-      context: "Projet de BTS",
-      competences: ["Développer la présence en ligne de l'organisation : Participer à la valorisation de l’image de l’organisation sur les médias numériques"],
-      description: "Création d'un compte LinkedIn pour promouvoir mon profil auprès des entreprises.",
-      link: "https://www.linkedin.com/in/idriss-badad-56aaa73a0/",
-      image: "assets/1ere/Projets/8/Linkedin.png",
-      gallery: [
-        { image: "assets/1ere/Projets/8/Accueil.png", caption: "J'ai réalisé un LinkedIn afin de me promouvoir et de développer ma présence en ligne." },
-        { image: "assets/1ere/Projets/8/AFEV.png", caption: "J'y affiche mon actualité au fur et à mesure, comme mon intégration dans l'association AFEV." }
-      ]
-    },
-
-    {
-      title: "Création d'un jeu de morpion en C#",
-      categorie: "2eme-annee",
-      context: "Projet de BTS",
-      competences: [],
-      description: "J'ai développé un jeu de morpion en C#.",
-      link: "",
-      image: "assets/Images-venir.png",
-      gallery: []
     },
     {
       title: "Développement d'un site web de gestion d'annonces avec Symfony",
