@@ -676,17 +676,24 @@ skillCategories: [
     },
 
     {
-      title: "A venir...",
+      title: "Création d'un jeu de morpion en C#",
       categorie: "2eme-annee",
-      context: "Projet de BTS — Compétences ....",
-      competences: [""],
-      description: "Décris en 2-3 phrases le besoin, ta solution, et ton rôle exact dans le projet.",
+      context: "Projet de BTS",
+      competences: [],
+      description: "J'ai développé un jeu de morpion en C#.",
       link: "",
-      image: "assets/1ere/Images-venir.png",
-      gallery: [
-        { image: "", caption: "Décris ce que montre cette capture." },
-        { image: "", caption: "Décris ce que montre cette capture." }
-      ]
+      image: "assets/Images-venir.png",
+      gallery: []
+    },
+    {
+      title: "Développement d'un site web de gestion d'annonces avec Symfony",
+      categorie: "2eme-annee",
+      context: "Projet de BTS",
+      competences: ["Développer la présence en ligne de l'organisation : Participer à l'évolution d'un site Web exploitant les données de l'organisation", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
+      description: "J'ai développé avec le framework PHP Symfony un site web de gestion d'annonces.",
+      link: "",
+      image: "assets/Images-venir.png",
+      gallery: []
     },
     {
       title: "Prise en main et montée en compétences sur le framework Svelte",
@@ -751,70 +758,6 @@ skillCategories: [
         { image: "assets/1ere/Stage/completion_resultat.png", caption: "Page de vue d’ensemble : total de tablettes préparées et pourcentage par collège et par classe." },
         { image: "assets/1ere/Stage/resultat_filtres.png", caption: "Page de gestion : filtres de recherche et tableau des élèves." }
       ]
-    },
-    {
-      title: "Suivi du projet avec Redmine et Teams",
-      categorie: "stage-1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Travailler en mode projet : Planifier les activités, Évaluer les indicateurs de suivi d’un projet et analyser les écarts", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Collecter, suivre et orienter des demandes"],
-      description: "Mon tuteur me confiait les tâches via Microsoft Teams. Je les suivais dans Redmine : découpage en tâches, priorités et dates limites, pour respecter les échéances du projet.",
-      link: "",
-      image: "",
-      gallery: [
-        { image: "assets/1ere/Stage/tableau_bord.png", caption: "Tableau de bord Redmine utilisé pour suivre les tâches confiées par mon tuteur." },
-        { image: "assets/1ere/Stage/Teams.png", caption: "Espace Microsoft Teams utilisé pour recevoir les tâches et échanger sur le projet." }
-      ]
-    },
-    {
-      title: "Présentation du projet aux prestataires",
-      categorie: "stage-1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Travailler en mode projet : Analyser les objectifs et les modalités d’organisation d’un projet"],
-      description: "Avant de développer, j’ai présenté un PowerPoint aux prestataires pour leur exposer notre idée de l’application et valider avec eux les objectifs et l’organisation du projet.",
-      link: "",
-      image: "",
-      gallery: [
-        { image: "assets/1ere/Stage/PPW_1.png", caption: "Diapositive de la présentation de l’application aux prestataires." }
-      ]
-    },
-    {
-      title: "Développement de la page de vue d’ensemble (agrégation MongoDB)",
-      categorie: "stage-1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications"],
-      description: "J’ai développé la page d’accueil de l’application : un tableau de bord qui affiche l’avancement de la préparation des tablettes par collège et par classe, à partir d’une requête d’agrégation MongoDB.",
-      link: "",
-      image: "",
-      gallery: [
-        { image: "assets/1ere/Stage/completion_dossier.png", caption: "Dossier « completion », créé avec le système de routage de SvelteKit." },
-        { image: "assets/1ere/Stage/completion_aggregation.png", caption: "Requête d’agrégation MongoDB qui calcule l’avancement par collège et par classe." },
-        { image: "assets/1ere/Stage/completion_resultat.png", caption: "Résultat : total de tablettes préparées et pourcentage par collège et par classe." }
-      ]
-    },
-    {
-      title: "Développement de la page de gestion : tableau et filtres",
-      categorie: "stage-1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications", "Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d’intégration et d’acceptation d’un service"],
-      description: "J’ai développé la page de gestion des tablettes, conforme à la maquette validée : un tableau des élèves, une case à cocher pour valider la préparation et une barre de filtres multicritères.",
-      link: "",
-      image: "",
-      gallery: [
-        { image: "assets/1ere/Stage/gestion_dossier.png", caption: "Dossier « gestion » : composants, export, page principale et feuilles de style." },
-        { image: "assets/1ere/Stage/creation_filtres.png", caption: "Code de la zone de filtres." },
-        { image: "assets/1ere/Stage/resultat_filtres.png", caption: "Résultat de la zone de filtres." },
-        { image: "assets/1ere/Stage/gestion_resultat.png", caption: "Page de gestion finale : barre de recherche multicritères et tableau dynamique." }
-      ]
-    },
-    {
-      title: "Mise en ligne et gestion du projet via GitHub ",
-      categorie: "stage-1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Mettre à disposition des utilisateurs un service informatique : Déployer un service"],
-      description: "J’ai publié le projet sur un dépôt GitHub. Cela a permis à mon tuteur d’accéder directement à l’application, de tester une première version en conditions réelles et de préparer son futur déploiement.",
-      link: "",
-      image: "assets/1ere/Images-venir.png",
-      gallery: []
     },
     {
       title: "A venir...",
