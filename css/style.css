@@ -1127,7 +1127,9 @@ footer { padding: var(--space-4) 0 var(--space-5); color: var(--ink-soft); font-
 .detail-competences .project-competences-label { color: var(--accent); }
 .detail-competence-head { display: flex; align-items: baseline; gap: .6rem; }
 .detail-competence-label { font-weight: 650; line-height: 1.35; }
-.detail-competence-subs { margin: .35rem 0 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: .93rem; line-height: 1.5; }
+.proof-competences { display: grid; gap: .4rem; margin-top: .6rem; }
+.proof-competence { display: flex; align-items: baseline; gap: .5rem; color: var(--ink-soft); font-size: .88rem; line-height: 1.45; }
+.proof-competence .comp-chip { flex-shrink: 0; }
 
 /* ---------- Comparaison côte à côte : version du stage → résultat final ---------- */
 .compare { display: flex; align-items: center; gap: var(--space-2); width: 100%; margin-bottom: var(--space-2); }

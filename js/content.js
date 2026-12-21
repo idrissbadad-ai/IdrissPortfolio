@@ -545,6 +545,8 @@ skillCategories: [
 
   // ----------------------------------------------------------
   // 6. PROJETS — un objet { } par projet, ajoute-en autant que besoin
+  // Pour relier une sous-compétence à une preuve, ajoute "competences" à la capture :
+  //   { image: "...", caption: "...", competences: ["B1.5 — Déployer un service"] }
   // ----------------------------------------------------------
   projects: [
     {

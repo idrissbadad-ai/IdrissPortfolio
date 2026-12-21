@@ -245,25 +245,16 @@ function renderProjectDetail() {
   if (proj.context) container.appendChild(el("p", { class: "project-context", text: proj.context }));
   if (proj.description) container.appendChild(el("p", { class: "project-detail-lead", text: proj.description }));
 
-  // Compétences précises : la compétence (B1.x) puis ses sous-compétences
-  const detailComps = (proj.competences || []).filter(c => c && c.trim());
+  // Compétences mobilisées : seulement les compétences (B1.x). Les sous-compétences sont sous chaque preuve.
+  const detailComps = projectCompetences(proj);
   if (detailComps.length) {
     const box = el("div", { class: "detail-competences" });
     box.appendChild(el("span", { class: "project-competences-label", text: "Compétences mobilisées" }));
-    detailComps.forEach(c => {
-      const comp = findCompetence(c);
-      const sub = c.includes(" : ") ? c.split(" : ").slice(1).join(" : ") : "";
-      const row = el("div", { class: "detail-competence" });
+    detailComps.forEach(comp => {
       const head = el("div", { class: "detail-competence-head" });
-      if (comp) head.appendChild(el("span", { class: "comp-chip", text: comp.code }));
-      head.appendChild(el("span", { class: "detail-competence-label", text: comp ? comp.label : c.split(" : ")[0] }));
-      row.appendChild(head);
-      if (sub) {
-        const list = el("ul", { class: "detail-competence-subs" });
-        sub.split(/,\s+(?=[A-ZÉÈÀ])/).forEach(s => list.appendChild(el("li", { text: s })));
-        row.appendChild(list);
-      }
-      box.appendChild(row);
+      head.appendChild(el("span", { class: "comp-chip", text: comp.code }));
+      head.appendChild(el("span", { class: "detail-competence-label", text: comp.label }));
+      box.appendChild(head);
     });
     container.appendChild(box);
   }
@@ -296,6 +287,19 @@ function renderProjectDetail() {
       img.addEventListener("click", () => openLightbox(item.image, item.caption || proj.title));
       block.appendChild(img);
       if (item.caption) block.appendChild(el("p", { class: "project-gallery-caption", text: item.caption }));
+      // Sous-compétences prouvées par cette capture, ex. "B1.3 — Participer à l'évolution d'un site Web..."
+      const subs = (item.competences || []).filter(s => s && s.trim());
+      if (subs.length) {
+        const subWrap = el("div", { class: "proof-competences" });
+        subs.forEach(s => {
+          const m = s.match(/^\s*(B\d\.\d)\s*[—:-]\s*(.*)$/);
+          const row = el("div", { class: "proof-competence" });
+          if (m) row.appendChild(el("span", { class: "comp-chip", text: m[1] }));
+          row.appendChild(el("span", { text: m ? m[2] : s }));
+          subWrap.appendChild(row);
+        });
+        block.appendChild(subWrap);
+      }
       gallery.appendChild(block);
     });
     container.appendChild(gallery);
