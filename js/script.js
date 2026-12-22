@@ -255,17 +255,6 @@ function renderProjectDetail() {
       head.appendChild(el("span", { class: "comp-chip", text: comp.code }));
       head.appendChild(el("span", { class: "detail-competence-label", text: comp.label }));
       box.appendChild(head);
-      // Option par réalisation : sousCompetencesEncadre: true affiche aussi les sous-compétences ici
-      if (proj.sousCompetencesEncadre) {
-        const subs = proj.competences
-          .filter(c => findCompetence(c) === comp && c.includes(" : "))
-          .map(c => c.split(" : ").slice(1).join(" : "));
-        if (subs.length) {
-          const list = el("ul", { class: "detail-competence-subs" });
-          subs.forEach(s => list.appendChild(el("li", { text: s })));
-          box.appendChild(list);
-        }
-      }
     });
     container.appendChild(box);
   }
@@ -314,6 +303,20 @@ function renderProjectDetail() {
       gallery.appendChild(block);
     });
     container.appendChild(gallery);
+  }
+
+  // Résumé en fin de page : la sous-compétence prouvée, puis les points clés
+  if (proj.resume) {
+    const box = el("div", { class: "detail-competences detail-resume" });
+    box.appendChild(el("span", { class: "project-competences-label", text: "En résumé" }));
+    const head = el("div", { class: "detail-competence-head" });
+    head.appendChild(el("span", { class: "comp-chip", text: proj.resume.code }));
+    head.appendChild(el("span", { class: "detail-competence-label", text: proj.resume.sousCompetence }));
+    box.appendChild(head);
+    const list = el("ul", { class: "detail-resume-points" });
+    proj.resume.points.forEach(p => list.appendChild(el("li", { text: p })));
+    box.appendChild(list);
+    container.appendChild(box);
   }
 }
 

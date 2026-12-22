@@ -675,20 +675,31 @@ skillCategories: [
     {
       title: "Veille Technologique",
       categorie: "1ere-annee",
-      sousCompetencesEncadre: true, // affiche la sous-compétence dans l'encadré "Compétences mobilisées"
       context: "Projet de BTS",
       competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec Google Alertes et Feedly, je sélectionne les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage.",
       link: "",
       image: "",
       gallery: [
-        { image: "assets/1ere/Projets/7/Axes_veille.png", caption: "Étape 1 — Cadrer le sujet : je suis le NoSQL selon deux axes, les évolutions et innovations d'un côté, la sécurité, les performances et les usages de l'autre.", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
-        { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Étape 2 — Collecter : Google Alertes me signale les nouveaux contenus publiés sur trois mots-clés, « Redis », « MongoDB » et « NoSQL ».", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
-        { image: "assets/1ere/Projets/7/Feedly.png", caption: "Étape 3 — Regrouper et trier : dans Feedly, un dossier NoSQL rassemble mes sources (InfoQ et le blog de MongoDB), ce qui me permet de repérer les articles liés à mes deux axes.", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
-        { image: "assets/1ere/Projets/7/News.png", caption: "Exemple d'article repéré : il explique le recul de l'engouement pour le NoSQL et comment choisir entre NoSQL et PostgreSQL.", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
-        { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond.", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
-        { image: "assets/1ere/Stage/BD_document.png", caption: "Étape 5 — Utiliser : pendant mon stage, ma veille m'a aidé à comprendre MongoDB. Ce document regroupe un élève et sa tablette, sans jointure (données de test).", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] }
-      ]
+        { image: "assets/1ere/Projets/7/Axes_veille.png", caption: "Étape 1 — Cadrer le sujet : je suis le NoSQL selon deux axes, les évolutions et innovations d'un côté, la sécurité, les performances et les usages de l'autre." },
+        { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Étape 2 — Collecter : Google Alertes me signale les nouveaux contenus publiés sur trois mots-clés, « Redis », « MongoDB » et « NoSQL »." },
+        { image: "assets/1ere/Projets/7/Feedly.png", caption: "Étape 3 — Regrouper et trier : dans Feedly, un dossier NoSQL rassemble mes sources (InfoQ et le blog de MongoDB), ce qui me permet de repérer les articles liés à mes deux axes." },
+        { image: "assets/1ere/Projets/7/News.png", caption: "Exemple d'article repéré : il explique le recul de l'engouement pour le NoSQL et comment choisir entre NoSQL et PostgreSQL." },
+        { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond." },
+        { image: "assets/1ere/Stage/BD_document.png", caption: "Étape 5 — Utiliser : pendant mon stage, ma veille m'a aidé à comprendre MongoDB. Ce document regroupe un élève et sa tablette, sans jointure (données de test)." }
+      ],
+      // Bloc "En résumé" affiché à la fin de la page de détail
+      resume: {
+        code: "B1.6",
+        sousCompetence: "Mettre en œuvre des outils et stratégies de veille informationnelle",
+        points: [
+          "Sujet : le NoSQL, suivi depuis mars 2026 selon deux axes.",
+          "Outils : Google Alertes pour collecter, Feedly pour regrouper mes sources.",
+          "Stratégie : sélectionner les articles liés à mes axes, puis les résumer avec leur date et leur source.",
+          "Partage : les articles retenus sont publiés sur la page Veille de mon portfolio.",
+          "Résultat : cette veille m'a aidé à comprendre MongoDB, utilisé pendant mon stage."
+        ]
+      }
     },
     {
       title: "Développement d'un site web de gestion d'annonces avec Symfony",
