@@ -555,23 +555,39 @@ skillCategories: [
       context: "Projet Professionnel",
       sousCompetencesEncadre: true, // affiche aussi les sous-compétences dans l'encadré "Compétences mobilisées"
       competences: ["Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Gérer son identité professionnelle"],
-      description: "J’ai conçu et développé un site web afin d’y présenter mon portfolio et mes différentes réalisations.",
+      description: "J'ai développé ce portfolio pour présenter mon profil, mon parcours et mes réalisations aux recruteurs et au jury. Il me permet de choisir l'image professionnelle que je montre en ligne. Son code est sur GitHub et le site est déployé avec Render.",
       gallery: [
+        // "section" ajoute un titre de séparation avant l'étape, et "intro" explique le contexte
+        { section: { code: "B1.6", titre: "Gérer son identité professionnelle", intro: "En tant qu'étudiant en BTS SIO, je dois pouvoir me présenter à des recruteurs, à des tuteurs de stage et au jury. Un CV résume mon parcours, mais il ne montre pas mes projets. J'avais donc besoin d'un espace en ligne où je choisis ce que je montre de moi et comment je le présente. C'est le rôle de ce portfolio." }, image: "assets/1ere/Projets/1/Site_wix.png", caption: "Étape 1 — Choisir l'outil : j'avais essayé de concevoir mon site sur Wix, mais les limites techniques des modules de base m'ont rendu la tâche difficile. J'ai donc basculé sur une IA pour avoir plus de liberté de création." },
+        { image: "assets/1ere/Projets/1/Profil_accueil.png", caption: "Étape 2 — Me présenter : dès l'accueil, on voit mon profil, mon option SLAM et mon ambition de devenir Data Engineer." },
+        { image: "assets/1ere/Projets/1/Parcours.png", caption: "Étape 3 — Valoriser mon parcours : je présente mes expériences, dont mon stage de 1ère année, avec ce que chacune m'a apporté. Mes formations, mes compétences techniques et mon engagement associatif figurent aussi sur la page." },
+        { image: "assets/1ere/Projets/1/Page_realisations.png", caption: "Étape 4 — Prouver mes compétences : chaque compétence est reliée à une réalisation, dont la page de détail montre les captures qui servent de preuves." },
+        { image: "assets/1ere/Projets/1/Liens_contact.png", caption: "Étape 5 — Relier mes profils : mon portfolio renvoie vers mon LinkedIn, mon GitHub et mon adresse mail scolaire. Un recruteur peut ainsi me retrouver et me contacter facilement." },
+        { section: { code: "B1.5", titre: "Déployer un service", intro: "Mon portfolio doit être accessible en ligne, à tout moment, pour les recruteurs et le jury. Je l'avais d'abord publié avec GitHub Pages. J'ai ensuite choisi Render, une plateforme dédiée au déploiement, pour configurer moi-même le service et suivre chaque mise en ligne dans les logs." }, image: "assets/1ere/Projets/1/GitHub_code.png", caption: "Étape 1 — Préparer le code sur GitHub : le code de mon portfolio est versionné sur GitHub, avec le fichier index.html à la racine du dépôt. C'est ce code que Render utilise : à chaque push sur la branche main, il récupère les fichiers et met le site à jour." },
+        { image: "assets/1ere/Projets/1/Render_configuration.png", caption: "Étape 2 — Configurer le déploiement : j'ai créé un site statique sur Render, car mon portfolio est fait uniquement de HTML, de CSS et de JavaScript. Render publie la branche main de mon dépôt GitHub. Je n'ai pas mis de commande de build, car il n'y a rien à compiler. Le dossier publié est « . », la racine du dépôt, où se trouve index.html." },
+        { image: "assets/1ere/Projets/1/Render_logs.png", caption: "Étape 3 — Lancer et suivre le déploiement : dans les logs, Render clone mon dépôt, prend le dernier commit de la branche main, envoie les fichiers, puis affiche « Your site is live ». Le déploiement a réussi en 7,5 secondes." },
+        { image: "assets/1ere/Projets/1/Render_en_ligne.png", caption: "Étape 4 — Vérifier la mise en ligne : le service a le statut « Live » et mon portfolio est accessible à tous à l'adresse https://idrissportfolio.onrender.com." }
+      ],
+      // Blocs "En résumé" affichés à la fin de la page de détail (un par sous-compétence)
+      resume: [
         {
-          image: "assets/1ere/Projets/1/Site_wix.png",
-          caption: "1- J'avais essayé de concevoir mon site sur Wix, mais les limites techniques des modules de base m'ont rendu la tâche difficile. J'ai donc basculé sur une IA pour avoir plus de liberté de création."
+          code: "B1.6",
+          sousCompetence: "Gérer son identité professionnelle",
+          points: [
+            "Public : les recruteurs, les tuteurs de stage et le jury.",
+            "Contenu : mon profil, mon parcours et mes réalisations, avec des preuves.",
+            "Liens : mon LinkedIn et mon GitHub sont accessibles depuis le site."
+          ]
         },
         {
-          image: "assets/1ere/Projets/1/Dev_portfolio_projet.png",
-          caption: "2- Ce portfolio se concentre sur mon profil : c'est une sorte de fenêtre pour me découvrir."
-        },
-        {
-          image: "assets/1ere/Projets/1/Veille.png",
-          caption: "3- Dans ce portfolio, on retrouve aussi une partie destinée à ma veille sur le NoSQL."
-        },
-        {
-          image: "assets/1ere/Projets/1/Git.png",
-          caption: "4- Pour rendre mon site accessible à tous, j'ai dû le déployer sur GitHub sous forme de projet."
+          code: "B1.5",
+          sousCompetence: "Déployer un service",
+          points: [
+            "Outil : Render, une plateforme d'hébergement reliée à mon dépôt GitHub.",
+            "Configuration : un site statique, publié depuis la branche main, sans étape de build.",
+            "Mise à jour : chaque push sur main est publié automatiquement.",
+            "Résultat : le site est en ligne sur https://idrissportfolio.onrender.com."
+          ]
         }
       ]
     },

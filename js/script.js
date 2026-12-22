@@ -325,6 +325,17 @@ function renderProjectDetail() {
     const gallery = el("div", { class: galleryClass });
     proj.gallery.forEach(item => {
       if (!item.image) return;
+      if (item.section) {
+        // Séparation entre deux compétences : la frise s'arrête puis reprend sous le titre
+        if (gallery.lastElementChild) gallery.lastElementChild.classList.add("is-section-end");
+        const sep = el("div", { class: "step-section" });
+        const sepHead = el("div", { class: "step-section-head" });
+        sepHead.appendChild(el("span", { class: "comp-chip", text: item.section.code }));
+        sepHead.appendChild(el("h2", { class: "step-section-title", text: item.section.titre }));
+        sep.appendChild(sepHead);
+        if (item.section.intro) sep.appendChild(el("p", { class: "step-section-intro", text: item.section.intro }));
+        gallery.appendChild(sep);
+      }
       const block = el("div", { class: "project-gallery-item" });
       const step = proj.galleryStyle === "compact" ? null : parseStep(item.caption);
       if (step) {
@@ -360,16 +371,19 @@ function renderProjectDetail() {
   }
 
   // Résumé en fin de page : la sous-compétence prouvée, puis les points clés
-  if (proj.resume) {
+  const resumes = [].concat(proj.resume || []); // un seul résumé { } ou une liste [ { }, { } ]
+  if (resumes.length) {
     const box = el("div", { class: "detail-competences detail-resume" });
     box.appendChild(el("span", { class: "project-competences-label", text: "En résumé" }));
-    const head = el("div", { class: "detail-competence-head" });
-    head.appendChild(el("span", { class: "comp-chip", text: proj.resume.code }));
-    head.appendChild(el("span", { class: "detail-competence-label", text: proj.resume.sousCompetence }));
-    box.appendChild(head);
-    const list = el("ul", { class: "detail-resume-points" });
-    proj.resume.points.forEach(p => list.appendChild(el("li", { text: p })));
-    box.appendChild(list);
+    resumes.forEach(r => {
+      const head = el("div", { class: "detail-competence-head" });
+      head.appendChild(el("span", { class: "comp-chip", text: r.code }));
+      head.appendChild(el("span", { class: "detail-competence-label", text: r.sousCompetence }));
+      box.appendChild(head);
+      const list = el("ul", { class: "detail-resume-points" });
+      r.points.forEach(p => list.appendChild(el("li", { text: p })));
+      box.appendChild(list);
+    });
     container.appendChild(box);
   }
 }
