@@ -580,6 +580,50 @@ section + section { border-top: 1px solid var(--line); }
 .project-gallery--compact .project-gallery-item img { max-height: none; border-radius: 8px; }
 .project-gallery--compact .project-gallery-caption { max-width: 220px; margin: var(--space-1) auto 0; font-size: 0.85rem; }
 
+/* Étapes d'une réalisation : frise verticale, une carte par capture */
+.project-steps { gap: var(--space-6); margin-top: var(--space-5); }
+.project-steps .project-gallery-item {
+  position: relative; margin-left: 4.25rem; padding: var(--space-4);
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm);
+}
+.project-steps .project-gallery-item::before {
+  content: ""; position: absolute; top: 3.4rem; left: calc(-2.9rem - 2px); width: 2px;
+  height: calc(100% + var(--space-6)); background: var(--line);
+}
+.project-steps .project-gallery-item:last-child::before { display: none; }
+.project-steps .project-gallery-item:not(.has-step)::after {
+  content: ""; position: absolute; top: 2rem; left: calc(-2.9rem - 8px); width: 14px; height: 14px;
+  border-radius: 50%; background: var(--bg); border: 3px solid var(--accent-bright);
+}
+.step-badge {
+  position: absolute; z-index: 1; top: 1.5rem; left: calc(-2.9rem - 1px); width: 46px; height: 46px; margin-left: -23px;
+  display: grid; place-items: center; border-radius: 50%; color: #fff; font: 700 1.1rem var(--font-display);
+  background: var(--grad); box-shadow: 0 0 0 6px var(--bg);
+}
+.step-head { margin-bottom: var(--space-3); }
+.step-label { color: var(--accent); font: 650 0.74rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+#project-detail .step-title { margin: 0.2rem 0 0; font-size: 1.35rem; line-height: 1.25; }
+.project-steps .project-gallery-caption { margin-top: var(--space-3); font-size: 0.97rem; line-height: 1.6; }
+
+/* Effet au défilement (ajouté par script.js, désactivé si l'utilisateur réduit les animations) */
+.project-steps--animated .project-gallery-item {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.7, 0.25, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.project-steps--animated .project-gallery-item.is-seen { opacity: 1; transform: none; }
+.project-steps--animated .project-gallery-item.is-current { border-color: var(--accent-bright); box-shadow: var(--shadow-glow); }
+.project-steps--animated .is-seen .step-badge { animation: step-pop 0.6s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) both, step-ring 1s 0.6s ease-out; }
+@keyframes step-pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes step-ring { from { box-shadow: 0 0 0 6px var(--bg), 0 0 0 6px rgba(18, 184, 134, 0.6); } to { box-shadow: 0 0 0 6px var(--bg), 0 0 0 26px rgba(18, 184, 134, 0); } }
+
+@media (max-width: 640px) {
+  .project-steps { gap: var(--space-5); }
+  .project-steps .project-gallery-item { margin-left: 0; padding: var(--space-3); }
+  .project-steps .project-gallery-item::before { top: 100%; left: 50%; height: var(--space-5); }
+  .project-steps .project-gallery-item:not(.has-step)::after { display: none; }
+  .step-badge { position: static; margin: 0 0 var(--space-2); width: 40px; height: 40px; box-shadow: none; }
+}
+
 /* Sommaire cliquable */
 .hub-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 0 var(--space-5); }
 .hub-grid .hub-group { flex: 1 1 320px; }
@@ -1127,7 +1171,7 @@ footer { padding: var(--space-4) 0 var(--space-5); color: var(--ink-soft); font-
 .detail-competences .project-competences-label { color: var(--accent); }
 .detail-competence-head { display: flex; align-items: baseline; gap: .6rem; }
 .detail-competence-label { font-weight: 650; line-height: 1.35; }
-.detail-resume { margin: var(--space-4) 0 0; }
+.detail-resume { margin: var(--space-6) 0 0; }
 .detail-resume-points { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.6; }
 .proof-competences { display: grid; gap: .4rem; margin-top: .6rem; }
 .proof-competence { display: flex; align-items: baseline; gap: .5rem; color: var(--ink-soft); font-size: .88rem; line-height: 1.45; }

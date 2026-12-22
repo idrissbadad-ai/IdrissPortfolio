@@ -222,6 +222,39 @@ function projectsInScope() {
     .filter(p => !isStagePage || (p.categorie || "").startsWith("stage")); // page Réalisations : toutes les catégories, stage compris
 }
 
+// Lit le numéro d'étape au début d'une légende : "Étape 2 — Titre : texte", "Étape 2 : texte" ou "2- texte"
+function parseStep(caption) {
+  const m = (caption || "").match(/^\s*(?:Étape\s+(\d+)\s*([—:-])|(\d+)\s*-)\s*([\s\S]*)$/);
+  if (!m) return null;
+  let title = "", text = m[4];
+  const cut = text.indexOf(" : ");
+  if (m[2] === "—" && cut > 0) {
+    title = text.slice(0, cut);
+    text = text.slice(cut + 3);
+  }
+  return { num: m[1] || m[3], title, text: text.charAt(0).toUpperCase() + text.slice(1) };
+}
+
+// Au défilement : l'étape apparaît, son numéro s'allume, et l'étape en cours de lecture est mise en valeur
+function initSteps(gallery) {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) return;
+  const blocks = [...gallery.querySelectorAll(".project-gallery-item")];
+  gallery.classList.add("project-steps--animated");
+
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("is-seen");
+    seen.unobserve(e.target);
+  }), { rootMargin: "0px 0px -12% 0px" });
+
+  const current = new IntersectionObserver(entries => entries.forEach(e => {
+    e.target.classList.toggle("is-current", e.isIntersecting);
+  }), { rootMargin: "-45% 0px -54% 0px" });
+
+  blocks.forEach(b => { seen.observe(b); current.observe(b); });
+}
+
 function renderProjectDetail() {
   const container = document.querySelector("[data-project-detail]");
   if (!container || !CONTENT.projects) return;
@@ -277,16 +310,25 @@ function renderProjectDetail() {
   }
 
   if (proj.gallery && proj.gallery.length) {
-    const galleryClass = proj.galleryStyle === "compact" ? "project-gallery project-gallery--compact" : "project-gallery";
+    const galleryClass = proj.galleryStyle === "compact" ? "project-gallery project-gallery--compact" : "project-gallery project-steps";
     const gallery = el("div", { class: galleryClass });
     proj.gallery.forEach(item => {
       if (!item.image) return;
       const block = el("div", { class: "project-gallery-item" });
+      const step = proj.galleryStyle === "compact" ? null : parseStep(item.caption);
+      if (step) {
+        block.classList.add("has-step");
+        block.appendChild(el("span", { class: "step-badge", text: step.num, attrs: { "aria-hidden": "true" } }));
+        const head = el("div", { class: "step-head" });
+        head.appendChild(el("span", { class: "step-label", text: `Étape ${step.num}` }));
+        if (step.title) head.appendChild(el("h2", { class: "step-title", text: step.title }));
+        block.appendChild(head);
+      }
       const img = el("img", { attrs: { src: item.image, alt: item.caption || proj.title } });
       img.style.cursor = "zoom-in";
       img.addEventListener("click", () => openLightbox(item.image, item.caption || proj.title));
       block.appendChild(img);
-      if (item.caption) block.appendChild(el("p", { class: "project-gallery-caption", text: item.caption }));
+      if (item.caption) block.appendChild(el("p", { class: "project-gallery-caption", text: step ? step.text : item.caption }));
       // Sous-compétences prouvées par cette capture, ex. "B1.3 — Participer à l'évolution d'un site Web..."
       const subs = (item.competences || []).filter(s => s && s.trim());
       if (subs.length) {
@@ -303,6 +345,7 @@ function renderProjectDetail() {
       gallery.appendChild(block);
     });
     container.appendChild(gallery);
+    if (proj.galleryStyle !== "compact") initSteps(gallery);
   }
 
   // Résumé en fin de page : la sous-compétence prouvée, puis les points clés
