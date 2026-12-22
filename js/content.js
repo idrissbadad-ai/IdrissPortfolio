@@ -677,7 +677,7 @@ skillCategories: [
       categorie: "1ere-annee",
       context: "Projet de BTS",
       competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
-      description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec plusieurs outils, tous présentés sur ma page Veille : alertes, flux RSS, newsletters et surveillance de pages web. Je sélectionne ensuite les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage.",
+      description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec plusieurs outils, tous présentés sur ma page Veille : alertes, flux RSS, newsletters et surveillance de pages web. Je sélectionne ensuite les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage de 1ère année.",
       link: "",
       image: "",
       gallery: [
@@ -686,7 +686,7 @@ skillCategories: [
         { image: "assets/1ere/Projets/7/Feedly.png", caption: "Étape 3 — Regrouper et trier : Feedly est l'autre outil que j'utilise le plus souvent. Un dossier NoSQL y rassemble des sources comme InfoQ et le blog de MongoDB, ce qui me permet de repérer les articles liés à mes deux axes." },
         { image: "assets/1ere/Projets/7/News.png", caption: "Exemple d'article repéré : il explique le recul de l'engouement pour le NoSQL et comment choisir entre NoSQL et PostgreSQL." },
         { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond." },
-        { image: "assets/1ere/Stage/BD_document.png", caption: "Étape 5 — Utiliser : pendant mon stage, ma veille m'a aidé à comprendre MongoDB. Ce document regroupe un élève et sa tablette, sans jointure (données de test)." }
+        { image: "assets/1ere/Stage/BD_document.png", caption: "Étape 5 — Utiliser : pendant mon stage de 1ère année, ma veille m'a aidé à comprendre MongoDB. Ce document regroupe un élève et sa tablette, sans jointure (données de test)." }
       ],
       // Bloc "En résumé" affiché à la fin de la page de détail
       resume: {
@@ -697,7 +697,7 @@ skillCategories: [
           "Outils : plusieurs outils de veille, dont Google Alertes et Feedly, ceux que j'utilise le plus souvent.",
           "Stratégie : sélectionner les articles liés à mes axes, puis les résumer avec leur date et leur source.",
           "Partage : les articles retenus sont publiés sur la page Veille de mon portfolio.",
-          "Résultat : cette veille m'a aidé à comprendre MongoDB, utilisé pendant mon stage."
+          "Résultat : cette veille m'a aidé à comprendre MongoDB, utilisé pendant mon stage de 1ère année."
         ]
       }
     },
