@@ -288,6 +288,17 @@ function renderProjectDetail() {
       head.appendChild(el("span", { class: "comp-chip", text: comp.code }));
       head.appendChild(el("span", { class: "detail-competence-label", text: comp.label }));
       box.appendChild(head);
+      // Option par réalisation : sousCompetencesEncadre: true affiche aussi les sous-compétences ici
+      if (proj.sousCompetencesEncadre) {
+        const subs = proj.competences
+          .filter(c => findCompetence(c) === comp && c.includes(" : "))
+          .map(c => c.split(" : ").slice(1).join(" : "));
+        if (subs.length) {
+          const list = el("ul", { class: "detail-competence-subs" });
+          subs.forEach(s => list.appendChild(el("li", { text: s })));
+          box.appendChild(list);
+        }
+      }
     });
     container.appendChild(box);
   }

@@ -553,7 +553,8 @@ skillCategories: [
       title: "Développement de mon portfolio",
       categorie: "1ere-annee", // valeurs possibles : "1ere-annee", "2eme-annee", "stage-1ere-annee", "stage-2eme-annee"
       context: "Projet Professionnel",
-      competences: ["Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
+      sousCompetencesEncadre: true, // affiche aussi les sous-compétences dans l'encadré "Compétences mobilisées"
+      competences: ["Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Gérer son identité professionnelle"],
       description: "J’ai conçu et développé un site web afin d’y présenter mon portfolio et mes différentes réalisations.",
       gallery: [
         {
