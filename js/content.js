@@ -553,7 +553,7 @@ skillCategories: [
       title: "Développement de mon portfolio",
       categorie: "1ere-annee", // valeurs possibles : "1ere-annee", "2eme-annee", "stage-1ere-annee", "stage-2eme-annee"
       context: "Projet Professionnel",
-      competences: ["Développer la présence en ligne de l'organisation : Participer à l'évolution d'un site web exploitant les données de l'organisation", "Travailler en mode projet : Évaluer les indicateurs de suivi d'un projet et analyser les écarts", "Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
+      competences: ["Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "J’ai conçu et développé un site web afin d’y présenter mon portfolio et mes différentes réalisations.",
       gallery: [
         {
