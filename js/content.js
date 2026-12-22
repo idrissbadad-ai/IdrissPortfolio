@@ -679,7 +679,7 @@ skillCategories: [
       competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec Google Alertes et Feedly, je sélectionne les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage.",
       link: "",
-      image: "assets/1ere/Projets/7/Veille_Techno.png",
+      image: "",
       gallery: [
         { image: "assets/1ere/Projets/7/Axes_veille.png", caption: "Étape 1 — Cadrer le sujet : je suis le NoSQL selon deux axes, les évolutions et innovations d'un côté, la sécurité, les performances et les usages de l'autre.", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
         { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Étape 2 — Collecter : Google Alertes me signale les nouveaux contenus publiés sur trois mots-clés, « Redis », « MongoDB » et « NoSQL ».", competences: ["B1.6 — Mettre en œuvre des outils et stratégies de veille informationnelle"] },
