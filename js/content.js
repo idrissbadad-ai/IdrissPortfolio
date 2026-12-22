@@ -675,6 +675,7 @@ skillCategories: [
     {
       title: "Veille Technologique",
       categorie: "1ere-annee",
+      sousCompetencesEncadre: true, // affiche la sous-compétence dans l'encadré "Compétences mobilisées"
       context: "Projet de BTS",
       competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec Google Alertes et Feedly, je sélectionne les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage.",
