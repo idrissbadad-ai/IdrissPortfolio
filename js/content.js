@@ -623,24 +623,25 @@ skillCategories: [
       title: "Création d'un Linkedin",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: ["Développer la présence en ligne de l'organisation : Participer à la valorisation de l’image de l’organisation sur les médias numériques"],
-      description: "Création d'un compte LinkedIn pour promouvoir mon profil auprès des entreprises.",
+      sousCompetencesEncadre: true,
+      competences: ["Organiser son développement professionnel : Gérer son identité professionnelle"],
+      description: "J'ai créé un profil LinkedIn pour me faire connaître auprès des entreprises et développer mon réseau professionnel.",
       link: "https://www.linkedin.com/in/idriss-badad-56aaa73a0/",
-      image: "assets/1ere/Projets/8/Linkedin.png",
+      image: "",
       gallery: [
-        { image: "assets/1ere/Projets/8/Accueil.png", caption: "J'ai réalisé un LinkedIn afin de me promouvoir et de développer ma présence en ligne." },
-        { image: "assets/1ere/Projets/8/AFEV.png", caption: "J'y affiche mon actualité au fur et à mesure, comme mon intégration dans l'association AFEV." }
+        { section: { code: "B1.6", titre: "Gérer son identité professionnelle", intro: "Pour trouver un stage et préparer mon avenir professionnel, je dois être visible auprès des entreprises. LinkedIn est un réseau social professionnel, où un recruteur peut consulter mon profil et me contacter. J'y ai donc créé un profil, en choisissant les informations que je veux montrer." }, image: "assets/1ere/Projets/8/Profil_a_jour.png", caption: "Étape 1 — Créer mon profil : j'ai mis une photo sobre, mon nom et un titre qui indique ma formation, le BTS SIO option SLAM, et mes domaines, le développement web et les bases de données. J'ai aussi indiqué que je suis à l'écoute de nouvelles opportunités. Un recruteur comprend ainsi tout de suite qui je suis." },
+        { image: "assets/1ere/Projets/8/AFEV.png", caption: "Étape 2 — Partager mon actualité : j'ai publié un message sur mon bénévolat à l'AFEV. Cela montre mon engagement et complète mon parcours scolaire." }
+      ],
+      resume: [
+        {
+          code: "B1.6",
+          sousCompetence: "Gérer son identité professionnelle",
+          points: [
+            "Outil : LinkedIn, un réseau social professionnel.",
+            "Réseau : 259 relations au moment de la capture."
+          ]
+        }
       ]
-    },
-    {
-      title: "Création d'un jeu de morpion en C#",
-      categorie: "2eme-annee",
-      context: "Projet de BTS",
-      competences: [],
-      description: "J'ai développé un jeu de morpion en C#.",
-      link: "",
-      image: "assets/Images-venir.png",
-      gallery: []
     },
     {
       title: "Gestion et administration des utilisateurs",
