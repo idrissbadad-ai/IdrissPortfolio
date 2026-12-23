@@ -595,15 +595,28 @@ skillCategories: [
       title: "Développement de mon site Cybernews",
       categorie: "1ere-annee",
       context: "Projet de BTS",
-      competences: ["Travailler en mode projet : Évaluer les indicateurs de suivi d'un projet et analyser les écarts", "Mettre à disposition des utilisateurs un service informatique : Déployer un service", "Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
-      description: "J'ai développé un site qui regroupe plusieurs actualités autour du cyber en Europe.",
+      sousCompetencesEncadre: true,
+      competences: ["Organiser son développement professionnel : Mettre en place son environnement d'apprentissage personnel"],
+      description: "J'ai développé en PHP un site qui regroupe des actualités sur le numérique en Europe, comme le cloud et la cybersécurité. Ce projet m'a permis d'apprendre à gérer une base de données avec phpMyAdmin.",
       link: "",
       image: "",
       gallery: [
-        { image: "assets/1ere/Projets/BDD_Cybernews.png", caption: "Étape 1 : Réalisation de la base de données qui va garder les données sur phpMyAdmin." },
-        { image: "assets/1ere/Projets/Code_gestion_news.png", caption: "Étape 2 : Code qui permet de classer chaque news dans une catégorie spécifique." },
-        { image: "assets/1ere/Projets/Code_menu.png", caption: "Étape 3 : Création du menu dans un fichier include afin de le réutiliser dans toutes les pages du site." },
-        { image: "assets/1ere/Projets/2/Résultat_cybernews.png", caption: "Étape 4 : Résultat final." }
+        { section: { code: "B1.6", titre: "Mettre en place son environnement d'apprentissage personnel", intro: "Pour apprendre à gérer une base de données, j'avais besoin d'un outil simple à utiliser sur mon ordinateur. J'ai choisi phpMyAdmin, fourni avec WampServer. Il permet de créer des tables, de les configurer et de tester des requêtes SQL depuis le navigateur. Je m'en suis servi pour construire la base de données de Cybernews." }, image: "assets/1ere/Projets/2/Wamp_demarrage.png", caption: "Étape 1 — Lancer l'environnement : j'ai installé WampServer sur mon ordinateur. Au démarrage, il lance les services nécessaires pour travailler en local, dont le serveur de base de données MySQL." },
+        { image: "assets/1ere/Projets/2/phpMyAdmin_connexion.png", caption: "Étape 2 — Accéder à phpMyAdmin : je me connecte depuis le navigateur en choisissant le serveur MySQL. phpMyAdmin est l'interface qui me permet de gérer mes bases de données." },
+        { image: "assets/1ere/Projets/2/phpMyAdmin_structure_news.png", caption: "Étape 3 — Configurer la table « news » : j'ai choisi un type adapté à chaque colonne, par exemple « date » pour la date et « text » pour le résumé. La clé primaire Id_News est en AUTO_INCREMENT : chaque actualité reçoit automatiquement un numéro unique." },
+        { image: "assets/1ere/Projets/2/phpMyAdmin_requete_resultat.png", caption: "Étape 4 — Tester une requête SQL : la requête relie les tables « news » et « categorie » avec INNER JOIN. Le résultat affiche le titre, la catégorie et la date des actualités, de la plus récente à la plus ancienne." },
+        { image: "assets/1ere/Projets/2/Résultat_cybernews.png", caption: "Étape 5 — Utiliser la base dans mon site : Cybernews affiche les actualités enregistrées dans la table « news », classées selon la table « categorie »." }
+      ],
+      resume: [
+        {
+          code: "B1.6",
+          sousCompetence: "Mettre en place son environnement d'apprentissage personnel",
+          points: [
+            "Outil : phpMyAdmin, installé en local avec WampServer.",
+            "Configuration : une table « news » avec des types adaptés et une clé primaire automatique.",
+            "Pratique : écrire et tester des requêtes SQL, comme une jointure entre deux tables."
+          ]
+        }
       ]
     },
     {
