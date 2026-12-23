@@ -400,7 +400,8 @@ function renderProjects() {
   const sections = [{
     key: "formation",
     label: "Réalisations en cours de formation",
-    items: projectsInScope().filter(p => !(p.categorie || "").startsWith("stage"))
+    // Les certifications gardent leur page, ouverte depuis « Mon profil », mais ne sont pas des réalisations
+    items: projectsInScope().filter(p => !(p.categorie || "").startsWith("stage") && p.categorie !== "certification")
   }];
 
   sections.forEach(cat => {
