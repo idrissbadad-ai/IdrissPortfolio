@@ -743,6 +743,44 @@ skillCategories: [
       gallery: []
     },
     {
+      title: "Mise en place d'un serveur de sauvegarde TrueNAS",
+      categorie: "2eme-annee",
+      context: "Projet de BTS",
+      sousCompetencesEncadre: true,
+      competences: ["Gérer le patrimoine informatique : Gérer des sauvegardes", "Gérer le patrimoine informatique : Mettre en place et vérifier les niveaux d'habilitation associés à un service"],
+      description: "J'ai installé et configuré un serveur TrueNAS dans une machine virtuelle, pour sauvegarder chaque jour les fichiers d'un poste client Ubuntu.",
+      link: "",
+      image: "",
+      gallery: [
+        { section: { code: "B1.1", titre: "Gérer des sauvegardes", intro: "Dans le scénario de ce TP, une petite entreprise veut centraliser les sauvegardes quotidiennes de ses postes pour éviter de perdre ses données. J'ai répondu à ce besoin avec TrueNAS, un système qui transforme une machine en serveur de stockage accessible par le réseau (NAS)." }, image: "assets/2eme/TrueNAS/Stockage_miroir.png", caption: "Étape 1 — Préparer le stockage : j'ai regroupé deux disques de 20 Go en miroir (RAID 1). Les données sont écrites sur les deux disques : si l'un tombe en panne, elles restent disponibles sur l'autre." },
+        { image: "assets/2eme/TrueNAS/Partage_monte.png", caption: "Étape 2 — Relier le poste client au serveur : j'ai créé un partage réseau SMB sur TrueNAS, puis je l'ai monté sur Ubuntu. Le montage a d'abord échoué, et j'ai résolu le problème en changeant le mot de passe de l'utilisateur. La commande df confirme que le partage est accessible." },
+        { image: "assets/2eme/TrueNAS/Tache_18h.png", caption: "Étape 3 — Automatiser la sauvegarde : j'ai programmé une tâche avec cron. Chaque jour à 18h, la commande rsync copie le dossier du client vers le serveur, sans intervention." },
+        { image: "assets/2eme/TrueNAS/Verification_sauvegarde.png", caption: "Étape 4 — Vérifier la sauvegarde : pour tester sans attendre 18h, j'ai programmé la tâche à 15h53, puis je l'ai remise à 18h. Le fichier fichier2.txt est bien arrivé sur le serveur, sans que je lance la copie moi-même." },
+        { section: { code: "B1.1", titre: "Mettre en place et vérifier les niveaux d'habilitation associés à un service", intro: "Les sauvegardes contiennent les données de l'entreprise : tout le monde ne doit pas pouvoir les modifier. J'ai donc créé un compte réservé à la sauvegarde, avec des droits donnés par groupe." }, image: "assets/2eme/TrueNAS/Groupe_utilisateur.png", caption: "Étape 1 — Créer le groupe et l'utilisateur : j'ai créé le groupe « backupgroup », puis j'y ai ajouté l'utilisateur « backupus ». Avec un groupe, je règle les droits une seule fois, puis j'ajoute ou je retire des utilisateurs." },
+        { image: "assets/2eme/TrueNAS/Droits_groupe.png", caption: "Étape 2 — Donner les droits : sur le dossier de sauvegarde, le groupe « backupgroup » peut lire, écrire et exécuter. Les autres utilisateurs n'ont pas le droit d'écrire." },
+        { image: "assets/2eme/TrueNAS/Verification_acces.png", caption: "Étape 3 — Vérifier l'accès : j'ai créé un fichier test.txt depuis le poste client. Il apparaît sur le serveur avec « backupus » comme propriétaire : l'utilisateur a donc bien le droit d'écrire dans le dossier." }
+      ],
+      resume: [
+        {
+          code: "B1.1",
+          sousCompetence: "Gérer des sauvegardes",
+          points: [
+            "Outils : TrueNAS, rsync et cron.",
+            "Sauvegarde : une copie automatique chaque jour à 18h, testée.",
+            "Protection : deux disques en miroir contre la panne d'un disque."
+          ]
+        },
+        {
+          code: "B1.1",
+          sousCompetence: "Mettre en place et vérifier les niveaux d'habilitation associés à un service",
+          points: [
+            "Droits : donnés à un groupe, et non à chaque utilisateur.",
+            "Vérification : un fichier créé depuis le client avec le compte de sauvegarde."
+          ]
+        }
+      ]
+    },
+    {
       title: "Prise en main et montée en compétences sur le framework Svelte",
       categorie: "stage-1ere-annee",
       context: "Projet Professionnel",
