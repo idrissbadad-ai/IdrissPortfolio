@@ -395,14 +395,20 @@ function renderProjects() {
 
   container.replaceChildren();
 
-  // Même présentation que le tableau de synthèse (page Rectorat) : réalisations en formation
-  // uniquement (le stage a sa propre page), dans l'ordre où elles sont écrites dans content.js.
+  // Même présentation que le tableau de synthèse (page Rectorat) : réalisations en formation,
+  // puis celles du stage qui complètent les compétences, dans l'ordre où elles sont écrites dans content.js.
   const sections = [{
     key: "formation",
     label: "Réalisations en cours de formation",
     // Les certifications gardent leur page, ouverte depuis « Mon profil », mais ne sont pas des réalisations
     items: projectsInScope().filter(p => !(p.categorie || "").startsWith("stage") && p.categorie !== "certification")
+  }, {
+    // Réalisations de stage marquées dansListe: true dans content.js
+    key: "stage",
+    label: "Réalisations en milieu professionnel en cours de première année",
+    items: projectsInScope().filter(p => p.categorie === "stage-1ere-annee" && p.dansListe)
   }];
+  let numero = 0; // la numérotation continue d'une partie à l'autre
 
   sections.forEach(cat => {
     const items = cat.items;
@@ -413,13 +419,13 @@ function renderProjects() {
     groupHead.appendChild(el("h2", { text: cat.label }));
     group.appendChild(groupHead);
 
-    items.forEach((proj, n) => {
+    items.forEach(proj => {
       const slug = slugify(proj.title);
       const detailUrl = `realisation-detail.html?id=${slug}`;
 
       const card = el("div", { class: "project-card project-card--summary", attrs: { id: `projet-${slug}` } });
 
-      card.appendChild(el("span", { class: "project-num", text: `Réalisation ${String(n + 1).padStart(2, "0")}` }));
+      card.appendChild(el("span", { class: "project-num", text: `Réalisation ${String(++numero).padStart(2, "0")}` }));
 
       const titleLink = el("a", { attrs: { href: detailUrl, target: "_blank", rel: "noopener" } });      titleLink.appendChild(el("h3", { text: proj.title }));
       card.appendChild(titleLink);

@@ -834,14 +834,30 @@ skillCategories: [
     {
       title: "Développement d’une application de gestion de tablette web avec le framework Svelte",
       categorie: "stage-1ere-annee",
-      context: "Projet Professionnel",
-      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les applications, Suivre et orienter des demandes", "Travailler en mode projet : Planifier les activités, Évaluer les indicateurs de suivi d’un projet et analyser les écarts", "Mettre à disposition des utilisateurs un service informatique : Réaliser les tests d’intégration et d’acceptation d’un service", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
-      description: "J’ai développé avec SvelteKit une application web qui permet aux prestataires de suivre la préparation des tablettes des collégiens : une page de vue d’ensemble (avancement par établissement et par classe) et une page de gestion avec tableau et filtres. J’ai réalisé les maquettes, la base de données, la connexion à la base, le tableau et les filtres.",
+      dansListe: true, // affichée aussi sur la page Réalisations
+      context: "Stage de 1ère année — Département de la Seine-Maritime",
+      sousCompetencesEncadre: true,
+      competences: ["Travailler en mode projet : Planifier les activités", "Développer la présence en ligne de l’organisation : Participer à l’évolution d’un site Web exploitant les données de l’organisation"],
+      description: "Pendant mon stage, j’ai développé avec SvelteKit une application web qui permet aux prestataires du Département de suivre la préparation des tablettes prêtées aux collégiens.",
       link: "",
       image: "",
       gallery: [
-        { image: "assets/1ere/Stage/completion_resultat.png", caption: "Page de vue d’ensemble : total de tablettes préparées et pourcentage par collège et par classe." },
-        { image: "assets/1ere/Stage/resultat_filtres.png", caption: "Page de gestion : filtres de recherche et tableau des élèves." }
+        { section: { code: "B1.4", titre: "Planifier les activités", intro: "L’application devait être développée pendant mon stage, avec plusieurs tâches à enchaîner : la base de données, les imports, puis les pages. Mon tuteur m’a fait découvrir Redmine, un outil de gestion de projet, pour organiser ce travail." }, image: "assets/1ere/Stage/tableau_bord.png", caption: "Étape 1 — Organiser les tâches dans Redmine : mon tuteur y ajoutait les tâches, avec un descriptif et une date limite. Le diagramme de Gantt les place dans le calendrier : je voyais l’ordre à suivre et ce qui était prioritaire." },
+        { section: { code: "B1.3", titre: "Participer à l’évolution d’un site Web exploitant les données de l’organisation", intro: "Le suivi des tablettes se faisait sur papier. Le Département avait besoin d’une application web qui exploite ses données : les élèves, les collèges, les classes et les tablettes. Pendant le développement, j’ai utilisé des données de test simulées." }, image: "assets/1ere/Stage/completion_resultat.png", caption: "Étape 1 — Exploiter les données : j’ai développé la page de vue d’ensemble. Elle calcule, à partir de la base MongoDB, le pourcentage de tablettes préparées par collège et par classe." },
+        { image: "assets/1ere/Stage/gestion_resultat.png", caption: "Étape 2 — Rechercher et mettre à jour les données : sur la page de gestion, le technicien filtre les élèves par nom, établissement ou classe, puis coche la case quand la tablette est préparée." },
+        { image: "assets/1ere/Stage/resultat_vue_apres.png", caption: "Étape 3 — Faire évoluer l’application : après mon stage, les équipes du Département ont continué et amélioré le projet. L’application est maintenant en production avec les vraies données : 10 795 tablettes préparées sur 12 434 au moment de la capture." }
+      ],
+      resume: [
+        {
+          code: "B1.4",
+          sousCompetence: "Planifier les activités",
+          points: ["Outil : Redmine, avec des tâches, des dates limites et un diagramme de Gantt."]
+        },
+        {
+          code: "B1.3",
+          sousCompetence: "Participer à l’évolution d’un site Web exploitant les données de l’organisation",
+          points: ["Mon travail : la page de vue d’ensemble et la page de gestion.", "Résultat : une application reprise par le Département et mise en production."]
+        }
       ]
     },
     {
