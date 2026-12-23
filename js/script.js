@@ -276,6 +276,11 @@ function renderProjectDetail() {
   container.appendChild(el("h1", { text: proj.title }));
 
   if (proj.context) container.appendChild(el("p", { class: "project-context", text: proj.context }));
+  renderProjectContent(container, proj);
+}
+
+// Contenu d'une réalisation (page de détail et page Stage) : description, compétences, étapes, résumé
+function renderProjectContent(container, proj) {
   if (proj.description) container.appendChild(el("p", { class: "project-detail-lead", text: proj.description }));
 
   // Compétences mobilisées : seulement les compétences (B1.x). Les sous-compétences sont sous chaque preuve.
@@ -421,13 +426,17 @@ function renderProjects() {
 
     items.forEach(proj => {
       const slug = slugify(proj.title);
-      const detailUrl = `realisation-detail.html?id=${slug}`;
+      // Réalisation de stage : elle est présentée sur la page Stage, ouverte dans le même onglet
+      const versStage = cat.key === "stage";
+      const detailUrl = versStage ? "stage.html" : `realisation-detail.html?id=${slug}`;
+      const linkAttrs = versStage ? { href: detailUrl } : { href: detailUrl, target: "_blank", rel: "noopener" };
 
-      const card = el("div", { class: "project-card project-card--summary", attrs: { id: `projet-${slug}` } });
+      const card = el("div", { class: `project-card project-card--summary${versStage ? " project-card--link" : ""}`, attrs: { id: `projet-${slug}` } });
 
       card.appendChild(el("span", { class: "project-num", text: `Réalisation ${String(++numero).padStart(2, "0")}` }));
 
-      const titleLink = el("a", { attrs: { href: detailUrl, target: "_blank", rel: "noopener" } });      titleLink.appendChild(el("h3", { text: proj.title }));
+      const titleLink = el("a", { attrs: linkAttrs });
+      titleLink.appendChild(el("h3", { text: proj.title }));
       card.appendChild(titleLink);
 
       if (proj.context) card.appendChild(el("div", { class: "project-context", text: proj.context }));
@@ -446,7 +455,7 @@ function renderProjects() {
         card.appendChild(stackWrap);
       }
 
-      card.appendChild(el("a", { class: "project-detail-link", text: "Voir le détail →", attrs: { href: detailUrl, target: "_blank", rel: "noopener" } }));
+      card.appendChild(el("a", { class: "project-detail-link", text: "Voir le détail →", attrs: linkAttrs }));
       group.appendChild(card);
     });
 
@@ -608,9 +617,6 @@ function renderStagePage() {
     contentContainer.appendChild(introWrap);
   }
 
-  // Présentation de l'entreprise : avant Problème / Solution
-  if (stage.parties && stage.parties[0]) renderPartie(stage.parties[0]);
-
   // 2. PROBLÈME & SOLUTION
   if (stage.probleme || stage.solution) {
     const psGrid = el("div", { class: "stage-problem-solution" });
@@ -629,7 +635,7 @@ function renderStagePage() {
     contentContainer.appendChild(psGrid);
   }
 
-  // 3. PARTIES DÉTAILLÉES (la 1re, « Présentation de l'entreprise », est affichée avant Problème / Solution)
+  // 3. PARTIES DÉTAILLÉES
   function renderPartie(section) {
     const sectionEl = el("div", { class: "stage-section" });
 
@@ -721,7 +727,19 @@ function renderStagePage() {
 
     contentContainer.appendChild(sectionEl);
   }
-  (stage.parties || []).slice(1).forEach(renderPartie);
+  (stage.parties || []).forEach(renderPartie);
+
+  // RÉALISATION(S) DU STAGE : les mêmes que sur la page Réalisations (dansListe: true)
+  CONTENT.projects
+    .filter(p => p.categorie === `stage-${currentStageKey}` && p.dansListe)
+    .forEach(proj => {
+      const block = el("div", { class: "stage-section stage-project" });
+      const head = el("div", { class: "section-head" });
+      head.appendChild(el("h2", { text: proj.title }));
+      block.appendChild(head);
+      renderProjectContent(block, proj);
+      contentContainer.appendChild(block);
+    });
 
   // 4. COMPÉTENCES COMPLÉMENTAIRES
   if (stage.competencesComplementaires && stage.competencesComplementaires.length) {

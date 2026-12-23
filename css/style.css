@@ -539,6 +539,9 @@ section + section { border-top: 1px solid var(--line); }
 
 .project-detail-link { display: inline-block; margin-top: var(--space-2); }
 .project-detail-link:hover { letter-spacing: 0.11em; }
+/* Toute la carte est cliquable (réalisation de stage → page Stage) */
+.project-card--link { position: relative; }
+.project-card--link .project-detail-link::after { content: ""; position: absolute; inset: 0; }
 
 .project-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-1); }
 
@@ -550,10 +553,10 @@ section + section { border-top: 1px solid var(--line); }
 /* Page détail d'une réalisation */
 #project-detail .back-link { display: inline-block; margin-bottom: var(--space-3); color: var(--accent); }
 #project-detail h1 { margin: var(--space-2) 0 0.15rem; font-size: clamp(2rem, 5vw, 2.8rem); }
-#project-detail .project-detail-lead { max-width: none; margin: var(--space-2) 0 var(--space-3); font-size: 1.05rem; }
-#project-detail .project-stack { margin-bottom: var(--space-3); }
+:is(#project-detail, .stage-project) .project-detail-lead { max-width: none; margin: var(--space-2) 0 var(--space-3); font-size: 1.05rem; }
+:is(#project-detail, .stage-project) .project-stack { margin-bottom: var(--space-3); }
 
-#project-detail .project-detail-image,
+:is(#project-detail, .stage-project) .project-detail-image,
 .project-gallery-item img,
 .project-card img,
 .stage-item img,
@@ -564,12 +567,12 @@ section + section { border-top: 1px solid var(--line); }
   box-shadow: var(--shadow-sm);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
-#project-detail .project-detail-image:hover,
+:is(#project-detail, .stage-project) .project-detail-image:hover,
 .project-gallery-item img:hover,
 .stage-item img:hover,
 .extra-skill-image:hover { transform: scale(1.015); border-color: rgba(18, 184, 134, 0.45); box-shadow: var(--shadow); }
 
-#project-detail .project-detail-image { width: auto; max-width: min(100%, 520px); max-height: 340px; object-fit: contain; margin: var(--space-2) 0 var(--space-3); }
+:is(#project-detail, .stage-project) .project-detail-image { width: auto; max-width: min(100%, 520px); max-height: 340px; object-fit: contain; margin: var(--space-2) 0 var(--space-3); }
 
 .project-gallery { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-3); }
 .project-gallery-item img { display: block; width: auto; max-width: min(100%, 520px); max-height: 320px; object-fit: contain; }
@@ -594,10 +597,10 @@ section + section { border-top: 1px solid var(--line); }
 .project-steps .project-gallery-item.is-section-end::before { display: none; }
 .step-section { margin-bottom: calc(var(--space-4) * -1); }
 .step-section-head { display: flex; align-items: center; gap: var(--space-2); }
-#project-detail .step-section-intro { max-width: none; margin: var(--space-2) 0 0; line-height: 1.65; }
+:is(#project-detail, .stage-project) .step-section-intro { max-width: none; margin: var(--space-2) 0 0; line-height: 1.65; }
 .step-section-head::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-bright), transparent); }
 .is-section-end + .step-section { margin-top: var(--space-4); }
-#project-detail .step-section-title { margin: 0; font-size: 1.6rem; line-height: 1.2; }
+:is(#project-detail, .stage-project) .step-section-title { margin: 0; font-size: 1.6rem; line-height: 1.2; }
 .project-steps .project-gallery-item:not(.has-step)::after {
   content: ""; position: absolute; top: 2rem; left: calc(-2.9rem - 8px); width: 14px; height: 14px;
   border-radius: 50%; background: var(--bg); border: 3px solid var(--accent-bright);
@@ -609,7 +612,7 @@ section + section { border-top: 1px solid var(--line); }
 }
 .step-head { margin-bottom: var(--space-3); }
 .step-label { color: var(--accent); font: 650 0.74rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
-#project-detail .step-title { margin: 0.2rem 0 0; font-size: 1.35rem; line-height: 1.25; }
+:is(#project-detail, .stage-project) .step-title { margin: 0.2rem 0 0; font-size: 1.35rem; line-height: 1.25; }
 .project-steps .project-gallery-caption { margin-top: var(--space-3); font-size: 0.97rem; line-height: 1.6; }
 
 /* Effet au défilement (ajouté par script.js, désactivé si l'utilisateur réduit les animations) */
@@ -626,7 +629,7 @@ section + section { border-top: 1px solid var(--line); }
 @media (max-width: 640px) {
   .project-steps { gap: var(--space-5); }
   .step-section { margin-bottom: calc(var(--space-3) * -1); }
-  #project-detail .step-section-title { font-size: 1.25rem; }
+  :is(#project-detail, .stage-project) .step-section-title { font-size: 1.25rem; }
   .project-steps .project-gallery-caption { overflow-wrap: anywhere; }
   .project-steps .project-gallery-item { margin-left: 0; padding: var(--space-3); }
   .project-steps .project-gallery-item::before { top: 100%; left: 50%; height: var(--space-5); }

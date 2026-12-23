@@ -70,91 +70,8 @@ const CONTENT = {
 
       solution: "Sujet du stage : développer une application web qui importe les données des collégiens et des tablettes à partir de fichiers CSV, permet de changer le statut de chaque tablette (préparée / non préparée) et affiche l’avancement par établissement et par classe.",
 
+      // La réalisation affichée sous ces parties vient de « projects » (catégorie du stage + dansListe: true)
       parties: [
-
-        // ---------- 1. L'ENTREPRISE ----------
-        {
-          title: "Présentation de l’entreprise",
-          intro: "Le Département de la Seine-Maritime est une administration publique générale : il rend des services gratuits, ou presque, à tous les habitants du territoire. Ses usagers sont les collégiens, les personnes âgées, les personnes en situation de handicap, les communes, les agents du Département, les hôpitaux, les transports et le tourisme.",
-          points: [
-            {
-              title: "Structure",
-              text: "Organisation hiérarchico-fonctionnelle : l’information descend du haut vers le bas et chaque agent a un responsable spécialisé dans son domaine, comme souvent dans le service public."
-            },
-            {
-              title: "Mon service : le SID",
-              text: "Le Service Innovation et Développement développe et met en place les logiciels du Département, et les maintient en conditions opérationnelles."
-            },
-            {
-              title: "Les autres services informatiques",
-              text: "Le Service Application Départementale (SAD) et le Service Infrastructure Numérique et Production (SINP), qui s’occupe des systèmes et des réseaux."
-            }
-          ],
-          items: [
-            {
-              image: "assets/1ere/Stage/organigramme.png",
-              caption: "Organigramme général du Département de la Seine-Maritime."
-            }
-          ]
-        },
-        // ---------- MISSIONS RÉALISÉES ----------
-        {
-          title: "Mes missions pendant le stage",
-          intro: "Voici l’ensemble des missions qui m’ont été confiées, dans l’ordre où je les ai réalisées. Chacune est détaillée plus bas, avec les preuves.",
-          points: [
-            { title: "1. Me former à SvelteKit", text: "Autoformation avec le tutoriel officiel dès la première semaine, car le framework n’avait jamais été utilisé dans le service." },
-            { title: "2. Concevoir les maquettes", text: "Maquettes Balsamiq des 3 pages attendues (connexion, vue d’ensemble, gestion), validées avec mon tuteur et le prestataire." },
-            { title: "3. Modéliser et créer la base de données", text: "Modèle conceptuel de données, puis base MongoDB « gestion-tablettes » avec import d’un CSV de test d’environ 16 000 enregistrements." },
-            { title: "4. Développer l’application", text: "Connexion à la base, page de vue d’ensemble (avancement par établissement et par classe), tableau de gestion et filtres de recherche." },
-            { title: "5. Suivre et présenter le projet", text: "Suivi des tâches avec Redmine et présentation d’un PowerPoint aux prestataires pour exposer notre idée de l’application." }
-          ]
-        },
-        // ---------- 2. ORGANISATION ET BESOINS ----------
-        {
-          title: "Organisation et suivi du projet",
-          intro: "Mon tuteur me transmettait principalement les tâches via Microsoft Teams, qui m’envoyait une notification sur mon poste. Teams me servait aussi à poser mes questions et à lui transmettre mes réalisations. Il m’a ensuite fait découvrir Redmine, un outil de gestion de projet : chaque tâche a un descriptif et une date limite, ce qui m’aide à savoir ce qui est prioritaire. Redmine permet aussi de suivre les anomalies et l’avancement grâce à un système de tickets.",
-          items: [
-            {
-              image: "assets/1ere/Stage/tableau_bord.png",
-              text: "Suivre un projet avec Redmine : tâches, échéances et avancement.",
-              caption: "Tableau de bord Redmine utilisé pour suivre les tâches confiées par mon tuteur.",
-              competences: [
-                "B1.4 — Travailler en mode projet",
-                "B1.2 — Répondre aux incidents et aux demandes d’assistance et d’évolution"
-              ]
-            },
-            {
-              image: "assets/1ere/Stage/Teams.png",
-              text: "Communiquer avec l’équipe grâce à Microsoft Teams.",
-              caption: "Espace Microsoft Teams utilisé pour recevoir les tâches et échanger sur le projet.",
-              competences: ["B1.4 — Travailler en mode projet"]
-            }
-          ]
-        },
-        {
-          title: "Besoins du projet",
-          intro: "Pour bien comprendre les besoins du prestataire, nous avons organisé une réunion en visioconférence sur Teams avant de commencer.",
-          points: [
-            {
-              title: "Alimenter la base",
-              text: "La base de données doit être remplie à partir d’un fichier CSV contenant les informations de chaque collégien (nom, prénom, classe, etc.)."
-            },
-            {
-              title: "Importer les tablettes",
-              text: "Le prestataire importe ensuite, avec un bouton « Importer » sur le site, les fichiers CSV des tablettes attribuées à chaque élève."
-            },
-            {
-              title: "Préparer et suivre",
-              text: "Pour chaque élève, le prestataire passe la tablette en « préparée » et suit l’avancement de son travail."
-            },
-            {
-              title: "Respecter le format imposé",
-              text: "Le prestataire impose une structure précise pour les fichiers CSV. J’ai étudié ce cahier des charges pour que les données s’intègrent correctement dans MongoDB."
-            }
-          ]
-        },
-
-        // ---------- 3. ENVIRONNEMENT ET CONCEPTION ----------
         {
           title: "Environnement technologique",
           intro: "J’ai développé le projet sur une machine virtuelle Windows dédiée, à l’accès sécurisé par double authentification, avec l’éditeur VSCodium. Mon tuteur m’a confié SvelteKit, un framework encore jamais utilisé dans le service : je m’y suis formé en autonomie dès la première semaine grâce au tutoriel interactif officiel de Svelte.",
@@ -165,16 +82,9 @@ const CONTENT = {
               caption: "Machine virtuelle Windows dédiée au projet, isolée pour des raisons de sécurité."
             },
             {
-              title: "SvelteKit : mon autoformation",
-              image: "assets/1ere/Stage/note.png",
-              caption: "Notes prises pendant mon autoformation à SvelteKit : réactivité, routage par fichiers et composants réutilisables.",
-              competences: ["B1.6 — Organiser son développement professionnel"]
-            },
-            {
               title: "MongoDB et MongoDB Compass",
-              images: ["assets/1ere/Stage/pack_compass.png"],
-              caption: "MongoDB, une base de données NoSQL orientée documents, et son interface graphique MongoDB Compass : une mise en pratique de ma veille technologique sur le NoSQL.",
-              competences: ["B1.6 — Organiser son développement professionnel"]
+              image: "assets/1ere/Stage/compass_accueil.png",
+              caption: "MongoDB, une base de données NoSQL orientée documents, et son interface graphique MongoDB Compass : une mise en pratique de ma veille technologique sur le NoSQL."
             },
             // Pour ajouter un outil : copie un bloc ci-dessous, mets ta capture dans assets/1ere/Stage/ et enlève les //
             // {
@@ -190,246 +100,7 @@ const CONTENT = {
             //   competences: ["B1.6 — Organiser son développement professionnel"]
             // }
           ]
-        },
-        {
-          title: "Conception",
-          intro: "Avant de coder, j’ai réalisé sur Balsamiq les maquettes des 3 pages attendues par le prestataire (connexion, vue d’ensemble et gestion), ainsi qu’un MCD pour structurer les données. Cette étape a permis de valider l’interface avec mon tuteur et le prestataire avant le développement.",
-          points: [
-            {
-              title: "Page de connexion",
-              text: "Elle permet aux techniciens de s’authentifier de manière sécurisée et garantit la traçabilité des actions faites sur chaque tablette. Cette interface a été développée par un tiers."
-            },
-            {
-              title: "Page de vue d’ensemble",
-              text: "C’est une page de complétion : elle sert de point de repère pour suivre l’état d’avancement de la préparation des tablettes."
-            },
-            {
-              title: "Page de gestion",
-              text: "Elle permet de filtrer les données selon des critères d’identification de l’élève. Le technicien valide la préparation de la tablette avec une case à cocher dans le tableau."
-            }
-          ],
-          items: [
-            {
-              images: [
-                "assets/1ere/Stage/maquette_connexion.png",
-                "assets/1ere/Stage/maquette_vue_ensemble.png",
-                "assets/1ere/Stage/maquette_gestion.png"
-              ],
-              caption: "Maquettes des pages de connexion, de vue d’ensemble et de gestion (filtrage des élèves et préparation des tablettes).",
-              competences: ["B1.4 — Travailler en mode projet"]
-            },
-            {
-              image: "assets/1ere/Stage/IBA_MCD.png",
-              caption: "Modèle Conceptuel de Données (MCD) de l’application.",
-              competences: ["B1.4 — Travailler en mode projet"]
-            }
-          ]
-        },
-        {
-          title: "Structure du projet",
-          intro: "J’ai organisé le dossier src selon les exigences de SvelteKit, en séparant les responsabilités pour faciliter la maintenance du code.",
-          items: [
-            {
-              image: "assets/1ere/Stage/structure_src.png",
-              caption: "Arborescence du dossier src du projet SvelteKit.",
-              explication: [
-                "Le dossier src est le cœur de l’application. Il se divise en deux parties : lib et routes.",
-                "Le dossier lib contient les éléments réutilisables : il centralise la logique métier et les outils communs (server, services, types).",
-                "Le dossier routes correspond aux pages et aux endpoints. SvelteKit utilise un routage basé sur les fichiers : un dossier est une page (completion, gestion) ou une route (api).",
-                "Les fichiers +layout.server.ts et +page.server.ts contiennent la logique exécutée côté serveur."
-              ],
-              competences: ["B1.6 — Organiser son développement professionnel"]
-            },
-            {
-              image: "assets/1ere/Stage/completion_dossier.png",
-              caption: "Dossier « completion », créé avec le système de routage de SvelteKit.",
-              explication: [
-                "Le dossier completion correspond à la page : grâce au routage par fichiers, SvelteKit en fait une page de l’application.",
-                "+page.server.ts contient la logique côté serveur : la requête qui calcule les indicateurs.",
-                "+page.svelte et style.css s’occupent de l’affichage : ils transforment les chiffres bruts en une interface simple et lisible."
-              ],
-              competences: ["B1.6 — Organiser son développement professionnel"]
-            },
-            {
-              image: "assets/1ere/Stage/gestion_dossier.png",
-              caption: "Dossier « gestion » : composants, export, page principale et feuilles de style.",
-              explication: [
-                "Le dossier export contient server.ts, qui génère un fichier CSV à partir du tableau. Les fonctions d’export sont isolées du reste de la logique, ce qui rend le projet plus structuré.",
-                "Le dossier components regroupe des composants indépendants et réutilisables : AlertBanner (messages d’erreur ou d’information), ElevesTables (affichage des élèves sous forme de tableau), filtrage (filtres de recherche), PageActions (boutons et actions de la page) et PaginationControls (navigation entre les pages de résultats).",
-                "+page.svelte est la page principale du module : j’y organise l’interface, j’y intègre les composants et j’y mets la logique d’affichage et d’interaction.",
-                "style.css contient les styles principaux (couleurs, polices, marges) et style.additions.css les personnalisations (ajustements de mise en page, animations)."
-              ],
-              competences: ["B1.6 — Organiser son développement professionnel"]
-            }
-          ]
-        },
-
-        // ---------- 4. BASE DE DONNÉES ----------
-        {
-          title: "Base de données",
-          intro: "J’ai créé la base MongoDB « gestion-tablettes » pour assurer la persistance des données : elles sont sauvegardées de façon permanente et ne disparaissent pas quand l’application ou la connexion est fermée. Elle contient la collection « eleves ». Sur MongoDB, une collection ressemble à une table classique, mais en plus souple : chaque document représente un collégien avec les informations de sa tablette, ce qui évite les jointures du modèle relationnel.",
-          items: [
-            {
-              images: [ "assets/1ere/Stage/BD_test.png", "assets/1ere/Stage/BD_Nosql.png" ],
-              caption: "Import dans MongoDB Compass d’un fichier CSV de test contenant environ 16 000 enregistrements simulés.",
-              explication: [
-                "Le fichier de test a été créé par un collègue du service. Un deuxième fichier, celui des tablettes, s’importe ensuite avec l’application : ses données sont ajoutées aux documents qui ont le même identifiant Apple.",
-                "Je l’ai importé avec MongoDB Compass, qui crée automatiquement les documents à partir d’un fichier CSV ou JSON.",
-                "J’ai ajouté des lignes jusqu’à obtenir environ 16 000 enregistrements, le nombre approximatif de collégiens concernés, pour tester les performances de l’import à grande échelle avant la mise en production.",
-                "Les vraies données devaient être intégrées fin août, avec l’annuaire. Les fichiers auront la même structure que ceux de test."
-              ]
-            },
-            {
-              images: ["assets/1ere/Stage/BD_document.png"],
-              caption: "Contenu d’un document de la collection « eleves » : informations de l’élève et tableau « appareilsAssocies » avec sa tablette.",
-              explication: [
-                "Un document regroupe deux catégories d’informations. La première concerne l’élève : prénom, nom, classe, niveau, collège, Apple ID.",
-                "La seconde est un tableau d’objets nommé « appareilsAssocies ». Il contient les données de la tablette attribuée : numéro de série, nom de l’appareil, statut de préparation (prepareeOuiNon), etc.",
-                "Dans une base relationnelle, ces informations seraient réparties dans plusieurs tables reliées par des jointures. Avec MongoDB, je les imbrique dans un seul document.",
-                "Avantages : un schéma flexible, que je peux adapter selon les besoins, et toutes les informations utiles se lisent en une seule requête, ce qui améliore les performances en lecture."
-              ]
-            }
-          ]
-        },
-
-        // ---------- 5. DÉVELOPPEMENT ----------
-        {
-          title: "Développement",
-          intro: "À partir des maquettes validées, j’ai développé l’application avec SvelteKit : connexion à la base de données, affichage des données dans un tableau et ajout de filtres.",
-          items: [
-            {
-              image: "assets/1ere/Stage/connexion_bdd.png",
-              caption: "Code de connexion à la base de données MongoDB.",
-              explication: [
-                "J’importe MongoClient et le type Db depuis le paquet « mongodb », qui permet à mon application de communiquer avec la base.",
-                "Je crée le client avec l’adresse du serveur MongoDB local (localhost, port 27017) et je prépare une variable db pour garder la connexion.",
-                "La fonction connectDB() vérifie d’abord si la connexion existe déjà (if (!db)). Si ce n’est pas le cas, elle se connecte avec client.connect() et sélectionne la base.",
-                "Grâce à cette vérification, la connexion n’est créée qu’une seule fois puis réutilisée par toutes les pages, au lieu d’en ouvrir une nouvelle à chaque requête.",
-                "La fonction renvoie la base (return db) et affiche un message dans la console pour confirmer la connexion."
-              ],
-              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
-            },
-            {
-              image: "assets/1ere/Stage/liaison_bdd_tableau.png",
-              caption: "Code côté serveur qui prépare les données de chaque élève pour le tableau de gestion.",
-              explication: [
-                "Pour chaque élève récupéré dans la base, je construis un objet propre avec seulement les informations dont le tableau a besoin.",
-                "L’identifiant MongoDB (_id) est converti en texte avec toString(), car l’objet d’origine ne peut pas être envoyé tel quel à la page.",
-                "Pour chaque champ, je prévois une valeur par défaut avec « || » : par exemple « Non défini » si le mot de passe est absent, ou une chaîne vide si le nom manque. Ainsi une donnée incomplète ne fait pas planter la page.",
-                "estPrepare vérifie d’abord que l’élève a bien une tablette (appareil). Si oui, il reprend son statut de préparation, avec false par défaut. Sinon, il renvoie false.",
-                "aUneTablette vaut true quand l’élève a un appareil associé. Le tableau s’en sert pour savoir s’il doit afficher la case à cocher."
-              ],
-              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
-            },
-            {
-              images: ["assets/1ere/Stage/creation_filtres.png", "assets/1ere/Stage/resultat_filtres.png"],
-              caption: "Code et résultat de la zone de filtres, qui facilite la recherche et la gestion des tablettes.",
-              explication: [
-                "Le bloc <svelte:head> définit le titre de l’onglet du navigateur, puis la page s’organise dans un conteneur avec le titre « Gestion des Tablettes ».",
-                "Le composant AlertBanner affiche les messages d’erreur ou d’information à partir des variables message et typeMessage.",
-                "Le composant PageActions contient le bouton d’import. Quand l’utilisateur choisit un fichier CSV, l’événement csvSelected déclenche la fonction handleCSV, qui importe les données.",
-                "Le composant Filtrage reçoit la liste de tous les élèves, ainsi que celles des collèges et des classes sans doublons, pour remplir les choix du filtre.",
-                "Les liens bind: relient chaque champ du filtre (numéro de série, prénom, nom, établissement, classe) à l’objet filtres de la page : dès que l’utilisateur tape ou choisit une valeur, la page est mise à jour automatiquement.",
-                "À chaque saisie ou changement, la fonction gererSaisieFiltre est appelée : elle met à jour la liste d’élèves affichée dans le tableau."
-              ],
-              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
-            }
-          ]
-        },
-        {
-          title: "Page de vue d’ensemble",
-          intro: "Cette page d’accueil sert de tableau de bord : elle affiche l’avancement de la préparation des tablettes avec des pourcentages calculés par établissement et par classe. Les techniciens voient tout de suite les établissements qui ont encore besoin d’une intervention, et chaque classe et chaque établissement est cliquable pour ouvrir la page de détails.",
-          items: [
-            {
-              image: "assets/1ere/Stage/completion_aggregation.png",
-              caption: "Requête d’agrégation MongoDB qui calcule l’avancement par collège et par classe.",
-              explication: [
-                "Une requête d’agrégation permet de calculer les indicateurs directement dans la base de données.",
-                "$group regroupe les données par collège, pour assembler les classes à l’intérieur.",
-                "$sum additionne le nombre total de tablettes (totalCollege) et celles déjà préparées (prepareesCollege) de chaque collège.",
-                "$push construit la liste des classes du collège, avec pour chacune son nom, son total et son nombre de tablettes préparées.",
-                "Le pourcentage est calculé dans la requête : tablettes préparées divisées par le total (avec $divide), multipliées par 100 (avec $multiply), puis arrondies à une décimale avec $round.",
-                "La page reçoit donc directement des résultats prêts à afficher."
-              ],
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
-            },
-            {
-              image: "assets/1ere/Stage/completion_resultat.png",
-              caption: "Résultat : la page « Niveau de complétion » avec le total de tablettes préparées et le pourcentage par collège et par classe.",
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
-            }
-          ]
-        },
-        {
-          title: "Page de gestion",
-          intro: "Pour respecter la maquette validée par le prestataire, la page est organisée en deux parties : un tableau avec les informations utiles des collégiens, et une barre de filtres pour trier les données selon un ou plusieurs critères. J’ai regroupé tous les fichiers de cette page dans un dossier « gestion ».",
-          items: [
-            {
-              image: "assets/1ere/Stage/gestion_resultat.png",
-              caption: "Page de gestion finale : barre de recherche multicritères et tableau dynamique.",
-              explication: [
-                "Par rapport à la maquette, j’ai ajouté une barre de recherche multicritères : nom, prénom, classe, collège et numéro de série.",
-                "Les résultats s’affichent dans un tableau dynamique avec l’Apple ID de l’élève, le mot de passe de la tablette, le numéro de tablette (numéro TAB), les éventuelles anomalies et le statut de préparation (préparée ou non préparée).",
-                "Le technicien valide la préparation directement dans le tableau avec une case à cocher."
-              ],
-              competences: ["B1.3 — Développer la présence en ligne de l’organisation"]
-            }
-          ]
-        },
-
-        // ---------- 6. RÉSULTATS ET COMPÉTENCES ----------
-        {
-          title: "Résultats",
-          intro: "Après mon stage, les équipes du Département ont poursuivi et amélioré le projet. Mon tuteur m’a transmis quelques captures qui montrent son évolution.",
-          items: [
-            {
-              images: ["assets/1ere/Stage/app_vue_avant.png", "assets/1ere/Stage/resultat_vue_apres.png"],
-              compare: true,
-              labels: ["Fin de mon stage", "Résultat final après mise en production"],
-              caption: "Page de vue d’ensemble : pourcentage de tablettes préparées par établissement et par classe.",
-              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
-            },
-            {
-              images: ["assets/1ere/Stage/app_gestion.png", "assets/1ere/Stage/resultat_gestion_apres.png"],
-              compare: true,
-              labels: ["Fin de mon stage", "Résultat final après mise en production"],
-              caption: "Page de gestion des tablettes : de ma version à la version mise en production.",
-              competences: ["B1.5 — Mettre à disposition des utilisateurs un service informatique"]
-            }
-          ]
-        },
-                {
-          title: "Compétences du Bloc 1 mises en œuvre",
-          points: [
-            {
-              title: "B1.2 — Répondre aux incidents et aux demandes d’assistance et d’évolution",
-              text: "Collecter, suivre et orienter des demandes : avec Redmine, j’ai découpé mon travail en tâches, suivi mes priorités et respecté les dates limites."
-            },
-            {
-              title: "B1.4 — Travailler en mode projet",
-              text: "Analyser les objectifs et les modalités d’organisation d’un projet : j’ai analysé le besoin des techniciens et conçu la maquette sur Balsamiq, validée avec mon tuteur et les prestataires avant de coder."
-            },
-            {
-              title: "B1.6 — Organiser son développement professionnel",
-              text: "Mettre en place son environnement d’apprentissage personnel : j’ai appris SvelteKit seul avec le tutoriel officiel et mes notes, puis MongoDB, deux technologies nouvelles pour moi. Mon thème de veille sur le NoSQL m’a aidé à comprendre ce choix de base de données."
-            }
-          ]
         }
-      ],
-
-      competencesComplementaires: [
-        {
-          text: "Travailler en mode projet : présentation d’un PowerPoint aux prestataires pour leur exposer notre idée de l’application.",
-          image: "assets/1ere/Stage/PPW_1.png"
-        }
-      ],
-
-      conclusion: [
-        "Une vision concrète du travail en équipe de développement.",
-        "Des bases solides sur SvelteKit et MongoDB, sur une application complète née d’un besoin réel.",
-        "Une vraie autonomie : sur un framework nouveau pour le service, j’ai résolu mes problèmes seul grâce à la documentation.",
-        "Un intérêt confirmé pour le développement web.",
-        { text: "Un point plus difficile : le manque d’accompagnement en général. J’ai dû me débrouiller seul, ce qui a été formateur mais assez compliqué.", negatif: true }
       ]
     },
 
@@ -658,20 +329,6 @@ skillCategories: [
       ]
     },
     {
-      title: "Installation et paramétrage d'outils de développement",
-      categorie: "1ere-annee",
-      context: "Projet de BTS",
-      competences: ["Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
-      description: "J'ai installé des outils de développement au fur et à mesure de mon BTS et à travers mes stages.",
-      link: "",
-      image: "assets/1ere/Projets/4/Outils_dev.jpg",
-      gallery: [
-        { image: "assets/1ere/Projets/4/VS.jpeg", caption: "Permet d'afficher les erreurs directement sur la ligne concernée." },
-        { image: "assets/1ere/Projets/4/ErrorLens_VS.png", caption: "Permet d'afficher les erreurs directement sur la ligne concernée." },
-        { image: "assets/1ere/Projets/4/Erreur_VS.png", caption: "Exemple en pratique." }
-      ]
-    },
-    {
       title: "Certifications PIX",
       categorie: "certification",
       context: "Projet Professionnel",
@@ -733,16 +390,6 @@ skillCategories: [
       }
     },
     {
-      title: "Développement d'un site web de gestion d'annonces avec Symfony",
-      categorie: "2eme-annee",
-      context: "Projet de BTS",
-      competences: ["Développer la présence en ligne de l'organisation : Participer à l'évolution d'un site Web exploitant les données de l'organisation", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
-      description: "J'ai développé avec le framework PHP Symfony un site web de gestion d'annonces.",
-      link: "",
-      image: "assets/Images-venir.png",
-      gallery: []
-    },
-    {
       title: "Mise en place d'un serveur de sauvegarde TrueNAS",
       categorie: "2eme-annee",
       context: "Projet de BTS",
@@ -778,6 +425,20 @@ skillCategories: [
             "Vérification : un fichier créé depuis le client avec le compte de sauvegarde."
           ]
         }
+      ]
+    },
+    // À COMPLÉTER après le TP GLPI. Étapes prévues : 1 Installer GLPI, 2 Créer un ticket, 3 Attribuer et suivre, 4 Résoudre et fermer
+    {
+      title: "Gestion des demandes avec GLPI",
+      categorie: "2eme-annee",
+      context: "Projet de BTS — À venir",
+      sousCompetencesEncadre: true,
+      competences: ["Répondre aux incidents et aux demandes d'assistance et d'évolution : Collecter, suivre et orienter des demandes"],
+      description: "TP à venir sur GLPI, un outil qui permet d'enregistrer et de suivre les demandes des utilisateurs sous forme de tickets.",
+      link: "",
+      image: "",
+      gallery: [
+        { section: { code: "B1.2", titre: "Collecter, suivre et orienter des demandes", intro: "Dans une organisation, les utilisateurs signalent des problèmes ou demandent de l'aide au service informatique. Avec GLPI, chaque demande devient un ticket : elle est enregistrée, attribuée à un technicien, puis suivie jusqu'à sa résolution." }, image: "assets/Images-venir.png", caption: "Les captures de ce TP seront ajoutées prochainement." }
       ]
     },
     {
@@ -837,12 +498,15 @@ skillCategories: [
       dansListe: true, // affichée aussi sur la page Réalisations
       context: "Stage de 1ère année — Département de la Seine-Maritime",
       sousCompetencesEncadre: true,
-      competences: ["Travailler en mode projet : Planifier les activités", "Développer la présence en ligne de l’organisation : Participer à l’évolution d’un site Web exploitant les données de l’organisation"],
+      competences: ["Travailler en mode projet : Analyser les objectifs et les modalités d’organisation d’un projet", "Travailler en mode projet : Planifier les activités", "Développer la présence en ligne de l’organisation : Participer à l’évolution d’un site Web exploitant les données de l’organisation", "Organiser son développement professionnel : Mettre en place son environnement d’apprentissage personnel"],
       description: "Pendant mon stage, j’ai développé avec SvelteKit une application web qui permet aux prestataires du Département de suivre la préparation des tablettes prêtées aux collégiens.",
       link: "",
       image: "",
       gallery: [
+        { section: { code: "B1.4", titre: "Analyser les objectifs et les modalités d’organisation d’un projet", intro: "Avant de développer l’application, il fallait comprendre ce dont les prestataires avaient besoin. Nous avons donc organisé une réunion en visioconférence sur Teams avec eux." }, image: "assets/1ere/Stage/preuve_reunion.png", caption: "Étape 1 — Recueillir les besoins : pendant la réunion, j’ai noté les fonctionnalités attendues (filtres par collège et par classe, case « tablette préparée », import et export de fichiers CSV) et les délais, avec une livraison prévue le 15/09/2026. Une ligne est masquée pour des raisons de sécurité." },
         { section: { code: "B1.4", titre: "Planifier les activités", intro: "L’application devait être développée pendant mon stage, avec plusieurs tâches à enchaîner : la base de données, les imports, puis les pages. Mon tuteur m’a fait découvrir Redmine, un outil de gestion de projet, pour organiser ce travail." }, image: "assets/1ere/Stage/tableau_bord.png", caption: "Étape 1 — Organiser les tâches dans Redmine : mon tuteur y ajoutait les tâches, avec un descriptif et une date limite. Le diagramme de Gantt les place dans le calendrier : je voyais l’ordre à suivre et ce qui était prioritaire." },
+        { section: { code: "B1.6", titre: "Mettre en place son environnement d’apprentissage personnel", intro: "Mon tuteur m’a confié SvelteKit, un framework encore jamais utilisé dans le service. Je devais donc l’apprendre seul avant de développer l’application." }, image: "assets/1ere/Stage/tutoriel_svelte.png", caption: "Étape 1 — Suivre le tutoriel officiel : dès la première semaine, je me suis formé avec le tutoriel interactif de Svelte. Chaque leçon explique une notion à gauche et permet de tester le code à droite, comme ici avec les composants imbriqués." },
+        { image: "assets/1ere/Stage/note.png", caption: "Étape 2 — Prendre des notes : j’ai noté les notions importantes avec des exemples de code, comme ici la réactivité, pour les réutiliser pendant le développement." },
         { section: { code: "B1.3", titre: "Participer à l’évolution d’un site Web exploitant les données de l’organisation", intro: "Le suivi des tablettes se faisait sur papier. Le Département avait besoin d’une application web qui exploite ses données : les élèves, les collèges, les classes et les tablettes. Pendant le développement, j’ai utilisé des données de test simulées." }, image: "assets/1ere/Stage/completion_resultat.png", caption: "Étape 1 — Exploiter les données : j’ai développé la page de vue d’ensemble. Elle calcule, à partir de la base MongoDB, le pourcentage de tablettes préparées par collège et par classe." },
         { image: "assets/1ere/Stage/gestion_resultat.png", caption: "Étape 2 — Rechercher et mettre à jour les données : sur la page de gestion, le technicien filtre les élèves par nom, établissement ou classe, puis coche la case quand la tablette est préparée." },
         { image: "assets/1ere/Stage/resultat_vue_apres.png", caption: "Étape 3 — Faire évoluer l’application : après mon stage, les équipes du Département ont continué et amélioré le projet. L’application est maintenant en production avec les vraies données : 10 795 tablettes préparées sur 12 434 au moment de la capture." }
@@ -850,8 +514,18 @@ skillCategories: [
       resume: [
         {
           code: "B1.4",
+          sousCompetence: "Analyser les objectifs et les modalités d’organisation d’un projet",
+          points: ["Besoins : recueillis en réunion Teams avec les prestataires, avant le développement."]
+        },
+        {
+          code: "B1.4",
           sousCompetence: "Planifier les activités",
           points: ["Outil : Redmine, avec des tâches, des dates limites et un diagramme de Gantt."]
+        },
+        {
+          code: "B1.6",
+          sousCompetence: "Mettre en place son environnement d’apprentissage personnel",
+          points: ["Outils : le tutoriel interactif officiel de Svelte et mes notes personnelles."]
         },
         {
           code: "B1.3",
