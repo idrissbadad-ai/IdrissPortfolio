@@ -315,20 +315,6 @@ skillCategories: [
       ]
     },
     {
-      title: "Gestion et administration des utilisateurs",
-      categorie: "1ere-annee",
-      context: "Projet de BTS",
-      competences: ["Gérer le patrimoine informatique : Mettre en place et vérifier les niveaux d'habilitation associés à un service", "Répondre aux incidents et aux demandes d’assistance et d’évolution : Traiter des demandes concernant les services réseau et système, applicatifs"],
-      description: "J'ai réalisé un TP sur la création et la gestion des utilisateurs sur Windows, de différentes manières.",
-      link: "",
-      image: "assets/Admin.jpeg",
-      gallery: [
-        { image: "assets/1ere/Projets/Creation_user.png", caption: "Invite de commande : Création d'un utilisateur via l'invite de commande Windows." },
-        { image: "assets/1ere/Projets/Gestion_user.png", caption: "Invite de commande : Création d'un groupe afin d'y insérer les utilisateurs qui y correspondent." },
-        { image: "assets/1ere/Projets/Gestion_user2.png", caption: "Invite de commande : Insertion des utilisateurs dans le groupe dédié." }
-      ]
-    },
-    {
       title: "Certifications PIX",
       categorie: "certification",
       context: "Projet Professionnel",
