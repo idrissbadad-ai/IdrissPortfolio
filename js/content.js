@@ -291,7 +291,7 @@ skillCategories: [
       ]
     },
     {
-      title: "Création d'un Linkedin",
+      title: "Création de mon profil LinkedIn",
       categorie: "1ere-annee",
       context: "Projet de BTS",
       sousCompetencesEncadre: true,
@@ -347,35 +347,6 @@ skillCategories: [
       ]
     },
     {
-      title: "Veille Technologique",
-      categorie: "1ere-annee",
-      context: "Projet de BTS",
-      sousCompetencesEncadre: true,
-      competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
-      description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec plusieurs outils, tous présentés sur ma page Veille : alertes, flux RSS, newsletters et surveillance de pages web. Je sélectionne ensuite les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage de 1ère année.",
-      link: "",
-      image: "",
-      gallery: [
-        { image: "assets/1ere/Projets/7/Axes_veille.png", caption: "Étape 1 — Cadrer le sujet : je suis le NoSQL selon deux axes, les évolutions et innovations d'un côté, la sécurité, les performances et les usages de l'autre." },
-        { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Étape 2 — Collecter : parmi tous les outils que j'utilise, voici en exemple l'un des deux dont je me sers le plus souvent. Google Alertes me signale les nouveaux contenus publiés sur trois mots-clés, « Redis », « MongoDB » et « NoSQL »." },
-        { image: "assets/1ere/Projets/7/Feedly.png", caption: "Étape 3 — Regrouper et trier : Feedly est l'autre outil que j'utilise le plus souvent. Un dossier NoSQL y rassemble des sources comme InfoQ et le blog de MongoDB, ce qui me permet de repérer les articles liés à mes deux axes." },
-        { image: "assets/1ere/Projets/7/News.png", caption: "Exemple d'article repéré : il explique le recul de l'engouement pour le NoSQL et comment choisir entre NoSQL et PostgreSQL." },
-        { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond." }
-      ],
-      // Bloc "En résumé" affiché à la fin de la page de détail
-      resume: {
-        code: "B1.6",
-        sousCompetence: "Mettre en œuvre des outils et stratégies de veille informationnelle",
-        points: [
-          "Sujet : le NoSQL, suivi depuis mars 2026 selon deux axes.",
-          "Outils : plusieurs outils de veille, dont Google Alertes et Feedly, ceux que j'utilise le plus souvent.",
-          "Stratégie : sélectionner les articles liés à mes axes, puis les résumer avec leur date et leur source.",
-          "Partage : les articles retenus sont publiés sur la page Veille de mon portfolio.",
-          "Résultat : cette veille m'a aidé à comprendre MongoDB, utilisé pendant mon stage de 1ère année."
-        ]
-      }
-    },
-    {
       title: "Mise en place d'un serveur de sauvegarde TrueNAS",
       categorie: "2eme-annee",
       context: "Projet de BTS",
@@ -413,18 +384,77 @@ skillCategories: [
         }
       ]
     },
-    // À COMPLÉTER après le TP GLPI. Étapes prévues : 1 Installer GLPI, 2 Créer un ticket, 3 Attribuer et suivre, 4 Résoudre et fermer
     {
-      title: "Gestion des demandes avec GLPI",
-      categorie: "2eme-annee",
-      context: "Projet de BTS — À venir",
+      title: "Veille technologique",
+      categorie: "1ere-annee",
+      context: "Projet de BTS",
       sousCompetencesEncadre: true,
-      competences: ["Répondre aux incidents et aux demandes d'assistance et d'évolution : Collecter, suivre et orienter des demandes"],
-      description: "TP à venir sur GLPI, un outil qui permet d'enregistrer et de suivre les demandes des utilisateurs sous forme de tickets.",
+      competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
+      description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec plusieurs outils, tous présentés sur ma page Veille : alertes, flux RSS, newsletters et surveillance de pages web. Je sélectionne ensuite les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage de 1ère année.",
       link: "",
       image: "",
       gallery: [
-        { section: { code: "B1.2", titre: "Collecter, suivre et orienter des demandes", intro: "Dans une organisation, les utilisateurs signalent des problèmes ou demandent de l'aide au service informatique. Avec GLPI, chaque demande devient un ticket : elle est enregistrée, attribuée à un technicien, puis suivie jusqu'à sa résolution." }, image: "assets/Images-venir.png", caption: "Les captures de ce TP seront ajoutées prochainement." }
+        { image: "assets/1ere/Projets/7/Axes_veille.png", caption: "Étape 1 — Cadrer le sujet : je suis le NoSQL selon deux axes, les évolutions et innovations d'un côté, la sécurité, les performances et les usages de l'autre." },
+        { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Étape 2 — Collecter : parmi tous les outils que j'utilise, voici en exemple l'un des deux dont je me sers le plus souvent. Google Alertes me signale les nouveaux contenus publiés sur trois mots-clés, « Redis », « MongoDB » et « NoSQL »." },
+        { image: "assets/1ere/Projets/7/Feedly.png", caption: "Étape 3 — Regrouper et trier : Feedly est l'autre outil que j'utilise le plus souvent. Un dossier NoSQL y rassemble des sources comme InfoQ et le blog de MongoDB, ce qui me permet de repérer les articles liés à mes deux axes." },
+        { image: "assets/1ere/Projets/7/News.png", caption: "Exemple d'article repéré : il explique le recul de l'engouement pour le NoSQL et comment choisir entre NoSQL et PostgreSQL." },
+        { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond." }
+      ],
+      // Bloc "En résumé" affiché à la fin de la page de détail
+      resume: {
+        code: "B1.6",
+        sousCompetence: "Mettre en œuvre des outils et stratégies de veille informationnelle",
+        points: [
+          "Sujet : le NoSQL, suivi depuis mars 2026 selon deux axes.",
+          "Outils : plusieurs outils de veille, dont Google Alertes et Feedly, ceux que j'utilise le plus souvent.",
+          "Stratégie : sélectionner les articles liés à mes axes, puis les résumer avec leur date et leur source.",
+          "Partage : les articles retenus sont publiés sur la page Veille de mon portfolio.",
+          "Résultat : cette veille m'a aidé à comprendre MongoDB, utilisé pendant mon stage de 1ère année."
+        ]
+      }
+    },
+    {
+      title: "Gestion des demandes avec GLPI",
+      categorie: "2eme-annee",
+      context: "Projet de BTS",
+      sousCompetencesEncadre: true,
+      competences: ["Gérer le patrimoine informatique : Recenser et identifier les ressources numériques", "Répondre aux incidents et aux demandes d'assistance et d'évolution : Collecter, suivre et orienter des demandes", "Répondre aux incidents et aux demandes d'assistance et d'évolution : Traiter des demandes concernant les services réseau et système, applicatifs"],
+      description: "J'ai installé GLPI, un outil de gestion de parc et d'assistance, puis j'ai traité deux tickets : une panne de réseau et une demande d'accès. J'ai réalisé ce TP dans un environnement de test, avec un compte utilisateur et un compte technicien de test.",
+      link: "",
+      image: "",
+      gallery: [
+        { section: { code: "B1.1", titre: "Recenser et identifier les ressources numériques", intro: "Pour dépanner un utilisateur, le service informatique doit savoir quel matériel il utilise. J'ai donc commencé par enregistrer un parc de test dans GLPI." }, image: "assets/2eme/GLPI/Parc_machines.png", caption: "Étape 1 — Recenser le parc : j'ai enregistré trois postes et un serveur. Chaque machine a un nom, un numéro de série, un statut et un type. Deux postes sont reliés à leur utilisateur." },
+        { section: { code: "B1.2", titre: "Collecter, suivre et orienter des demandes", intro: "Les utilisateurs signalent leurs problèmes au service informatique. Avec GLPI, chaque demande devient un ticket : elle est enregistrée, attribuée à un technicien, puis suivie jusqu'à sa résolution." }, image: "assets/2eme/GLPI/Ticket_attribue.png", caption: "Étape 1 — Enregistrer et attribuer : j'ai créé un ticket de panne de réseau avec le compte utilisateur. Avec le compte technicien, je l'ai classé en incident « Réseau », j'ai évalué son impact, puis je l'ai attribué." },
+        { image: "assets/2eme/GLPI/Ticket_clos.png", caption: "Étape 2 — Suivre jusqu'à la clôture : une fois la panne réparée, j'ai noté la cause, l'action et la vérification. La solution est ensuite acceptée avec le compte utilisateur, et le ticket passe en « Clos »." },
+        { section: { code: "B1.2", titre: "Traiter des demandes concernant les services réseau et système, applicatifs", intro: "Enregistrer un ticket ne suffit pas : il faut aussi résoudre le problème. J'ai traité une panne de réseau simulée, puis une demande d'accès au dossier de sauvegarde de mon serveur TrueNAS." }, image: "assets/2eme/GLPI/Reparation_reseau.png", caption: "Étape 1 — Réparer le réseau : sur le poste client, la gestion du réseau était désactivée. Je l'ai réactivée avec nmcli, puis j'ai vérifié la connexion avec ping : aucun paquet perdu." },
+        { image: "assets/2eme/GLPI/Compte_serveur.png", caption: "Étape 2 — Créer le compte : pour la demande d'accès, j'ai créé le compte « lmartin » sur TrueNAS, sans le mettre dans le groupe autorisé. Il n'a donc pas encore accès au dossier." },
+        { image: "assets/2eme/GLPI/Ajout_groupe.png", caption: "Étape 3 — Donner l'accès : j'ai ajouté « lmartin » au groupe « backupgroup », qui a les droits sur le dossier de sauvegarde. Je n'ai pas eu à modifier les droits du dossier." },
+        { image: "assets/2eme/GLPI/Acces_avant_apres.png", caption: "Étape 4 — Vérifier l'accès : j'ai lancé la même commande depuis le poste client. Avant l'ajout au groupe, l'accès est refusé (en haut). Après l'ajout, les fichiers sont visibles (en bas)." }
+      ],
+      resume: [
+        {
+          code: "B1.1",
+          sousCompetence: "Recenser et identifier les ressources numériques",
+          points: [
+            "Parc : trois postes et un serveur enregistrés dans GLPI."
+          ]
+        },
+        {
+          code: "B1.2",
+          sousCompetence: "Collecter, suivre et orienter des demandes",
+          points: [
+            "Tickets : classés, attribués et suivis jusqu'à la clôture.",
+            "Suivi : chaque solution est écrite, puis validée avant la clôture."
+          ]
+        },
+        {
+          code: "B1.2",
+          sousCompetence: "Traiter des demandes concernant les services réseau et système, applicatifs",
+          points: [
+            "Incident : réseau réactivé, puis testé avec ping.",
+            "Demande : accès donné par groupe, testé avant et après."
+          ]
+        }
       ]
     },
     {
