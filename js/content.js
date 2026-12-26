@@ -350,6 +350,7 @@ skillCategories: [
       title: "Veille Technologique",
       categorie: "1ere-annee",
       context: "Projet de BTS",
+      sousCompetencesEncadre: true,
       competences: ["Organiser son développement professionnel : Mettre en œuvre des outils et stratégies de veille informationnelle"],
       description: "Depuis mars 2026, je réalise une veille technologique sur le NoSQL. Je collecte l'information avec plusieurs outils, tous présentés sur ma page Veille : alertes, flux RSS, newsletters et surveillance de pages web. Je sélectionne ensuite les articles selon deux axes, puis je les résume sur mon portfolio. Cette veille m'a aidé à comprendre MongoDB, que j'ai utilisé pendant mon stage de 1ère année.",
       link: "",
@@ -359,8 +360,7 @@ skillCategories: [
         { image: "assets/1ere/Projets/7/Google_Alerte.png", caption: "Étape 2 — Collecter : parmi tous les outils que j'utilise, voici en exemple l'un des deux dont je me sers le plus souvent. Google Alertes me signale les nouveaux contenus publiés sur trois mots-clés, « Redis », « MongoDB » et « NoSQL »." },
         { image: "assets/1ere/Projets/7/Feedly.png", caption: "Étape 3 — Regrouper et trier : Feedly est l'autre outil que j'utilise le plus souvent. Un dossier NoSQL y rassemble des sources comme InfoQ et le blog de MongoDB, ce qui me permet de repérer les articles liés à mes deux axes." },
         { image: "assets/1ere/Projets/7/News.png", caption: "Exemple d'article repéré : il explique le recul de l'engouement pour le NoSQL et comment choisir entre NoSQL et PostgreSQL." },
-        { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond." },
-        { image: "assets/1ere/Stage/BD_document.png", caption: "Étape 5 — Utiliser : pendant mon stage de 1ère année, ma veille m'a aidé à comprendre MongoDB. Ce document regroupe un élève et sa tablette, sans jointure (données de test)." }
+        { image: "assets/1ere/Projets/7/Synthese_articles.png", caption: "Étape 4 — Synthétiser et partager : sur ma page Veille, chaque article retenu a une date, une source, un résumé et l'axe auquel il correspond." }
       ],
       // Bloc "En résumé" affiché à la fin de la page de détail
       resume: {
