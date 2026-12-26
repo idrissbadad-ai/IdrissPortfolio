@@ -389,9 +389,9 @@ skillCategories: [
         { image: "assets/2eme/TrueNAS/Partage_monte.png", caption: "Étape 2 — Relier le poste client au serveur : j'ai créé un partage réseau SMB sur TrueNAS, puis je l'ai monté sur Ubuntu. Le montage a d'abord échoué, et j'ai résolu le problème en changeant le mot de passe de l'utilisateur. La commande df confirme que le partage est accessible." },
         { image: "assets/2eme/TrueNAS/Tache_18h.png", caption: "Étape 3 — Automatiser la sauvegarde : j'ai programmé une tâche avec cron. Chaque jour à 18h, la commande rsync copie le dossier du client vers le serveur, sans intervention." },
         { image: "assets/2eme/TrueNAS/Verification_sauvegarde.png", caption: "Étape 4 — Vérifier la sauvegarde : pour tester sans attendre 18h, j'ai programmé la tâche à 15h53, puis je l'ai remise à 18h. Le fichier fichier2.txt est bien arrivé sur le serveur, sans que je lance la copie moi-même." },
-        { section: { code: "B1.1", titre: "Mettre en place et vérifier les niveaux d'habilitation associés à un service", intro: "Les sauvegardes contiennent les données de l'entreprise : tout le monde ne doit pas pouvoir les modifier. J'ai donc créé un compte réservé à la sauvegarde, avec des droits donnés par groupe." }, image: "assets/2eme/TrueNAS/Groupe_utilisateur.png", caption: "Étape 1 — Créer le groupe et l'utilisateur : j'ai créé le groupe « backupgroup », puis j'y ai ajouté l'utilisateur « backupus ». Avec un groupe, je règle les droits une seule fois, puis j'ajoute ou je retire des utilisateurs." },
-        { image: "assets/2eme/TrueNAS/Droits_groupe.png", caption: "Étape 2 — Donner les droits : sur le dossier de sauvegarde, le groupe « backupgroup » peut lire, écrire et exécuter. Les autres utilisateurs n'ont pas le droit d'écrire." },
-        { image: "assets/2eme/TrueNAS/Verification_acces.png", caption: "Étape 3 — Vérifier l'accès : j'ai créé un fichier test.txt depuis le poste client. Il apparaît sur le serveur avec « backupus » comme propriétaire : l'utilisateur a donc bien le droit d'écrire dans le dossier." }
+        { section: { code: "B1.1", titre: "Mettre en place et vérifier les niveaux d'habilitation associés à un service", intro: "Les sauvegardes contiennent les données de l'entreprise : tout le monde ne doit pas pouvoir les lire ou les modifier. J'ai donc créé un compte réservé à la sauvegarde, avec des droits donnés par groupe." }, image: "assets/2eme/TrueNAS/Groupe_utilisateur.png", caption: "Étape 1 — Créer le groupe et l'utilisateur : j'ai créé le groupe « backupgroup », puis j'y ai ajouté l'utilisateur « backupus ». Avec un groupe, je règle les droits une seule fois, puis j'ajoute ou je retire des utilisateurs." },
+        { image: "assets/2eme/TrueNAS/Droits_acl.png", caption: "Étape 2 — Donner les droits : le groupe « backupgroup » peut lire et écrire dans le dossier de sauvegarde. Les autres comptes (Other) n'ont aucun droit. Les lignes « default » appliquent les mêmes règles aux futurs fichiers." },
+        { image: "assets/2eme/TrueNAS/Test_acces.png", caption: "Étape 3 — Vérifier les accès : j'ai créé « paul », un compte de test hors du groupe. Depuis le poste client, l'accès lui est refusé, alors que « backupus » voit bien les fichiers." }
       ],
       resume: [
         {
@@ -407,8 +407,8 @@ skillCategories: [
           code: "B1.1",
           sousCompetence: "Mettre en place et vérifier les niveaux d'habilitation associés à un service",
           points: [
-            "Droits : donnés à un groupe, et non à chaque utilisateur.",
-            "Vérification : un fichier créé depuis le client avec le compte de sauvegarde."
+            "Droits : donnés à un groupe, aucun pour les autres comptes.",
+            "Vérification : deux comptes testés, l'un autorisé, l'autre refusé."
           ]
         }
       ]
